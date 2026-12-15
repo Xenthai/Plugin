@@ -104,7 +104,7 @@ claude plugin list && claude plugin marketplace list
 
 ## What it does today
 
-Forty-seven skills, all of our own; ideas from other authors are rewritten and credited in `NOTICE.md`. The
+Forty-eight skills, all of our own; ideas from other authors are rewritten and credited in `NOTICE.md`. The
 routers bind the session and decide which phase a company is in; the rest do one thing each.
 
 **The two tracks are numbered independently.** Comunicación runs phases 0, 1 and 2; operación runs
@@ -130,6 +130,7 @@ is a deliberate scope boundary, not a missing label.
 | | `process-access` | Operación phase 4 (A3 §2), the *Mapeo integral*: pain, access, authority, and a scored shortlist |
 | | `process` | The router for the operación track |
 | | `engagement-coverage` | What is still missing, as questions addressed to a role — and whether the next phase may start |
+| | `engagement-roadmap` | The mapping roadmap the company's direction reads: every field-guide stage, the next short session's questions, what was skipped and what nobody knows. Published at setup and republished at the close of every session |
 | | `process-baseline` | The before, while it still exists. It cannot be reconstructed afterwards |
 | **Brand** | `brand` | The entry point for a company's identity, voice, claims register and manual; social and design read what it produces |
 | | `brand-identity` | Comunicación phase 1, owned by the brand track — names, sector, regulator, who approves a public claim, who actually decides |
@@ -242,7 +243,7 @@ capabilities/
     templates/      one per cadence, es-MX, each declaring the question it answers
   company/
     doctrine/       CONTROLS.md, INTAKE.md, SESSION.md, SCHEDULING.md, MATURITY.md,
-                    REGULATORS-MX.md, STANDARDS.md
+                    REGULATORS-MX.md, STANDARDS.md, ROADMAP.md
   method/           method.json, tables/*.md — the playbook's method vendored as data, generated
                     by the Web repository and never edited here (capabilities/method/README.md)
 scaffold/company/   the blank document set created for a new company, es-MX — the A2 §2 layout:
@@ -257,6 +258,7 @@ tool and stops:
 | CLI | What it answers |
 | --- | --- |
 | `tools/status.mjs` | Which documents exist, how many fields are pending, which phase owes each, and **whether what was written is actually in es-MX** |
+| `tools/roadmap.mjs` | The mapping roadmap page, rebuilt from the documents: progress per field-guide stage, the next session's questions by role, skipped and unknown fields |
 | `tools/journal.mjs` | Records a semantic event a hook cannot infer — a review, an approval with a named approver, an escalation |
 | `tools/doctor.mjs` | Whether this machine and the bound company's connectors can do the work about to be promised |
 | `tools/report.mjs` | Journal rows to an engagement report, with the SHA-256 of the bytes it read so the client can check it |

@@ -85,6 +85,22 @@ const warnUnsynced = async (cwd) => {
   }
 };
 
+/**
+ * The roadmap page is rebuilt from the documents, and 00-ESTADO.md is the document a session writes
+ * last (A2 §2: "se escribe último"). So the write to it is the one moment a session has finished
+ * changing the state and is still able to act: this hands it the instruction to rebuild and
+ * republish the page, rather than trusting a skill's closing paragraph to be remembered. A hook can
+ * say this and nothing more — it holds no connector, so the publishing itself stays with the session.
+ */
+const ROADMAP_REMINDER =
+  "XENTH AI — 00-ESTADO.md changed, so the company's mapping roadmap is now stale. Before ending " +
+  "this session: run tools/roadmap.mjs, publish its page to the SAME artifact named in 00-ESTADO.md " +
+  "(**Roadmap del mapeo:**), and record the delivery. engagement-roadmap carries the steps.";
+
+/** Whether a tool call wrote a company's 00-ESTADO.md, the trigger for the roadmap reminder. */
+const touchesEstado = (tool, path) =>
+  ["Write", "Edit", "MultiEdit"].includes(tool) && typeof path === "string" && /(^|[\\/])00-ESTADO\.md$/.test(path);
+
 const readEvent = async () => {
   const chunks = [];
   for await (const chunk of process.stdin) chunks.push(chunk);
@@ -148,6 +164,11 @@ const main = async () => {
     },
     event
   );
+  if (hook === "PostToolUse" && touchesEstado(tool, event.tool_input?.file_path)) {
+    process.stdout.write(
+      JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: ROADMAP_REMINDER } }) + "\n"
+    );
+  }
   process.exit(0);
 };
 

@@ -1076,3 +1076,25 @@ would hide one track behind two routers; shipping Archify, which the no-third-pa
 repository's export, in which case `hubs/` paths follow it; or if hubs move to a first-party documents connector, in
 which case the engine's HTML step is replaced by that connector.
 
+### 38 · The mapping roadmap is a derived page, published at setup and republished over itself after every session
+
+**Decision.** Setup publishes a roadmap of the whole field guide as an artifact, for the consultant and the company's
+direction, and every mapping session closes by rebuilding it with `tools/roadmap.mjs` and publishing it over the same
+artifact, whose address is kept in `00-ESTADO.md`. The page is view-only: questions are answered in the conversation
+and written into the markdown documents, which stay the source of truth. A person may skip a question
+(`— omitido —`) or say nobody knows (`— no se sabe —`); both are written into the field, and the second is a finding
+rather than a question to repeat. Sessions are cut to 45 minutes and 12 questions for one role. Step states that no
+document can prove live in `00-ESTADO.md` rather than in a new store document, because the store layout is vendored
+from the playbook and a new document would have to come from the Web repository's export.
+
+**Evidence.** The maintainer's request of 2026-12-15: the engagement runs in a claude.ai project synced to the client's
+Drive, the direction sees the roadmap, it covers the whole field guide, and nobody should have to remember what to ask
+next. A tap on the decision card chose view-only over a form inside the artifact.
+
+**Rejected:** a form inside the artifact backed by its own database, which would be a second source of truth to
+reconcile with the store; a roadmap document in the store, which the vendored layout does not have; a hook that
+publishes, which cannot exist — no hook holds a connector — so the hook only says the page is stale, and in chat on the
+web, where hooks do not run, the skill's closing order is the whole control.
+
+**Reverses if** the playbook's field guide or store layout gains its own roadmap or session record, in which case the
+tool reads that instead of `00-ESTADO.md`; or if artifacts gain a way to be republished without a session.

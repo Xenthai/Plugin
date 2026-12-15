@@ -6,6 +6,8 @@
 
 **Esquema:** 1 · **Última sesión:** — pendiente — · **Consultor responsable:** — pendiente —
 
+**Roadmap del mapeo:** — pendiente —
+
 ---
 
 ## Avance por sub-fase
@@ -18,6 +20,29 @@
 | 2 · Arqueología documental | [04-evidencia/](04-evidencia/) | — pendiente — | |
 | 3 · Procesos | [03-procesos/](03-procesos/) | — pendiente — | |
 | — · Backlog | [05-backlog.md](05-backlog.md) | — pendiente — | |
+
+## Ruta de la guía de campo
+
+El roadmap del mapeo se arma con `tools/roadmap.mjs` a partir de esta tabla y de los documentos del
+mapeo. Un paso que deja un documento se marca solo cuando ese documento existe y ya no tiene campos
+pendientes. Aquí se anotan los demás: los que hace una persona y no dejan archivo, como firmar la
+carta de mandato o enviar el comunicado interno.
+
+La columna "Paso" lleva la clave del paso en la guía de campo (por ejemplo `prep-1`). El estado es
+uno de cuatro: **hecho**, **pendiente**, **omitido** (se retoma en otra sesión) o **no aplica**.
+
+| Paso | Estado | Sesión |
+| --- | --- | --- |
+| — pendiente — | | |
+
+## Sesiones
+
+El mapeo avanza por sesiones cortas, de 45 minutos como máximo, para que nadie conteste cansado.
+Cada sesión se registra aquí al cerrarla, y la siguiente arranca desde la última fila.
+
+| # | Fecha | Etapa | Con quién (rol) | Minutos | Qué quedó |
+| --- | --- | --- | --- | --- | --- |
+| — pendiente — | | | | | |
 
 ## Pendientes que bloquean
 
