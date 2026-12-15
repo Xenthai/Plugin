@@ -34,7 +34,7 @@ A pending marker is not the only gap. A filled field can still be weak. Grade ea
 | **Captured** | A document, a system record, or two people who agree |
 | **Reported** | One person said it, uncontradicted |
 | **Inferred** | Deduced from something adjacent, nobody said it |
-| **Absent** | `— pendiente —` |
+| **Absent** | `— pendiente —`, `— omitido —` or `— no se sabe —` |
 
 Two errors to avoid, and they run in the same direction. Grading something **captured** because one
 person was confident — confidence is not corroboration. And grading something **reported** when
@@ -55,6 +55,12 @@ the field is badly specified and gets rewritten:
 | **Derive** | Where to look and the arithmetic, routed to `company-evidence` |
 | **Observe** | Who to sit with, doing what, for how long |
 
+Two markers change the action. A field marked **`— no se sabe —`** was asked and nobody knew: never
+Ask the same role again — Request, Derive, Observe, or Ask a different role, and keep it listed as a
+finding, because what a company cannot say about itself is where the diagnosis starts. A field marked
+**`— omitido —`** was skipped by choice: it stays an Ask, for a later session than the one that
+skipped it. `capabilities/company/doctrine/ROADMAP.md` §3 carries why.
+
 `SESSION.md` §1 governs who a question goes to. Use it: a question about how the work runs goes to
 whoever runs it, and asking a director instead produces the designed answer rather than the real one.
 
@@ -69,7 +75,8 @@ Nobody wants the same question in three meetings. Reorder the whole set by who a
 **Pedirle además:** <documentos o accesos>
 ```
 
-Blocking questions first, then general to specific. **Roles, not names** — `03-procesos/INDICE.md` §2's rule
+Write the minutes honestly, because `tools/roadmap.mjs` cuts each role's list into sessions of at
+most 45 minutes and 12 questions — the wizard the direction sees. Blocking questions first, then general to specific. **Roles, not names** — `03-procesos/INDICE.md` §2's rule
 holds here: people leave, and a name makes the row personal data.
 
 ## 5 · Give the verdict, and never advance in silence
@@ -138,6 +145,7 @@ fields are covered. **Collecting past that point bills the client for no additio
 | File | Read it when |
 | --- | --- |
 | `capabilities/company/doctrine/SESSION.md` | §1 decides who each question goes to |
+| `capabilities/company/doctrine/ROADMAP.md` | A field is skipped or unknown, or the questions are being sized into sessions |
 | `capabilities/company/doctrine/EVIDENCE.md` | When a gap resolves to Derive rather than Ask |
 | `skills/engagement-resume/SKILL.md` | The overall position. This skill answers what is missing, that one answers where we are |
 | `tools/coverage.mjs --help` | The options. Trust it over this file |

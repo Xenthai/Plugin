@@ -36,8 +36,30 @@ machines could both write `0.1.0` and hold different code. A row written from a 
   touches what, findings classified on the X5 §2 matrix, remediation only on the owner's written approval, and a
   one-page report. It writes only to store documents that already exist (`02-inventario.md`,
   `06-specs/REGISTRO.md`, `04-evidencia/HALLAZGOS.md`).
-- **`capabilities/method/method.json`** re-exported from the Web repository with G2 as chapter 30.
+- **`capabilities/method/method.json`** re-exported from Web `main`: G2 as chapter 30, and field-guide step `brief-7` (the
+  ten-minute staff survey, X2.14), which the mapping roadmap picks up as a manual step.
 - Two trigger cases in `test/skill-triggers.json`.
+## [0.8.0] - 2026-12-15
+
+### Added — the mapping roadmap: a page the direction reads, published at setup and rebuilt after every session
+
+- **`engagement-roadmap`** publishes the roadmap as an artifact right after a company is bound, and republishes it
+  over the same artifact at the close of every mapping session. Its address lives in `00-ESTADO.md`
+  (`**Roadmap del mapeo:**`), so any later session, in any container, finds the same page. Decision 38.
+- **`tools/roadmap.mjs`** builds the page from the documents alone: every stage and step of the field guide, done when
+  the document a step leaves owes nothing or when `00-ESTADO.md` records it; the next session's questions from
+  `99-preguntas-abiertas.md`, cut into sessions of at most 45 minutes and 12 questions for one role; the archetype and
+  the processes to hunt; skipped and unknown fields. es-MX, written for the client's direction, no plugin vocabulary.
+- **Two new answer states**, `— omitido —` (skipped, asked again in a later session) and `— no se sabe —` (nobody
+  knows: a finding, attacked with evidence, never re-asked of the same person), in `lib/markers.mjs`. `status.mjs`
+  counts skipped as pending and reports unknown apart; `coverage.mjs` treats both as gaps.
+- **`00-ESTADO.md`** gains "Ruta de la guía de campo" (step states that leave no document) and "Sesiones".
+- **The journal hook** tells the session the roadmap is stale when `00-ESTADO.md` — the document a session writes
+  last — is written. Hooks do not run in chat on the web, so in a claude.ai project the skill's closing order is the
+  control.
+- `plugin-setup` publishes the roadmap and opens the first session instead of ending at the checklist;
+  `engagement-resume` runs each next session from the roadmap; `engagement-coverage` and `SESSION.md` handle a skip and
+  an "I don't know". Doctrine in `capabilities/company/doctrine/ROADMAP.md`; tests in `test/roadmap.test.mjs`.
 
 ## [0.7.0] - 2026-10-18
 

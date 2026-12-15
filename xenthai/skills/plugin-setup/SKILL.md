@@ -17,20 +17,20 @@ row carries who executes it (`Ejecuta` — `consultant`, `client`, or a named sk
 leaves (`Deja`).
 
 This skill does not do the work of `company-new` or `company-intake`. It sequences them, and it adds
-three steps the field guide does not carry, because they are this plugin's own mechanics and never
-the playbook's method: sharing the assets folder, sharing the digest folder, and running the digest
-routine once.
+four steps the field guide does not carry, because they are this plugin's own mechanics and never
+the playbook's method: publishing the mapping roadmap, sharing the assets folder, sharing the digest
+folder, and running the digest routine once. The roadmap needs nobody; the other three need a person.
 
 ## Your first reply is the whole list, before you run anything
 
-**Print the table's rows for those three stages, in order, then the three plugin-only steps below
+**Print the table's rows for those three stages, in order, then the four plugin-only steps below
 them.** Not a summary, not "empecemos" — the whole sequence, with who does each row and what it
 leaves, so the operator can read the entire visit before it starts and can see what they have to ask
 the client for.
 
 This is the point of the skill. An operator standing at a client's desk needs the list in front of
 them, not discovered one row at a time; and the rows whose `Ejecuta` is `client` are the ones worth
-knowing about before you are half-way in. Render the table's rows, then the three plugin-only steps,
+knowing about before you are half-way in. Render the table's rows, then the four plugin-only steps,
 then say what you need first.
 
 In the operator's own language. The session's start-up announcement carries that rule.
@@ -117,10 +117,30 @@ and cannot read local files, and the journal on this machine is the entire input
   create in minutes when that happens. Provisioning six routines now trains the client to ignore all
   of them, which is the exact outcome `09-rutinas.md` refuses.
 
+## Right after the binding: publish the roadmap, then open the first session
+
+Once `company-new` has bound the company and `plugin-doctor` is green, the rest of the engagement
+runs as a guided sequence of short sessions, and the consultant should not have to remember to ask
+for any of it. So, without waiting to be asked:
+
+1. **Materialise `00-ESTADO.md`** if it does not exist (`tools/scaffold.mjs --document
+   mapeo-empresa/00-ESTADO.md`). In its "Ruta de la guía de campo" table record the rows of
+   `preparation`, `day-one-setup` and `day-one-framing` this visit saw: `hecho` for what was done,
+   `omitido` for what was deferred, and — in a claude.ai project — `no aplica` for the Desktop-only
+   install steps. Upload it to the store.
+2. **Run `engagement-roadmap`** for the first publish. Its address goes into `00-ESTADO.md`, and the
+   consultant hears that the page is private until they share it with the direction.
+3. **Hand off to `engagement-resume`**, which opens the first session — the four questions of the
+   profile, with whoever actually decides. Do not close on "listo": a setup that ends without the
+   next session named is where an engagement stalls.
+
+`capabilities/company/doctrine/ROADMAP.md` carries why the page is built this way and how each later
+session closes.
+
 ## Close by reporting the state, not by declaring success
 
 Read the field guide's three stages back, each row marked done or owed with who owes it, then the
-three plugin-only steps the same way. Then:
+plugin-only steps the same way, with the roadmap's address. Then:
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/tools/journal.mjs" --event phase_start --capability company \
@@ -155,6 +175,7 @@ Company files change through `Write` and `Edit` only. `capabilities/company/doct
 | `capabilities/method/tables/field-guide.md` | Always — stages `preparation`, `day-one-setup`, `day-one-framing` are this visit's checklist |
 | `INSTALL.md` | Always — it is the machine-level runbook that carries the mechanics the table doesn't |
 | `capabilities/company/doctrine/SCHEDULING.md` | The digest routine, and every later routine |
+| `capabilities/company/doctrine/ROADMAP.md` | The roadmap is first published, and the first session is opened |
 | `capabilities/naming/doctrine/naming.md` | A routine or a Doc is about to be named |
 | `capabilities/company/doctrine/INTAKE.md` | The store already holds documents |
 | `capabilities/company/doctrine/SESSION.md` | Anything in this visit will be asked of a person |
