@@ -132,6 +132,7 @@ is a deliberate scope boundary, not a missing label.
 | | `engagement-coverage` | What is still missing, as questions addressed to a role — and whether the next phase may start |
 | | `engagement-roadmap` | The mapping roadmap the company's direction reads: every field-guide stage, the next short session's questions, what was skipped and what nobody knows. Published at setup and republished at the close of every session |
 | | `process-baseline` | The before, while it still exists. It cannot be reconstructed afterwards |
+| | `engagement-audit` | The AI a company already runs (playbook G2): what each system reads and writes, access closed only on written approval, a one-page report |
 | **Brand** | `brand` | The entry point for a company's identity, voice, claims register and manual; social and design read what it produces |
 | | `brand-identity` | Comunicación phase 1, owned by the brand track — names, sector, regulator, who approves a public claim, who actually decides |
 | | `brand-voice` | Comunicación phase 2, owned by the brand track — voice derived from what they already published, as word-level rules |

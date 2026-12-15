@@ -781,6 +781,22 @@
       "split": "test",
       "kind": "near-miss",
       "why": "Headline and CTA sound like interface copy, but a homepage that has to sell is persuasion, which brand-copy owns."
+    },
+    {
+      "id": "engagement-audit-existing-bots-es",
+      "query": "Ya tenemos un bot de WhatsApp y unos flujos en Zapier que armó alguien que ya se fue; nadie sabe a qué tienen acceso. Revísalos.",
+      "expected": "engagement-audit",
+      "split": "train",
+      "kind": "target",
+      "why": "AI already in production whose access nobody can describe is exactly what the audit owns."
+    },
+    {
+      "id": "engagement-audit-not-baseline-en",
+      "query": "Before we automate the invoicing process, measure how long it takes today and how often it gets redone.",
+      "expected": "process-baseline",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Measuring a process before changing it is the baseline, not an audit of existing AI."
     }
   ]
 }

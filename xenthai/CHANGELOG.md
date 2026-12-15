@@ -26,6 +26,19 @@ installed from. It identifies exactly one tree, which is what this claim always 
 machines could both write `0.1.0` and hold different code. A row written from a working copy says
 `dev`, which is honest about being unreleasable rather than borrowing a number.
 
+## 2026-12-15
+
+### Added — `engagement-audit`, the audit of AI a company already runs
+
+- **`skills/engagement-audit/SKILL.md`** implements the playbook's new **G2 · Auditoría de la IA que ya existe**, the
+  method behind xenth.ai's "Auditoría de la IA que ya tienes", which until now had no chapter or skill. Read-only
+  agreements first, four places to find what runs, one inventory row and one X5 §3 sheet per system, the map of what
+  touches what, findings classified on the X5 §2 matrix, remediation only on the owner's written approval, and a
+  one-page report. It writes only to store documents that already exist (`02-inventario.md`,
+  `06-specs/REGISTRO.md`, `04-evidencia/HALLAZGOS.md`).
+- **`capabilities/method/method.json`** re-exported from Web `main`: G2 as chapter 30, and field-guide step `brief-7` (the
+  ten-minute staff survey, X2.14), which the mapping roadmap picks up as a manual step.
+- Two trigger cases in `test/skill-triggers.json`.
 ## [0.8.0] - 2026-12-15
 
 ### Added — the mapping roadmap: a page the direction reads, published at setup and rebuilt after every session

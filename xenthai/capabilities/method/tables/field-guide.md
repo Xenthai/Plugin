@@ -47,6 +47,7 @@
 | Brief de negocio | Levantar el organigrama real contra el formal | company-intake | mapeo-<empresa>/01-personas.md | Dirección general |
 | Brief de negocio | Capturar la oferta: productos, servicios y términos | company-offer | mapeo-<empresa>/01-oferta/OFERTA.md | Dirección general |
 | Brief de negocio | Escribir el brief de negocio sin proponer soluciones | company-intake | mapeo-<empresa>/01-empresa.md | Dirección general |
+| Brief de negocio | Enviar la encuesta breve a todo el personal | consultant |  | Dirección general, Todo el personal |
 | Arqueología documental | Leer la estructura de carpetas antes de abrir un archivo | company-evidence |  | Quien resguarda los archivos |
 | Arqueología documental | Muestrear entre 15 y 30 documentos de transacción | company-evidence | mapeo-<empresa>/07-datos/ | Consultor |
 | Arqueología documental | Buscar patrones en correo y hojas de cálculo | company-evidence |  | Consultor |
