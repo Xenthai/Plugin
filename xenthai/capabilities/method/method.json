@@ -1,8 +1,8 @@
 {
   "source": {
     "repo": "Xenthai/Web",
-    "commit": "c92e5cc601a0610e2f057ce851d2d432cc426182",
-    "committedAt": "2026-10-15T08:30:10-06:00"
+    "commit": "955d1fa4348195e58cb32abbef139270a7f34838",
+    "committedAt": "2026-12-15T02:13:52+00:00"
   },
   "datasets": {
     "phases": {
@@ -664,6 +664,28 @@
               "plugin-setup",
               "company-new",
               "plugin-doctor"
+            ],
+            "doctrine": [],
+            "tools": [],
+            "scaffold": []
+          }
+        },
+        {
+          "id": "G2",
+          "source": {
+            "chapter": "00",
+            "section": "Guías de campo"
+          },
+          "part": "guides",
+          "code": "G2",
+          "title": "Auditoría de la IA que ya existe",
+          "type": "guia",
+          "order": 30,
+          "sourceFile": "guias/G2-auditoria-ia-existente.md",
+          "slug": "guias/g2-auditoria-ia-existente",
+          "implementers": {
+            "skills": [
+              "engagement-audit"
             ],
             "doctrine": [],
             "tools": [],

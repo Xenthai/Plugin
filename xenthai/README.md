@@ -104,7 +104,7 @@ claude plugin list && claude plugin marketplace list
 
 ## What it does today
 
-Forty-seven skills, all of our own; ideas from other authors are rewritten and credited in `NOTICE.md`. The
+Forty-eight skills, all of our own; ideas from other authors are rewritten and credited in `NOTICE.md`. The
 routers bind the session and decide which phase a company is in; the rest do one thing each.
 
 **The two tracks are numbered independently.** Comunicación runs phases 0, 1 and 2; operación runs
@@ -131,6 +131,7 @@ is a deliberate scope boundary, not a missing label.
 | | `process` | The router for the operación track |
 | | `engagement-coverage` | What is still missing, as questions addressed to a role — and whether the next phase may start |
 | | `process-baseline` | The before, while it still exists. It cannot be reconstructed afterwards |
+| | `engagement-audit` | The AI a company already runs (playbook G2): what each system reads and writes, access closed only on written approval, a one-page report |
 | **Brand** | `brand` | The entry point for a company's identity, voice, claims register and manual; social and design read what it produces |
 | | `brand-identity` | Comunicación phase 1, owned by the brand track — names, sector, regulator, who approves a public claim, who actually decides |
 | | `brand-voice` | Comunicación phase 2, owned by the brand track — voice derived from what they already published, as word-level rules |
