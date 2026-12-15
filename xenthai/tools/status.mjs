@@ -5,6 +5,7 @@ import { copyFromPieces, readsAsSpanish } from "./legible.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readCompany } from "../lib/company.mjs";
+import { OWED, OWED_ALL, countMarkers } from "../lib/markers.mjs";
 import { STORE_DOCUMENTS, familyDir, familyPattern, resolveForCompany } from "../lib/store-layout.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -26,12 +27,16 @@ pending and there is too little text to judge.
   --pending         List the pending field labels, not only the counts.
   --json            Machine-readable output.
 
+A field marked "— omitido —" was skipped by the person asked and is counted as pending, since it is
+still owed. A field marked "— no se sabe —" is counted apart: nobody at the company knows it, so it
+is a finding to attack with evidence, not a question to repeat.
+
 Exit 0 when every document exists, is owned, and reads as es-MX. Exit 1 otherwise — a missing
 document is a phase that never ran, and a document in the wrong language is a delivery defect,
 neither of which is a cosmetic gap.
 `;
 
-const PENDING = /—\s*pendiente\s*—/g;
+const PENDING = OWED_ALL;
 
 const args = {};
 const argv = process.argv.slice(2);
@@ -71,12 +76,12 @@ const companyName = ctx.company?.name ?? null;
 const pendingLabels = (text) => {
   const labels = [];
   for (const line of text.split(/\r?\n/)) {
-    if (!/—\s*pendiente\s*—/.test(line)) continue;
+    if (!OWED.test(line)) continue;
     const row = /^\s*\|\s*([^|]+?)\s*\|/.exec(line);
     const bold = /^\s*\*\*([^*]+?):?\*\*/.exec(line);
     const bullet = /^\s*[-*]\s+(.*)$/.exec(line);
     const label = (row?.[1] ?? bold?.[1] ?? bullet?.[1] ?? line).trim();
-    if (label && !/^—\s*pendiente/.test(label)) labels.push(label.slice(0, 60));
+    if (label && !/^—\s*(pendiente|omitido)/.test(label)) labels.push(label.slice(0, 60));
   }
   return labels;
 };
@@ -178,6 +183,8 @@ const report = STORE_DOCUMENTS.map((doc) => {
     document: displayName,
     exists,
     pending: exists ? (text.match(PENDING) ?? []).length : null,
+    skipped: exists ? countMarkers(text).skipped : null,
+    unknown: exists ? countMarkers(text).unknown : null,
     labels: exists ? pendingLabels(text) : [],
     language: exists ? readsAsSpanish(text) : null,
     owedBy: doc.owners,
@@ -246,6 +253,8 @@ const wrongLanguage = [...report, ...produced].filter((r) => r.exists && r.langu
 const missing = report.filter((r) => !r.exists);
 const unowned = report.filter((r) => r.unowned);
 const totalPending = report.reduce((n, r) => n + (r.pending ?? 0), 0);
+const totalSkipped = report.reduce((n, r) => n + (r.skipped ?? 0), 0);
+const totalUnknown = report.reduce((n, r) => n + (r.unknown ?? 0), 0);
 
 if (args.json) {
   process.stdout.write(
@@ -253,6 +262,8 @@ if (args.json) {
       {
         company: ctx.company?.name ?? args.company,
         totalPending,
+        totalSkipped,
+        totalUnknown,
         missing: missing.map((r) => r.document),
         unowned: unowned.map((r) => r.document),
         wrongLanguage: wrongLanguage.map((r) => r.document),
@@ -295,7 +306,7 @@ if (args.json) {
       process.stdout.write(`  ${r.document.padEnd(33)} ${lang}\n`);
     }
   }
-  process.stdout.write(`\n  ${totalPending} campos pendientes · ${missing.length} documentos ausentes\n`);
+  process.stdout.write(`\n  ${totalPending} campos pendientes (${totalSkipped} omitidos) · ${totalUnknown} sin respuesta conocida · ${missing.length} documentos ausentes\n`);
   if (unowned.length) {
     process.stdout.write(`  DEFECTO DEL PLUGIN: ${unowned.map((r) => r.document).join(", ")} no tiene fase que lo llene\n`);
   }

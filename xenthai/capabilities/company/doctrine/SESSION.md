@@ -97,6 +97,11 @@ So the sequence is: stop, leave the remaining fields as `— pendiente —`, and
 pending field is a working state that every scaffold in this plugin is built to carry. **A guessed
 field is not recoverable** — once written it reads exactly like a known one.
 
+The person may also stop a single question rather than the session. Tell them at the start that
+both are allowed: *"si alguna no la quiere contestar hoy, la dejamos para otra sesión; y si nadie lo
+sabe, también es una respuesta útil"*. Write `— omitido —` for the first and `— no se sabe —` for the
+second, never a guess. `ROADMAP.md` §3 says what each one sets in motion.
+
 People also judge an experience by its hardest moment and by its last one. Do not end on the
 hardest question. Put an easy, concrete one last, so the session the client remembers is one they
 could answer.

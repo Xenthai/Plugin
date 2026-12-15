@@ -58,6 +58,27 @@ that already work wastes the session.
 Then hand off. `capabilities/company/doctrine/SESSION.md` governs how the next session is run if it
 involves asking a person anything.
 
+## When the next step is a session with a person: run it as the roadmap's next session
+
+The mapping is a wizard of short sessions, so nobody has to remember what to ask next — the
+documents already say it. When the next step involves asking someone anything:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/tools/roadmap.mjs" --json
+```
+
+Its `nextSession` is the session to hold: one role, at most 45 minutes and 12 questions, written
+out. Say at the start how many questions there are and that the person may skip one or say they do
+not know — both are recorded (`— omitido —`, `— no se sabe —`) and neither is a failure. Run the
+questions through the phase skill the table below names, which knows its document. If `nextSession`
+is null and the phase has no questions written yet, the phase skill's own opening questions are the
+session.
+
+**Close every session in the order `capabilities/company/doctrine/ROADMAP.md` §4 sets**: answers in
+their documents, `engagement-coverage` to rewrite the open questions, then `00-ESTADO.md` — its step
+states and a row in "Sesiones" — written last, then `engagement-roadmap` to republish the page, then
+every changed document uploaded to the store.
+
 ## Which phase owes what
 
 | What `status` shows | The phase that is live | Hand off to |
@@ -111,6 +132,7 @@ Company files change through `Write` and `Edit` only. `capabilities/company/doct
 | File | Read it when |
 | --- | --- |
 | `capabilities/company/doctrine/SESSION.md` | The next step involves asking a person anything |
+| `capabilities/company/doctrine/ROADMAP.md` | A session is about to start or close — its size, the answer states and the closing order |
 | `capabilities/company/doctrine/INTAKE.md` | Documents exist that this engagement did not produce |
 | `capabilities/report/doctrine/REPORTING.md` | A cadence is due |
 | `node tools/status.mjs --help` | Before quoting any column from this file |

@@ -2,6 +2,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { readCompany } from "../lib/company.mjs";
+import { GAP, GAP_ALL, UNKNOWN } from "../lib/markers.mjs";
 import { STORE_DOCUMENTS, familyDir, familyPattern, resolveForCompany } from "../lib/store-layout.mjs";
 
 const HELP = `Xenth AI coverage — what is still missing, who holds it, and whether the next phase may start.
@@ -130,7 +131,7 @@ const HOLDER = {
   "mapeo-empresa/09-rutinas.md": "quien dirige la empresa",
 };
 
-const PENDING = /—\s*pendiente\s*—/g;
+const PENDING = GAP_ALL;
 
 const args = {};
 const argv = process.argv.slice(2);
@@ -173,7 +174,7 @@ const companyName = ctx.company?.name ?? null;
  * The `Esquema:` line every scaffold opens with is skipped: it is document metadata, not a field
  * anybody is owed.
  */
-const pendingLabels = (text) => {
+const pendingLabels = (text, re = GAP) => {
   const labels = [];
   let section = "";
   let header = null;
@@ -181,7 +182,7 @@ const pendingLabels = (text) => {
     const h = /^#{2,3}\s+(.*)$/.exec(line);
     if (h) {
       section = h[1]
-        .replace(/—\s*pendiente\s*—/g, "")
+        .replace(GAP_ALL, "")
         .replace(/[·\s]+$/, "")
         .trim();
       header = null;
@@ -191,30 +192,30 @@ const pendingLabels = (text) => {
     if (cells) {
       const parts = cells[1].split("|").map((c) => c.trim());
       if (parts.every((c) => /^:?-{2,}:?$/.test(c))) continue;
-      if (!/—\s*pendiente\s*—/.test(line)) {
+      if (!re.test(line)) {
         header = parts;
         continue;
       }
       if (/^\*\*Esquema/.test(line)) continue;
       const first = parts[0];
-      const named = first && !/^—\s*pendiente/.test(first) && !/^[A-Z]?\d+$/.test(first);
+      const named = first && !/^—\s*(pendiente|omitido|no\s+se\s+sabe)/.test(first) && !/^[A-Z]?\d+$/.test(first);
       if (named) {
         labels.push(`${section} :: ${first}`.slice(0, 90));
       } else {
         parts.forEach((c, i) => {
-          if (!/—\s*pendiente\s*—/.test(c)) return;
+          if (!re.test(c)) return;
           const name = header?.[i]?.replace(/\*/g, "").trim();
           if (name) labels.push(`${section} :: ${name}`.slice(0, 90));
         });
       }
       continue;
     }
-    if (!/—\s*pendiente\s*—/.test(line)) continue;
+    if (!re.test(line)) continue;
     if (/^\s*(\*\*Esquema|·)/.test(line)) continue;
     const bold = /^\s*\*\*([^*]+?):?\*\*/.exec(line);
     const bullet = /^\s*[-*]\s+(.*)$/.exec(line);
     const label = (bold?.[1] ?? bullet?.[1] ?? line).trim();
-    if (label && !/^—\s*pendiente/.test(label)) labels.push(`${section} :: ${label}`.slice(0, 90));
+    if (label && !/^—\s*(pendiente|omitido|no\s+se\s+sabe)/.test(label)) labels.push(`${section} :: ${label}`.slice(0, 90));
   }
   return [...new Set(labels)];
 };
@@ -237,12 +238,14 @@ const familyRows = (doc) => {
   if (files.length === 0) return { exists: false, pending: null, labels: [] };
   let pending = 0;
   const labels = [];
+  const unknown = [];
   for (const f of files) {
     const text = readFileSync(join(dir, f), "utf8");
     pending += (text.match(PENDING) ?? []).length;
     labels.push(...pendingLabels(text));
+    unknown.push(...pendingLabels(text, UNKNOWN));
   }
-  return { exists: true, pending, labels: [...new Set(labels)] };
+  return { exists: true, pending, labels: [...new Set(labels)], unknown: [...new Set(unknown)] };
 };
 
 const rows = expected
@@ -255,8 +258,9 @@ const rows = expected
     let exists;
     let pending;
     let labels;
+    let unknown;
     if (doc?.family) {
-      ({ exists, pending, labels } = familyRows(doc));
+      ({ exists, pending, labels, unknown = [] } = familyRows(doc));
     } else {
       const resolved = resolveForCompany(name, companyName);
       const path = join(ctx.root, ...resolved.split("/"));
@@ -264,10 +268,11 @@ const rows = expected
       const text = exists ? readFileSync(path, "utf8") : "";
       pending = exists ? (text.match(PENDING) ?? []).length : null;
       labels = exists ? pendingLabels(text) : [];
+      unknown = exists ? pendingLabels(text, UNKNOWN) : [];
     }
     const blocking = labels.filter((l) => isBlocking(name, l));
     const [track, phase] = PHASE[name] ?? ["—", "—"];
-    return { document: name, track, phase, exists, pending, blocking, labels, holder: HOLDER[name] ?? null };
+    return { document: name, track, phase, exists, pending, blocking, labels, unknown, holder: HOLDER[name] ?? null };
   });
 
 /**
