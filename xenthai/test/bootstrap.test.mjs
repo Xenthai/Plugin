@@ -135,7 +135,16 @@ const check = (name, fn) => cases.push([name, fn]);
  * announcement still arrived, inside the budget, with the lock released for the next session.
  */
 check("an npm that never returns is killed at the bound and the full announcement still arrives, lock released", () => {
-  const bin = fakeNpm("sleep", "setTimeout(() => {}, 120_000);\n");
+  const bin = fakeNpm("sleep", `
+    import { existsSync } from "node:fs";
+    import { tmpdir } from "node:os";
+    process.chdir(tmpdir());
+    const lock = ${JSON.stringify(lockPath(PLUGIN))};
+    const wait = setInterval(() => {
+      if (!existsSync(lock)) clearInterval(wait);
+    }, 100);
+    setTimeout(() => clearInterval(wait), 120_000).unref();
+  `);
   const r = run({ cwd: COMPANY, pluginRoot: PLUGIN, bin });
   const row = installRows(COMPANY).at(-1);
   return [

@@ -3656,7 +3656,7 @@
           "id": "setup-5",
           "stage": "day-one-setup",
           "order": 5,
-          "title": "Instalar Node 22 LTS",
+          "title": "Instalar Node 26 LTS",
           "detail": "El plugin y su motor de render no corren en una versión anterior.",
           "executor": {
             "kind": "command",
