@@ -57,7 +57,7 @@ more often by models than by people, so every non-informative one is a permanent
 
 ## JavaScript
 
-- ESM only, `.mjs`, Node 20+. `require()` in an `.mjs` file throws at runtime.
+- ESM only, `.mjs`, Node 26 LTS (26.13.0+). `require()` in an `.mjs` file throws at runtime.
 - **No new npm dependencies** without a stated reason in the PR. Claude Code installs a plugin's
   dependencies with `--ignore-scripts` and a 60-second timeout: anything that needs a lifecycle
   script installs cleanly here and fails only on a client's machine. That is why this depends on

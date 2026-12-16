@@ -13,7 +13,7 @@ const FONTS = join(ENGINE, "fonts");
 const TEMPLATE = join(ENGINE, "template.html");
 const FORMATS = join(ENGINE, "formats.json");
 
-const MIN_NODE = 20;
+const MIN_NODE = "26.13.0";
 
 /**
  * Tried in this order, each launched by `channel`, which names a browser already on the machine:
@@ -97,8 +97,9 @@ const result = (name, status, reason, token = null, data = null) => ({
 
 const checkNode = () => {
   const version = `v${process.versions.node}`;
-  const major = Number.parseInt(process.versions.node, 10);
-  return major >= MIN_NODE
+  const [major, minor] = process.versions.node.split(".").map(Number);
+  const [requiredMajor, requiredMinor] = MIN_NODE.split(".").map(Number);
+  return major > requiredMajor || (major === requiredMajor && minor >= requiredMinor)
     ? result("node", "OK", `${version} (${MIN_NODE} or later required)`, version, { version })
     : result("node", "FAIL", `${version} is older than Node ${MIN_NODE}, which the plugin requires`, version, { version });
 };

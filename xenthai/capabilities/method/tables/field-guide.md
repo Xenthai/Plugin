@@ -9,7 +9,7 @@
 | Instalación del plugin | Iniciar sesión con la cuenta del cliente | client |  | Cliente |
 | Instalación del plugin | Activar Cowork | Claude Desktop → Cowork |  | Consultor |
 | Instalación del plugin | Activar la memoria de Claude Desktop | Claude Desktop → Configuración → Memoria |  | Consultor |
-| Instalación del plugin | Instalar Node 22 LTS | node --version |  | Consultor |
+| Instalación del plugin | Instalar Node 26 LTS | node --version |  | Consultor |
 | Instalación del plugin | Instalar el sincronizador de la nube del cliente | app |  | Consultor, Responsable de TI |
 | Instalación del plugin | En Windows, confirmar que el navegador del motor de render está disponible | app |  | Consultor |
 | Instalación del plugin | En macOS, instalar Chromium para el motor de render | npx playwright install chromium |  | Consultor |

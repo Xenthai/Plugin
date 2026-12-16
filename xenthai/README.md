@@ -329,7 +329,7 @@ whose browser download is exactly such a script.
 
 ## Requirements
 
-- Node 20 or later
+- Node 26 LTS (26.13.0 or later)
 - A Chromium-family browser on the machine. Windows has Edge already; macOS and Linux need a
   one-time `npx playwright install chromium`
 - The connectors in [MCP.md](MCP.md), authorized by a person

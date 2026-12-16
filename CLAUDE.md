@@ -163,7 +163,7 @@ naming the track:
 
 ## Requirements
 
-- Node 20+
+- Node 26 LTS (26.13.0+)
 - A Chromium-family browser on the machine (Windows has Edge; macOS/Linux need a one-time
   `npx playwright install chromium`) — its absence is why `doctor.test.mjs`, `render.test.mjs` and
   `template.test.mjs` report `browser:fail(none)` in a bare container.

@@ -19,7 +19,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=26.13.0"
   },
   "dependencies": {
     "playwright-core": "1.58.2"
