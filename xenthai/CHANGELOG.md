@@ -36,6 +36,8 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 - **`docs/operations/delivery.md`** describes how a change reaches a client's machine, the check, and the rollback by
   reverting on `main`; **`docs/README.md`** maps the documents. Neither ships: the plugin is still the `xenthai/` folder.
 - **`.editorconfig`** and **`.github/pull_request_template.md`** were added at the root.
+- **`AGENTS.md`** ends with «Standing rules of the owner»: the rules every agent follows here whatever its provider,
+  so none of them lives only in one tool's memory or settings.
 - Nothing in the plugin's code, skills, hooks or manifests changed.
 
 ## 2026-12-15

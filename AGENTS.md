@@ -209,3 +209,19 @@ Exceptions on record:
 - npm, not pnpm. Claude Code installs a plugin's dependencies with npm and `--ignore-scripts`.
 - This file is unnumbered and keeps its own headings; it covers the standard's topics under them. There is no
   `docs/ARCHITECTURE.md`: the Architecture section above is the architecture document.
+
+### Standing rules of the owner
+
+These hold for every agent, from any provider, in every Xenth AI repository (owner, 2026-12-17). Every repository's
+`AGENTS.md` carries this block with the same text: change it in all of them or in none.
+
+- Answer the owner in Spanish (Mexico), briefly and to the point. Challenge a request that is wrong or weak and say
+  why; do not agree in order to please.
+- Merge your own pull request once the check passes. Do not ask first.
+- Show a visible change to an interface to the owner, before and after, and wait for a yes before it merges.
+- Document the work here in the same pull request: the document that describes it and, when a rule changes, this file.
+  Nothing an agent needs may live only in a provider's memory, project settings or chat.
+- Run independent pieces of work in parallel when the tool allows it.
+- Ask before anything that cannot be undone: creating or deleting a Cloudflare resource, rotating or deleting a token
+  or a key, a deploy by hand, a remote migration by hand, erasing data.
+- Never paste a secret and never type one for the owner: they enter it themselves.
