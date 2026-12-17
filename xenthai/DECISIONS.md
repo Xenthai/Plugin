@@ -1098,3 +1098,26 @@ web, where hooks do not run, the skill's closing order is the whole control.
 
 **Reverses if** the playbook's field guide or store layout gains its own roadmap or session record, in which case the
 tool reads that instead of `00-ESTADO.md`; or if artifacts gain a way to be republished without a session.
+
+### 39 · This repository follows the Xenth AI repository standard, with its documents kept in `xenthai/`
+
+**Decision.** The repository adopts the platform's repository standard and delivery architecture
+(`Xenthai/SaaS`, `docs/platform/`): `AGENTS.md` holds the rules and `CLAUDE.md` is the single line `@AGENTS.md`;
+`.editorconfig` and `.github/pull_request_template.md` sit at the root; a root `docs/README.md` maps the documents and
+`docs/operations/delivery.md` describes how a change reaches a client. Two exceptions are taken. The documents stay in
+`xenthai/` (`DECISIONS.md`, `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `IDEAS.md`), and the toolchain is npm, not
+pnpm. There is no `docs/ARCHITECTURE.md`: the Architecture section of `AGENTS.md` is the architecture document.
+
+**Evidence.** The organization's repositories adopted one standard on 2026-12-17, so each is read the same way. The
+plugin ships as the `xenthai/` folder and `xenthai/test/ops.test.mjs` asserts the shape of the repository (the catalogue
+at the root, the plugin at `./xenthai`). Claude Code installs a plugin's dependencies with npm and `--ignore-scripts`,
+which is why `CONTRIBUTING.md` forbids a dependency that needs a lifecycle script. The platform standard records both
+exceptions in its § 9.
+
+**Rejected:** moving the plugin's documents into a root `docs/` tree (`docs/decisions/`, `docs/roadmap/`). It would
+split this file, the roadmap and the changelog from the plugin that cites them by path, and it would change the shipped
+shape the tests assert. Also rejected: switching to pnpm for uniformity, because the install path a client runs is npm.
+
+**Reverses if** the platform standard drops or changes these exceptions, or if the plugin stops shipping as one folder,
+for example when the catalogue and the plugin move to separate repositories because the desktop app can resolve a
+plugin in another repository.

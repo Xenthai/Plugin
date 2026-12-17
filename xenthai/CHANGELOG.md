@@ -26,6 +26,18 @@ installed from. It identifies exactly one tree, which is what this claim always 
 machines could both write `0.1.0` and hold different code. A row written from a working copy says
 `dev`, which is honest about being unreleasable rather than borrowing a number.
 
+## 2026-12-17
+
+### Changed — the repository's rules live in `AGENTS.md`, and delivery has its own guide
+
+- **`AGENTS.md`** now holds the rules that `CLAUDE.md` held; `CLAUDE.md` is the single line `@AGENTS.md`, so every agent
+  reads the same file. Two sections are new: Delivery, and Platform standard and exceptions
+  ([decision 39](DECISIONS.md)). The opening now says the catalogue lists two plugins.
+- **`docs/operations/delivery.md`** describes how a change reaches a client's machine, the check, and the rollback by
+  reverting on `main`; **`docs/README.md`** maps the documents. Neither ships: the plugin is still the `xenthai/` folder.
+- **`.editorconfig`** and **`.github/pull_request_template.md`** were added at the root.
+- Nothing in the plugin's code, skills, hooks or manifests changed.
+
 ## 2026-12-15
 
 ### Added — `engagement-audit`, the audit of AI a company already runs
