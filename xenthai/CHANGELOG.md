@@ -28,6 +28,11 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 
 ## 2026-12-19
 
+### Changed — `main` stays green
+
+- **`AGENTS.md`**: the owner's standing rules add one line: run the check before every merge, and fix or revert a red
+  `main` before anything else merges. Nothing in the plugin's code, skills, hooks or manifests changed.
+
 ### Changed — `playwright-core` 1.58.2 → 1.66.1
 
 - **`package.json`** and **`package-lock.json`** move the render engine's one dependency to the latest release. It is

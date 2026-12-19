@@ -218,6 +218,8 @@ These hold for every agent, from any provider, in every Xenth AI repository (own
 - Answer the owner in Spanish (Mexico), briefly and to the point. Challenge a request that is wrong or weak and say
   why; do not agree in order to please.
 - Merge your own pull request once the check passes. Do not ask first.
+- Keep `main` green: run the check before every merge, and when `main` is red, fix it or revert the cause before
+  anything else merges there. Never skip, disable or loosen a test to get green.
 - Show a visible change to an interface to the owner, before and after, and wait for a yes before it merges.
 - Document the work here in the same pull request: the document that describes it and, when a rule changes, this file.
   Nothing an agent needs may live only in a provider's memory, project settings or chat.
