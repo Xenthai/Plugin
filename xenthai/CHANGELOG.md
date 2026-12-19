@@ -26,6 +26,14 @@ installed from. It identifies exactly one tree, which is what this claim always 
 machines could both write `0.1.0` and hold different code. A row written from a working copy says
 `dev`, which is honest about being unreleasable rather than borrowing a number.
 
+## 2026-12-19
+
+### Changed — `playwright-core` 1.58.2 → 1.66.1
+
+- **`package.json`** and **`package-lock.json`** move the render engine's one dependency to the latest release. It is
+  still `playwright-core`, never `playwright`, and installs with `--ignore-scripts`. `npm test` passes 29/29 suites with
+  a Chromium on the machine. Nothing else in the plugin changed.
+
 ## 2026-12-17
 
 ### Changed — the repository's rules live in `AGENTS.md`, and delivery has its own guide
