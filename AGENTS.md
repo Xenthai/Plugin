@@ -223,6 +223,11 @@ These hold for every agent, from any provider, in every Xenth AI repository (own
 - Show a visible change to an interface to the owner, before and after, and wait for a yes before it merges.
 - Document the work here in the same pull request: the document that describes it and, when a rule changes, this file.
   Nothing an agent needs may live only in a provider's memory, project settings or chat.
+- Leave unfinished work in its repository, never only in a chat: accounts and providers share no chat, memory or
+  project, only the repositories. Before stopping, write the state (goal, branch or pull request, next step, open
+  decisions) in a pull request to the repository that owns it, in its roadmap or a handoff document it links; a
+  session from another account or provider reads that first. Work with no repository ends with a handoff summary the
+  owner carries. Never carry a client's or another employer's data, rates or documents across accounts.
 - Run independent pieces of work in parallel when the tool allows it.
 - Ask before anything that cannot be undone: creating or deleting a Cloudflare resource, rotating or deleting a token
   or a key, a deploy by hand, a remote migration by hand, erasing data.
