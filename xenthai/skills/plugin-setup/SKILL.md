@@ -130,7 +130,12 @@ for any of it. So, without waiting to be asked:
    install steps. Upload it to the store.
 2. **Run `engagement-roadmap`** for the first publish. Its address goes into `00-ESTADO.md`, and the
    consultant hears that the page is private until they share it with the direction.
-3. **Hand off to `engagement-resume`**, which opens the first session — the four questions of the
+3. **Print the project's instructions, filled in**, from
+   `capabilities/company/templates/PROJECT-INSTRUCTIONS.md`, ready to paste into the company's Claude
+   project. This is field-guide step `setup-11`, and a person pastes them: nothing here can write a
+   project's settings. On a machine the start-up hook makes every session open with the next step; in
+   a project on the web no hook runs, so without these instructions the mapping waits to be asked.
+4. **Hand off to `engagement-resume`**, which opens the first session — the four questions of the
    profile, with whoever actually decides. Do not close on "listo": a setup that ends without the
    next session named is where an engagement stalls.
 
@@ -176,6 +181,7 @@ Company files change through `Write` and `Edit` only. `capabilities/company/doct
 | `INSTALL.md` | Always — it is the machine-level runbook that carries the mechanics the table doesn't |
 | `capabilities/company/doctrine/SCHEDULING.md` | The digest routine, and every later routine |
 | `capabilities/company/doctrine/ROADMAP.md` | The roadmap is first published, and the first session is opened |
+| `capabilities/company/templates/PROJECT-INSTRUCTIONS.md` | The company's Claude project is created |
 | `capabilities/naming/doctrine/naming.md` | A routine or a Doc is about to be named |
 | `capabilities/company/doctrine/INTAKE.md` | The store already holds documents |
 | `capabilities/company/doctrine/SESSION.md` | Anything in this visit will be asked of a person |

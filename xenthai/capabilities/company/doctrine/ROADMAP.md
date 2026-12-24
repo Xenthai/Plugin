@@ -83,6 +83,17 @@ The mapping runs as a sequence of sessions, each one small enough that nobody an
 | The hook that says the page is stale | Runs | Does not run in chat on the web. The closing order in §4 is the only control, so it is followed every time |
 | Install steps of the field guide | Recorded as they happen | The Desktop-only install steps are recorded once as `no aplica` at setup |
 
+### What makes the next session start by itself
+
+Nobody should have to ask what comes next, so the opening is a control and not a habit:
+
+- **On a machine**, the start-up hook reads the documents and hands every new conversation the next
+  step, with the order to open with it. A resumed conversation is left alone.
+- **In a claude.ai project**, no hook runs. The project's own instructions carry the same order, from
+  `capabilities/company/templates/PROJECT-INSTRUCTIONS.md`, pasted once at setup.
+
+Both need somebody to open a conversation. Between sessions, nothing in this plugin moves by itself.
+
 ## 6. Publishing and republishing
 
 - **The first publish is part of setup**, right after the binding, so the direction has the page

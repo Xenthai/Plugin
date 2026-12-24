@@ -26,6 +26,17 @@ installed from. It identifies exactly one tree, which is what this claim always 
 machines could both write `0.1.0` and hold different code. A row written from a working copy says
 `dev`, which is honest about being unreleasable rather than borrowing a number.
 
+## 2026-12-24
+
+### Added — every new conversation opens with the next step of the mapping
+
+- **`hooks/bootstrap.mjs`** tells a session bound to a client which step the engagement owes next, and to open with it
+  without being asked. A resumed or compacted conversation, and a personal store, are left alone. When `00-ESTADO.md` is
+  not on the machine it says to read it from the store rather than reporting zero progress. Decision 40.
+- **`tools/roadmap.mjs --json`** gains `nextStep`: the next written session, or the first open field-guide step.
+- **`capabilities/company/templates/PROJECT-INSTRUCTIONS.md`**: the instructions of the company's Claude project, where
+  hooks do not run. `plugin-setup` prints them filled in at the first visit.
+
 ## 2026-12-19
 
 ### Changed — `main` stays green

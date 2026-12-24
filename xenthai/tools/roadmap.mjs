@@ -249,6 +249,24 @@ const markedFields = (root, companyName) => {
   return { skipped, unknown };
 };
 
+/**
+ * The one thing an engagement owes next, so a session can open with it instead of waiting for
+ * somebody to remember to ask. A written session wins over the field guide, because its questions
+ * came from the gaps in this company's own documents. Otherwise it is the first step nobody has
+ * done, and a skipped step comes back only once nothing else is open: offering it again right away
+ * would undo the skip.
+ */
+export const nextStep = ({ stages, nextSession }) => {
+  if (nextSession) {
+    return { kind: "session", role: nextSession.role, minutes: nextSession.minutes, questions: nextSession.questions.length };
+  }
+  const steps = stages.flatMap((s) => s.steps.map((step) => ({ ...step, stage: s.name })));
+  const open = steps.find((s) => s.state === "pending" || s.state === "progress") ?? steps.find((s) => s.state === "skipped");
+  if (!open) return null;
+  const { executor } = METHOD.fieldGuide.steps.find((s) => s.id === open.id);
+  return { kind: "step", id: open.id, title: open.title, stage: open.stage, skill: executor?.kind === "skill" ? executor.ref : null };
+};
+
 /** The whole roadmap as data: what the page shows, and what `--json` prints. */
 export const buildModel = ({ root, companyName, date, platform = null }) => {
   const mapeo = (file) => join(root, ...resolveForCompany(`mapeo-empresa/${file}`, companyName).split("/"));
@@ -284,6 +302,7 @@ export const buildModel = ({ root, companyName, date, platform = null }) => {
     currentStage: current ? current.id : null,
     stages,
     nextSession: sessions[0] ?? null,
+    nextStep: nextStep({ stages, nextSession: sessions[0] ?? null }),
     laterSessions: sessions.slice(1).map((s) => ({ role: s.role, minutes: s.minutes, count: s.questions.length })),
     skipped,
     unknown,
