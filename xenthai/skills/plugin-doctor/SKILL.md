@@ -79,7 +79,7 @@ depends on it may run.
 
 **4. Public link.** Read the permissions on the folder the company's assets go into. A share to
 "anyone with the link" shows as a permission of type `anyone`; its absence means the step was never
-done, and the connector cannot do it — a person sets it once, by hand, in Drive. Presence is a hint,
+done: offer it as `INSTALL.md` §6 says, and never open the folder without a yes. Presence is a hint,
 not proof: the only proof is opening one asset URL in a private window and seeing the image. **You
 cannot do that step. Say so**, ask the operator what they saw, and record their answer under their
 name. If `.company.json` carries `store.assets_public`, set it to what was observed — with `Edit`,

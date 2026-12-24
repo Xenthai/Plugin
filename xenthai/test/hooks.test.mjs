@@ -145,6 +145,16 @@ check("journal stamps the store kind, so a client's trail cannot be read as pers
   ];
 });
 
+/** A public link carries no address, and a notice that names nobody hides the widest share there is. */
+check("guard names a public link as one, in the notice and in the journal", () => {
+  const r = pre("mcp__abc__share_file", { fileId: "1FILE", permissionId: "anyoneWithLink", role: "reader" }, CO_A);
+  const last = rows(CO_A).at(-1);
+  return [
+    r.code === 0 && /with ANYONE WITH THE LINK as reader/.test(r.err) && last?.detail === "recipient: anyone with the link",
+    `exit ${r.code}; notice: ${r.err.trim()}; detail: ${last?.detail}`,
+  ];
+});
+
 check("guard does NOT block a store write to an unknown folder (no allowlist by design)", () => {
   const r = pre("mcp__abc__create_file", { title: "x", parentId: ROOT_B }, CO_A);
   return [r.code === 0, `exit ${r.code} — the journal, not the guard, carries this`];

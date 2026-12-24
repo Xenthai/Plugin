@@ -26,6 +26,20 @@ installed from. It identifies exactly one tree, which is what this claim always 
 machines could both write `0.1.0` and hold different code. A row written from a working copy says
 `dev`, which is honest about being unreleasable rather than borrowing a number.
 
+## 2026-12-24
+
+### Changed — the plugin's account of Claude matches Claude today
+
+- **Skills**: eight descriptions pointed at names their siblings no longer have (`use doctor`, `use setup`); they name the
+  real skill now, and `test/skills.test.mjs` refuses a stale one. `social` is no longer announced as mandatory.
+- **Sharing**: the session can open the assets folder to anyone with the link, and share the `digest` folder, once the
+  operator says yes. `INSTALL.md` §6 and §6b, `MCP.md`, `company-new`, `plugin-setup` and `plugin-doctor` said it could
+  not ([decision 41](DECISIONS.md)).
+- **`hooks/guard-company.mjs`**: a share by public link is announced and journaled as one, instead of with no recipient.
+- **Scheduling**: the doctrine and `INSTALL.md` §6b follow the desktop app's current names and limits,
+  and the opportunities routine reads the plugin's path from the start-up announcement, as §2 requires.
+- **`${CLAUDE_PLUGIN_ROOT}`**: the documents say where it resolves, a skill's text included.
+
 ## 2026-12-19
 
 ### Changed — `main` stays green

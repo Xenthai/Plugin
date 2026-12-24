@@ -26,7 +26,7 @@ The only work that is not code. Each of these looks like a defect when it fails 
 | ~~2026-09-02~~ **unblocked 2026-09-08** | `node test/skill-eval.mjs` — the routing evaluation, now 67 cases | Nothing. It ran twice, 201 calls each: **test split 90.8% then 86.2%** against an 80% gate | The only instrument that measures whether 22 skills route correctly. Two things it settled today. The **standing defect is `process`**, 2/12 then 0/12, losing to `process-map` six times in both runs — a real routing failure, now measured rather than assumed. And **the instrument's own spread is wide**: the same suite moved 4.6 points between two runs an hour apart with almost identical confusion pairs, so a single run's number is not a measurement and a change of a few points is not a result |
 | 2026-09-02 | `/doctor` — Claude Code's own built-in, which rightsizes skills and CLAUDE.md | An interactive terminal; the command does not open in the desktop Code tab | Not the plugin's `doctor` skill. It is the tool for the description-length question above |
 | 2026-09-02 | OAuth for seventeen MCP servers | claude.ai connector settings, or `/mcp` in an interactive session | Those capabilities are unavailable until authorised |
-| 2026-09-03 | `${CLAUDE_PLUGIN_ROOT}` resolving inside a skill's shell | A real install on a second machine | Every semantic journal entry from a skill depends on it, and the documentation covers hook commands rather than a skill's later shell command |
+| ~~2026-09-03~~ **unblocked 2026-12-24** | `${CLAUDE_PLUGIN_ROOT}` resolving inside a skill | Nothing. Claude Code's plugin reference now documents that it substitutes the variable in a skill's text | A doctrine file and a later shell command still do not get it, so the root the bootstrap hook announces stays |
 | 2026-09-03 | A first-session dry run against a real company | A client | The suites prove each part in isolation. **Nothing has yet proven the parts compose**, and this is the only item no suite can ever replace |
 | 2026-09-03 | Installing on a client's machine from the marketplace | Nothing. The repository is public, the catalogue resolves, and decision 17 says which surface adds it | Kept until an install runs on a machine that is not this one. Verified from the outside as served bytes, never as a completed install elsewhere — and on this machine the two surfaces were added in the order that fails |
 | 2026-09-03 | The plugin appearing in Cowork | A new Cowork session. Cowork keeps its own store at `~/.claude/cowork_plugins/`, reached with `--cowork`; it was empty, so the plugin was never there to be missing | Installed there now, 21 skills on disk. **Not measured in a session** — a running one mounts the store at start and will not see it |
@@ -1121,3 +1121,24 @@ shape the tests assert. Also rejected: switching to pnpm for uniformity, because
 **Reverses if** the platform standard drops or changes these exceptions, or if the plugin stops shipping as one folder,
 for example when the catalogue and the plugin move to separate repositories because the desktop app can resolve a
 plugin in another repository.
+
+### 41 · What the plugin says about Claude is re-read against its documentation, and a public link needs a yes, not a pair of hands
+
+**Decision.** The passages that describe Claude Code, the desktop app and the Drive connector were re-read against their
+documentation and tool definitions of 2026-12-24, and corrected where the product had moved. One changes who does the
+work: the session may open the assets folder to "anyone with the link" and share the `digest` folder, after the operator
+says yes to that folder by name. The guard still announces a share and never blocks it, and now says when the recipient
+is anyone with the link.
+
+**Evidence.** `share_file` takes `permissionId: "anyoneWithLink"`, which the documents said did not exist; the call was
+read in the tool's definition and not made against a client's folder. Eight descriptions sent work to a skill by a name it
+lost in the renaming (`use doctor`), and `test/skills.test.mjs` now refuses that. Scheduled tasks in the cloud no longer
+need a repository, and a session's recurring jobs expire after thirty days, not seven; the choice of a Desktop task stands
+on the two reasons left.
+
+**Rejected:** letting the session open the folder without asking, because the link reaches everyone and Drive does not
+say who used it. Also rejected: shortening the 49 descriptions in the same change. They cost about 7,200 tokens in every
+session, but they are the only trigger surface, and no routing measure could be run before and after.
+
+**Reverses if** the connector drops the public link, or Drive refuses it on clients' folders often enough that the manual
+step is the honest default.

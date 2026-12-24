@@ -70,16 +70,18 @@ const main = async () => {
   const { company, root } = ctx;
 
   if (isStoreWrite && /__share_file$/.test(tool)) {
-    const email = typeof input.emailAddress === "string" ? input.emailAddress.trim() : "(none)";
+    const email = typeof input.emailAddress === "string" ? input.emailAddress.trim() : "";
+    const isPublic = input.permissionId === "anyoneWithLink";
+    const recipient = isPublic ? "ANYONE WITH THE LINK" : email || (input.chatSpaceId ? "a Google Chat space" : "an unnamed recipient");
     const whose = isPersonal(company) ? `your own material in ${company.name}` : `${company.name}'s material`;
-    notice(`sharing ${whose} with ${email} as ${input.role ?? "?"}. Recorded in the journal.`);
+    notice(`sharing ${whose} with ${recipient} as ${input.role ?? "?"}. Recorded in the journal.`);
     record(
       {
         event: "ai_action",
         tool,
         target: { fileId: input.fileId ?? null, role: input.role ?? null },
         why: "share requested",
-        detail: `recipient domain: ${email.includes("@") ? email.split("@")[1] : "unknown"}`,
+        detail: isPublic ? "recipient: anyone with the link" : `recipient domain: ${email.includes("@") ? email.split("@")[1] : "unknown"}`,
       },
       event
     );

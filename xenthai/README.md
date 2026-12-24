@@ -104,7 +104,7 @@ claude plugin list && claude plugin marketplace list
 
 ## What it does today
 
-Forty-eight skills, all of our own; ideas from other authors are rewritten and credited in `NOTICE.md`. The
+Forty-nine skills, all of our own; ideas from other authors are rewritten and credited in `NOTICE.md`. The
 routers bind the session and decide which phase a company is in; the rest do one thing each.
 
 **The two tracks are numbered independently.** Comunicación runs phases 0, 1 and 2; operación runs

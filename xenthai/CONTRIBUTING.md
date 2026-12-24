@@ -64,8 +64,9 @@ more often by models than by people, so every non-informative one is a permanent
   `playwright-core` and never on `playwright`.
 - Never write client material through the shell. `Write` and `Edit` pass through the company guard;
   a shell redirect does not.
-- `${CLAUDE_PLUGIN_ROOT}` is guaranteed inside hooks. It is **not documented** for a skill's shell,
-  so a skill notes the fallback: the plugin root the bootstrap hook announces at session start.
+- `${CLAUDE_PLUGIN_ROOT}` is set inside hooks, and Claude Code substitutes it in the text of a skill.
+  It is **not** substituted in a doctrine file or set in a later shell command, so those rely on the
+  plugin root the bootstrap hook announces at session start.
 
 ## Skills
 
@@ -117,8 +118,8 @@ company's own audit trail and, later, the raw material for measuring what the pl
 Company documents are **markdown, always** — a Google Doc only exists in Drive and would break the
 storage adapter's agnosticism. Google Docs are **derived** artefacts generated for review, because
 comments are the approval mechanism and only a Doc returns them. The connector cannot rewrite a
-file's contents, so a revision is a new file, which leaves the lineage visible. It also cannot make
-a file public: "anyone with the link" on the assets folder is a one-time manual step per company.
+file's contents, so a revision is a new file, which leaves the lineage visible. It can open a folder
+to "anyone with the link", which is asked for by name once per company and never assumed.
 
 ## Tests
 

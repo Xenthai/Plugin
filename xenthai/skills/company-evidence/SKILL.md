@@ -1,6 +1,6 @@
 ---
 name: company-evidence
-description: Run operación phase 2 — derive real volumes, values, response times and conversion rates from the company's own files, folders, spreadsheets, mail and customer conversations, then contrast them against what people claimed. Use when the folders or the mailbox are reachable and the inventory session has not happened yet, when a client's figures need testing against their own records, when nobody can say how many of something there are per month, or when asked to go through a folder of quotes, orders or invoices. Desk work with no client present. For requesting documents use company-intake; for measuring durations use baseline.
+description: Run operación phase 2 — derive real volumes, values, response times and conversion rates from the company's own files, folders, spreadsheets, mail and customer conversations, then contrast them against what people claimed. Use when the folders or the mailbox are reachable and the inventory session has not happened yet, when a client's figures need testing against their own records, when nobody can say how many of something there are per month, or when asked to go through a folder of quotes, orders or invoices. Desk work with no client present. For requesting documents use company-intake; for measuring durations use process-baseline.
 ---
 
 # Operación phase 2 — evidence
