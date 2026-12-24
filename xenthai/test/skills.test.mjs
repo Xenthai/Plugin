@@ -134,6 +134,21 @@ check("routers and phase entries name a sibling and the condition that sends wor
   ];
 });
 
+/**
+ * A description sends work to a sibling by name, and a renamed skill leaves the old name behind in
+ * other people's descriptions. "use doctor" routes nowhere once the skill is `plugin-doctor`, so a
+ * last segment that no skill carries on its own is refused after a routing verb.
+ */
+const SHORT_NAMES = new Set(names.filter((n) => n.includes("-")).map((n) => n.split("-").slice(1).join("-")).filter((s) => !names.includes(s)));
+const staleRoutes = (front) =>
+  [...front.matchAll(/\b(?:uses?|is|invoke|run)\s+([a-z][a-z-]*)(?=\s*[.;,]|\s+instead|$)/gm)].map((m) => m[1]).filter((w) => SHORT_NAMES.has(w));
+
+check("no description routes to a skill by a name it no longer has", () => {
+  const bad = names.flatMap((n) => staleRoutes(parse(readFileSync(join(SKILLS, n, "SKILL.md"), "utf8")).front).map((w) => `${n} -> "${w}"`));
+  const caught = staleRoutes("connectors work, use doctor.").length === 1 && staleRoutes("connectors work, use plugin-doctor.").length === 0;
+  return [bad.length === 0 && caught, bad.length ? bad.join(", ") : `${SHORT_NAMES.size} short names, none used; the check catches one planted`];
+});
+
 check("every skill states its STOP conditions", () => {
   const bad = names.filter(
     (n) => !/^#{2,3}\s+.*STOP conditions/im.test(readFileSync(join(SKILLS, n, "SKILL.md"), "utf8"))

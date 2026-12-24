@@ -9,16 +9,16 @@ silently never runs.
 
 ## 1. The three mechanisms, and the one question that picks between them
 
-| | Cloud routine | Desktop scheduled task | `/loop`, `CronCreate` |
+| | Cloud scheduled task | Desktop scheduled task | `/loop`, `CronCreate` |
 | --- | --- | --- | --- |
 | Runs on | Anthropic's infrastructure | This machine | This machine |
-| **Reads local files** | **No — fresh clone** | **Yes** | Yes |
+| **Reads local files** | **No** | **Yes** | Yes |
 | Needs the machine on | No | Yes | Yes |
 | Needs the app open | No | **Yes** | Yes, and an open session |
-| Survives a restart | Yes | Yes | **No** |
-| Minimum interval | 1 hour | 1 minute | 1 minute |
+| Survives a restart | Yes | Yes | **Only if the session is resumed** |
+| Minimum interval | 1 hour from the form | 1 minute | 1 minute |
 | Costs subscription usage | Yes, plus a daily run cap | Yes | Yes |
-| Expires | No | No | **After 7 days** |
+| Expires | No | No | **Yes, after days** (30; 7 before Claude Code 2.1.330) |
 
 **Every routine in this plugin runs as a Desktop scheduled task.** It is the only mechanism that
 both persists and reads the company's local files, and the journal on the client's machine is the
@@ -28,8 +28,8 @@ An operating-system task running `node` is technically better for the determinis
 nothing, needs no app open, and cannot stall on a permission prompt. **It was deliberately not
 chosen**, and the reasoning is operational rather than technical:
 
-- **One place to look.** The Desktop Routines page lists every routine with its run history and its
-  skipped runs, each with the reason. Task Scheduler is a separate interface nobody opens, so a
+- **One place to look.** The Desktop Scheduled page (Routines, in some versions) lists every routine
+  with its run history and its skipped runs, each with the reason. Task Scheduler is a separate interface nobody opens, so a
   routine that stopped there stops invisibly.
 - **No administrator command on a client's machine.** Registering an OS task needs elevated
   PowerShell, which a client's own IT may refuse — and a setup step that sometimes cannot be
@@ -45,22 +45,22 @@ judgement gets the cheapest model and a prompt that runs one command and stops. 
 routine a capable model and an open-ended prompt is how it starts interpreting things nobody asked it
 to interpret.
 
-### Why a cloud routine is wrong here, specifically
+### Why a cloud task is wrong here, specifically
 
-Cloud routines are the better mechanism for most people and the wrong one for this plugin, for three
-independent reasons — any one of them is disqualifying:
+Cloud scheduled tasks are the better mechanism for most people and the wrong one for this plugin, for
+two independent reasons — either one is disqualifying:
 
-1. **No access to local files.** The published comparison says "No (fresh clone)". The execution
-   journal lives on the client's machine and is the entire input to every routine here. A cloud
-   routine cannot see it.
-2. **They belong to a person, not an engagement.** "Routines belong to your individual claude.ai
-   account… they count against your account's daily run allowance." Created on the client's machine
+1. **No access to local files.** The execution journal lives on the client's machine and is the input
+   to the routines here. A cloud task cannot see it.
+2. **They belong to a person, not an engagement.** Each one is tied to the claude.ai account that made
+   it and counts against that account's daily runs. Created on the client's machine
    they are the client's, consume the client's allowance, and act as the client.
-3. **They are repository-centric.** The form requires GitHub repositories, cloned each run. A
-   company's material is in its Drive and deliberately not in a repository.
+
+A cloud task no longer needs a repository and can use connectors, so a routine whose whole input is
+already in Drive could run there. Reason 2 still applies to it.
 
 `/loop` and `CronCreate` are disqualified by a single line: session-scoped, and recurring jobs expire
-after seven days. A client routine that quietly stops after a week is worse than none.
+after thirty days. A client routine that quietly stops after a month is worse than none.
 
 ## 2. The silent failure this mechanism has, and how to close it
 
@@ -128,7 +128,8 @@ takes minutes rather than a design session.
 
 Every routine is named by `capabilities/naming/doctrine/naming.md`: Type `Rutina`, the area as Subtipo.
 
-Each one is a Desktop scheduled task: **Code tab → Routines → New routine → Local**, with the working
+Each one is a Desktop scheduled task: **Scheduled → New task → Advanced settings →
+Only on this computer** (`INSTALL.md` §6b carries the earlier names), with the working
 folder set to the engagement folder. The instructions below are the whole prompt — self-contained by
 construction, with the lateness guard already in them.
 
@@ -165,8 +166,9 @@ median to be stable.
 
 ### Opportunities scan — semiannual
 
-> Corre `node "${CLAUDE_PLUGIN_ROOT}/tools/opportunities.mjs" --journal <raíz-del-almacén>` y lee la
-> skill `engagement-opportunities` antes de interpretar nada. Cada patrón es una repetición medida, no una
+> El anuncio de inicio de esta sesión trae la línea "Plugin root: <ruta>"; si no está, detente y dilo.
+> Corre `node "<ruta>/tools/opportunities.mjs" --journal <raíz-del-almacén>` y lee la skill
+> `engagement-opportunities` antes de interpretar nada. Cada patrón es una repetición medida, no una
 > recomendación: aplica la prueba de autónomo, recurrente y revisable, y deja los hallazgos en
 > `03-procesos/` con su procedencia visible. Si la bitácora no cubre suficientes periodos, dilo y no
 > bajes el umbral.

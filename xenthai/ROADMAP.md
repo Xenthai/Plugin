@@ -116,8 +116,7 @@ The MVP passes its own tests. These are the gaps a real engagement would hit on 
 
 | Item | Why | Waits on |
 | --- | --- | --- |
-| **Skill-trigger evaluation inside the gate** — the 58 cases in `test/skill-triggers.json` run on every change, not on request | Twenty skills now, up from six. A `description` is the only trigger surface and the measured failure mode is **under**-triggering: a skill that never fires is indistinguishable from a skill that does not exist. `test/skill-eval.mjs` exists and runs nowhere | Claude CLI and API access in CI, or a local pre-release step |
-| **Verify `${CLAUDE_PLUGIN_ROOT}` inside a skill's shell** on a real install | Every semantic journal entry from a skill depends on it, and the documentation does not say it resolves there. The bootstrap hook announces the path as a fallback, but the assumption is untested | A second machine |
+| **Skill-trigger evaluation inside the gate** — the cases in `test/skill-triggers.json` run before a description changes, not on request | Forty-nine skills, and their descriptions are both the only trigger surface and about 7,200 tokens added to every session. Shortening them is worth doing and unsafe without a routing measure before and after. `claude plugin eval` is now the native harness, with a run without the plugin as its baseline; `test/skill-eval.mjs` came first and still runs by hand | A signed-in Claude CLI |
 | **A first-session dry run against a real company** — every phase, in order, with the journal read back afterwards | The suites prove each part in isolation. Nothing has yet proven the parts compose, and the journal has never been read by `engagement-report` on rows a full engagement produced | `company-new` |
 
 ---

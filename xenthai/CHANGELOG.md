@@ -32,10 +32,22 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 
 - **`hooks/bootstrap.mjs`** tells a session bound to a client which step the engagement owes next, and to open with it
   without being asked. A resumed or compacted conversation, and a personal store, are left alone. When `00-ESTADO.md` is
-  not on the machine it says to read it from the store rather than reporting zero progress. Decision 41.
+  not on the machine it says to read it from the store rather than reporting zero progress. Decision 42.
 - **`tools/roadmap.mjs --json`** gains `nextStep`: the next written session, or the first open field-guide step.
 - **`capabilities/company/templates/PROJECT-INSTRUCTIONS.md`**: the instructions of the company's Claude project, where
   hooks do not run. `plugin-setup` prints them filled in at the first visit.
+
+### Changed — the plugin's account of Claude matches Claude today
+
+- **Skills**: eight descriptions pointed at names their siblings no longer have (`use doctor`, `use setup`); they name the
+  real skill now, and `test/skills.test.mjs` refuses a stale one. `social` is no longer announced as mandatory.
+- **Sharing**: the session can open the assets folder to anyone with the link, and share the `digest` folder, once the
+  operator says yes. `INSTALL.md` §6 and §6b, `MCP.md`, `company-new`, `plugin-setup` and `plugin-doctor` said it could
+  not ([decision 41](DECISIONS.md)).
+- **`hooks/guard-company.mjs`**: a share by public link is announced and journaled as one, instead of with no recipient.
+- **Scheduling**: the doctrine and `INSTALL.md` §6b follow the desktop app's current names and limits,
+  and the opportunities routine reads the plugin's path from the start-up announcement, as §2 requires.
+- **`${CLAUDE_PLUGIN_ROOT}`**: the documents say where it resolves, a skill's text included.
 
 ## 2026-12-23
 

@@ -36,22 +36,25 @@ own Drive, never in this repo.
 | Read a raw `.md` or `.json` byte-for-byte | `download_file_content` |
 | Write a document, an asset, or a journal revision | `create_file` |
 | Rename or move | `update_file` |
-| Grant a named person access | `share_file` |
+| Grant a named person access, or open the assets folder to anyone with the link | `share_file` |
 | Inspect who currently has access | `get_file_permissions` |
 
 **Without it:** the storage adapter falls back to the local filesystem. Work still happens and the
 journal still records, but nothing reaches the client and the comment-based approval gate does not
 exist. The plugin will tell you it is running in local mode rather than pretending otherwise.
 
-**Two limits of this connector that shape the design, verified rather than assumed:**
+**Two properties of this connector that shape the design, read from its own tool definitions:**
 
 - **`update_file` cannot change a file's contents** — only its title and parent folder. So a
   revision is a *new file*, never an edit in place. That is why the document lineage is explicit
   and versioned instead of overwritten.
-- **`share_file` only shares with a named email address.** There is no "anyone with the link"
-  option. A scheduler that fetches media by URL therefore needs that permission set **once, by
-  hand, on the assets folder**, and everything placed inside inherits it. If this step is skipped,
-  imports run with missing images. It belongs in the onboarding checklist for every company.
+- **The assets folder must be public by link, and opening it is a decision.** A scheduler that
+  fetches media by URL needs "anyone with the link" set **once on the assets folder**, and everything
+  placed inside inherits it. `share_file` can set it (`permissionId: "anyoneWithLink"`, role
+  `reader`), only after the operator says yes to that folder by name. Drive may refuse a folder the
+  connector did not create, and an organisation may forbid public links; then a person sets it in
+  Drive. If this step is skipped, imports run with missing images. It belongs in the onboarding
+  checklist for every company.
 
 **The journal lives here too, and for the same reason.** `<store root>/journal/` holds
 `<YYYY-MM>.rev-001.jsonl`, the month as it first stood, then `<YYYY-MM>.rev-<NNN>.delta-after-<R>.jsonl`
@@ -68,8 +71,9 @@ hook that can reach a connector: it uses the session's own connection, on events
 exists, so never on `SessionEnd`. `capabilities/company/doctrine/CONTROLS.md` §1b carries what may
 and may not be claimed about that.
 
-**Also worth knowing:** the connector exposes no revisions tool, so the plugin **cannot pin a
-Drive revision** (`keepForever`) before migrating a document. Drive keeps its own revision history
+**Also worth knowing:** the connector lists a file's revisions (`list_file_revisions`) and has no
+call to pin one, so the plugin **cannot keep a Drive revision** (`keepForever`) before migrating a
+document. Drive keeps its own revision history
 regardless, so the safety net exists — but it is Drive's, reachable through Drive's own interface,
 not something this plugin can guarantee programmatically. Migrations therefore write their own
 backup file first rather than relying on the store.

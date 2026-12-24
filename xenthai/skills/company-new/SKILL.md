@@ -128,9 +128,9 @@ images. So do not end this session with "listo": end it by reading this back, ma
 | 1 | Drive authorized in the client's own connector settings | Everything. Without it the skills load and look healthy until the first call | The client, in a browser |
 | 2 | This binding — manifest, store root, `plugin-doctor` green | Every store write | Done, here |
 | 3 | Documents already in the store adopted, not overwritten | The client's prior work survives | Done, here |
-| 4 | Assets folder shared **anyone with the link** | Scheduler imports. Skipping it is the most common silent failure | A person, in Drive's own interface |
-| 5 | `digest` folder created and shared with the practice as **Lector** | Continuous monitoring, and it is the only part that runs with nobody present | A person, in Drive's own interface |
-| 6 | The digest routine created **and run once**, approving its prompts | The digest actually appearing. A routine nobody ran once stalls on its first permission prompt and stops in silence | Desktop → Rutinas → Nueva rutina → Local |
+| 4 | Assets folder shared **anyone with the link** | Scheduler imports. Skipping it is the most common silent failure | Here, after a yes (`INSTALL.md` §6) |
+| 5 | `digest` folder created and shared with the practice as **Lector** | Continuous monitoring, and it is the only part that runs with nobody present | Here, after a yes |
+| 6 | The digest routine created **and run once**, approving its prompts | The digest actually appearing. A routine nobody ran once stalls on its first permission prompt and stops in silence | Desktop → Scheduled (Rutinas) → only on this computer |
 | 7 | `09-rutinas.md` created, with the digest routine already active | Absence detection. **A routine nobody wrote down cannot be noticed missing** | Done, here — see below |
 | 8 | `journal` folder in the store, and the binding declared | The journal outliving the machine. On an ephemeral binding it is the difference between an engagement with evidence and one without | Done, here |
 

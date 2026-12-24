@@ -74,9 +74,9 @@ declare, request or install a connector, and nothing here can sign on a client's
 Three more steps need a person and are **not in the field guide at all**, because they are this
 plugin's own mechanics rather than the playbook's method:
 
-- **Share the assets folder** "anyone with the link" — the Drive connector's `share_file` only
-  shares with a named email; "anyone with the link" is not in the API surface it can reach.
-- **Share the `digest` folder** with the practice's account as Lector — same limitation.
+- **Share the assets folder** "anyone with the link" — `share_file` can do it, and only the operator
+  can decide it: ask for a yes to that folder by name, then make the call.
+- **Share the `digest` folder** with the practice's account as Lector — same yes, same call.
 - **Run the digest routine once**, approving its prompts — a routine created and never run stalls on
   its first prompt and stops with no error anywhere.
 
@@ -170,8 +170,9 @@ Company files change through `Write` and `Edit` only. `capabilities/company/doct
   can tell which half is real.
 - **Nobody present knows the Drive folder id.** Stop rather than accept a name or a link. The guard
   compares ids, and a name does not prove identity.
-- **The operator asks you to do one of the two folder shares.** You cannot; the connector has no such
-  call. Say so and let them do it in Drive while you wait, rather than marking it done.
+- **Drive refuses one of the two folder shares.** The connector may not change a folder it did not
+  create, and an organisation may forbid public links. Say so and let the operator do it in Drive
+  while you wait, rather than marking it done.
 
 ## Reference material
 

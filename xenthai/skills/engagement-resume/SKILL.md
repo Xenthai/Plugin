@@ -1,6 +1,6 @@
 ---
 name: engagement-resume
-description: Answer where a company's engagement actually stands and what the next step is, then hand off to whichever phase owes it. Use when someone asks what to do next, where the work was left, whether a phase is finished, how far along the mapping is, or to pick the work back up after time away — and use it whenever the person asking is the client's own staff rather than the operator, because they will not know a skill's name and should not have to. Answers from the documents and the journal, never from memory. For the very first visit to a machine with no company bound yet, use setup.
+description: Answer where a company's engagement actually stands and what the next step is, then hand off to whichever phase owes it. Use when someone asks what to do next, where the work was left, whether a phase is finished, how far along the mapping is, or to pick the work back up after time away — and use it whenever the person asking is the client's own staff rather than the operator, because they will not know a skill's name and should not have to. Answers from the documents and the journal, never from memory. For the very first visit to a machine with no company bound yet, use plugin-setup.
 ---
 
 # Resume — where this engagement actually stands
