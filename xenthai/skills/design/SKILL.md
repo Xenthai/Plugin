@@ -1,6 +1,6 @@
 ---
 name: design
-description: Entry point for designing the user experience and interface of a product that ships, with its owner. Use for any UI or UX work on a product — a new screen or surface, a redesign, a mockup and its comment loop, a design-line pass (tokens, header, surfaces, pills), a review of a screen, diff or pull request before the owner sees it — and before writing any page code. Invoke before any design-ux-* or design-ui-* skill: this one owns the loop and dispatches the craft. For code, tests, commits and repository conventions use engineering; for publishable social material use social; for brand identity, voice, page copy that sells or a brand manual use brand.
+description: 'Entry point for designing a product''s experience and interface with its owner: a new screen, a redesign, a mockup and its comment loop, a review before the owner sees it. Use before any design-ux-* or design-ui-* skill and before page code. For code use engineering; for posts use social; for brand documents or page copy use brand.'
 ---
 
 # Design — mockup first, the owner's comments as the loop

@@ -1,6 +1,6 @@
 ---
 name: company-intake
-description: Request the files a company already has — constancia fiscal, org chart or payroll list, price list, a real quote and invoice, the software bill, a brand manual, any written procedure — and map the company from those instead of interviewing for every fact. Use at the start of a new company, when files a client sent need extracting, when a store already holds documents from earlier work that must be adopted rather than overwritten, or when a session stalls on facts nobody in the room knows. Produces 01-empresa.md. For what no document holds the phase skills interview — brand-identity for positioning, company-offer for prices, process-map for how work runs.
+description: 'Request the files a company already has (constancia fiscal, org chart, payroll list, price list, quotes, invoices, procedures) and extract its facts from them into 01-empresa.md. Use when deciding what to ask a new client for, or when files they sent must be read or adopted. For prices and terms use company-offer; for how work runs use process-map.'
 ---
 
 # Company intake — files before questions

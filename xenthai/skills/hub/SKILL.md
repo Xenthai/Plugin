@@ -1,6 +1,6 @@
 ---
 name: hub
-description: Entry point for a company's internal knowledge hubs — the area guides (Producto, Operaciones, Riesgo y cumplimiento, Comercial, Personas, Ingeniería, IA, Finanzas…) published as linked artifacts with one shared design. Use when someone asks which hubs or internal guides a company should have, which ones it is missing, how to organise its internal knowledge or onboarding by area, or at the start of hub work for a new company, even without the word "hub". Decides the hubs and their order, then hands off — to hub-intake to gather content, hub-build to build or update one, hub-atlas when the hub is Ingeniería and there is a repository, hub-audit to review published hubs. For a process inventory use process-map; for brand documents use brand.
+description: 'Entry point for a company''s internal knowledge hubs, the guides of each area. Use when deciding which hubs or guides a company needs, in what order, or how to organise its internal knowledge. Then hub-intake gathers, hub-build publishes, hub-atlas covers engineering and hub-audit reviews.'
 ---
 
 # Hub — router and discovery

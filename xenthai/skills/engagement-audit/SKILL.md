@@ -1,6 +1,6 @@
 ---
 name: engagement-audit
-description: Audit the AI and automations a company already runs — bots, automation flows, assistants with connector access, staff using AI on their own — map what each one reads and writes, close the access nobody needs with written approval, and hand direction a one-page report. Use when a company already has AI or automations in production and nobody can say what they touch, when asked for an "auditoría de la IA que ya tienes", or before mapping a company whose systems were connected by someone who left. For designing governance for a new programme use the playbook's A5; for mapping how the company works use process.
+description: 'Audit the AI and automations a company already runs (bots, flows, assistants, staff using AI): what each reads and writes, and which access to close. Use when nobody can say what they touch, or for an "auditoría de la IA que ya tienes". For how the company works use process.'
 ---
 
 # Audit — the AI a company already runs

@@ -1,6 +1,6 @@
 ---
 name: design-ui-motion
-description: Use when deciding whether and how anything in an interface moves — a transition, an enter or exit, hover or press motion, a spring, a drag, swipe or sheet gesture, a scroll effect, reduced-motion handling or animation performance — when auditing a product's existing motion or hunting for where it should and should not animate, when writing fix plans for agents to execute, or when a vague description of an effect needs its exact name. For static finish (radius, shadows, materials, icons, press states) use design-ui-polish; for hit and touch target sizes use design-ux-accessibility; for the owner's mockup and comment loop use design.
+description: 'Decide whether and how an interface moves: transitions, hover and press motion, springs, gestures, scroll effects, reduced motion, animation performance. Use when adding, auditing or naming motion. For static finish use design-ui-polish.'
 ---
 
 # Interface motion — decide, build, audit, name

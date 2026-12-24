@@ -1,6 +1,6 @@
 ---
 name: design-ux-accessibility
-description: Use when building, mockup-checking or reviewing an interface for accessibility — semantics and ARIA, keyboard paths, focus order and visibility, screen-reader names and announcements, form labels and error wiring, alt text, touch and pointer target sizes, zoom and reflow, or colour used as the only signal; for measuring contrast use design-ui-system, for reduced motion use design-ui-motion, for the words of a label or error use design-ux-copy.
+description: 'Make an interface accessible: semantics and ARIA, keyboard and focus, screen-reader names and announcements, form errors, alt text, target sizes, zoom and reflow. Use when building or reviewing for it. To measure contrast use design-ui-system.'
 ---
 
 # Design UX accessibility — WCAG 2.2 AA by construction, then by two walks

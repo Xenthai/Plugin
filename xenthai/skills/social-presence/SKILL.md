@@ -1,6 +1,6 @@
 ---
 name: social-presence
-description: Audit a company's current public presence before anything is produced for it — every account that exists including the ones nobody remembers, dated observations per platform, contradictions between channels, whether paid advertising is already running, regulatory exposure visible from outside, and a named competitor set observed the same day. Use at the very first social session, before identity or voice, when PRESENCE.md is absent or pending, when a company asks how it is doing on social, or when an agency's benchmark deck needs answering. Produces PRESENCE.md, which is append-only. For positioning use brand-identity; for company-wide operational measurement use process-baseline.
+description: 'Audit how a company looks in public today: every account, contradictions between channels, paid ads, regulatory exposure and competitors, dated in PRESENCE.md. Use when asked how it is doing on social, and before writing anything for it. For positioning use brand-identity.'
 ---
 
 # Presence audit — phase 0, and it only happens once

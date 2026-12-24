@@ -1,6 +1,6 @@
 ---
 name: hub-audit
-description: Reviews a company's published internal hubs and proposes their maintenance — switchers out of line, owners and review dates, "[por confirmar]" items still open, broken links and files, diagrams stale against the repository's current commit, source documents that changed, possibly sensitive data and hubs not shared. Use when asked to review the hubs, whether they are current, for monthly documentation maintenance or what is stale, before presenting the hubs to someone, after a large product or code change, or as a scheduled routine. Proposes only; changes go through hub-build or hub-atlas after approval.
+description: 'Review a company''s published internal hubs for what is stale: broken links, owners, review dates, pending items, sensitive data. Use when asked whether hubs or area guides are current, before presenting them, or as monthly maintenance. It proposes; hub-build applies.'
 ---
 
 # Hub audit
