@@ -102,7 +102,7 @@ element passing a computed-style check).
 
 ### Skills — two independent tracks
 
-Forty-eight skills, all of ours, one directory each holding only its `SKILL.md`, one level deep (`skills/<name>/SKILL.md` — nesting is
+Forty-nine skills, all of ours, one directory each holding only its `SKILL.md`, one level deep (`skills/<name>/SKILL.md` — nesting is
 unattested, verified against 65/65 skills elsewhere). Frontmatter is only `name` and `description`;
 the description states **when** to invoke, never **how** the skill works (a summarised workflow
 becomes a shortcut the model takes instead of reading the body).
@@ -159,8 +159,8 @@ naming the track:
   or document next to it.
 - **File ownership in a parallel wave**: touch only the files your brief assigns; write out an
   otherwise-needed change to a file you don't own instead of making it.
-- `${CLAUDE_PLUGIN_ROOT}` is guaranteed inside hooks but undocumented for a skill's shell — skills
-  fall back to the plugin root the bootstrap hook announces at session start.
+- `${CLAUDE_PLUGIN_ROOT}` works inside hooks and in the text of a skill. A doctrine file and a later shell command
+  do not get it: they use the plugin root the bootstrap hook announces at session start.
 
 ## Requirements
 

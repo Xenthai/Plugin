@@ -310,14 +310,15 @@ cannot parse. On an ephemeral binding it fails while no hook is written, so
 run it after the `Write`, not before. What it cannot see is whether `parentId` is this company's
 `journal/` folder: that is step 5 of the doctor skill, with credentials.
 
-## 6. Share the assets folder publicly — by hand, once
+## 6. Share the assets folder publicly — once, with a yes
 
 Inside the company's Drive folder, create the folder that will hold rendered assets and set it to
 **"Anyone with the link"**.
 
-This one is manual because the Drive connector's `share_file` only shares with a named email
-address — there is no "anyone with the link" option in the API surface the plugin can reach.
-Everything placed inside the folder inherits the permission, so it is once per company, not once
+The session can do it: `share_file` on that folder with `permissionId: "anyoneWithLink"` and role
+`reader`, after the operator says yes to that folder by name, because it makes everything in it
+readable by whoever holds a link. If Drive refuses — the connector may not change a folder it did not
+create, and an organisation may forbid public links — a person sets it in Drive. Everything placed inside the folder inherits the permission, so it is once per company, not once
 per asset.
 
 **Skipping this is the most common silent failure.** Scheduling tools fetch media by URL and
@@ -345,7 +346,7 @@ as a plain local file that Drive syncs.
 Install it and let the company folder sync. Note the local path it gets, for example
 `G:\Mi unidad\Acme` or `C:\Users\<user>\Mi unidad\Acme`.
 
-### Create the folder and share it once, by hand
+### Create the folder and share it once
 
 Inside the company's Drive folder, create `digest`. Share **that folder only** with the practice's
 account as **Viewer**:
@@ -353,6 +354,9 @@ account as **Viewer**:
 ```
 digest@xenth.ai   →   Lector
 ```
+
+The session can make this share with `share_file` once the operator says yes; if Drive refuses it, a
+person does it in Drive.
 
 Two properties make this safe to leave in place. The digest carries **counts, dates and verdicts
 only** — never a file name, a target, a reason, or any person's name — so nothing about the company
@@ -365,8 +369,9 @@ client's personal data, and one compromised account would then be every client a
 
 ### Create the scheduled task
 
-In the Desktop app's **Code** tab: **Rutinas** in the sidebar (or under **Más**), then **Nueva
-rutina**, and choose **Local** — not Cloud. A cloud routine runs on Anthropic's infrastructure and
+In the Desktop app: **Scheduled** in the sidebar, then **New task**, and under **Advanced settings**
+choose **Only on this computer**. Some versions still show the earlier names: **Rutinas**, **Nueva
+rutina**, **Local**. A cloud task runs on Anthropic's infrastructure and
 **cannot read local files**, and the journal on this machine is the whole input.
 
 | Field | Value |

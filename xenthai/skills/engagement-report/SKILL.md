@@ -1,6 +1,6 @@
 ---
 name: engagement-report
-description: Report what actually happened in a company's engagement, read back from that company's own execution journal — actions by actor, human review time, who approved what, and what the evidence cannot support. Use at the end of a month, before a client review or renewal, when the client asks how much of this the AI did or what it saved them, when an approval needs an audit trail, and before any figure about the engagement is quoted anywhere. For whether the install and its connectors work, use doctor.
+description: Report what actually happened in a company's engagement, read back from that company's own execution journal — actions by actor, human review time, who approved what, and what the evidence cannot support. Use at the end of a month, before a client review or renewal, when the client asks how much of this the AI did or what it saved them, when an approval needs an audit trail, and before any figure about the engagement is quoted anywhere. For whether the install and its connectors work, use plugin-doctor.
 ---
 
 # Report — the journal read back
@@ -39,8 +39,8 @@ dates, who measured). `--pdf` writes a vector copy beside the PNG.
 ## Where the journal exists, and where it does not
 
 **The hooks that write the journal run in Claude Cowork and Claude Code. They are inactive in chat
-on the web and in the Desktop Chat tab** — where a plugin's skills still work but its hooks are
-greyed out.
+on the web and in the Desktop Chat tab** — where a plugin's skills still work but its hooks do not
+run.
 
 So a report can be asked for in a place where nothing was ever recorded, and the failure is silent:
 no rows, no error, and a report that reads as a clean month. None of this is optional:

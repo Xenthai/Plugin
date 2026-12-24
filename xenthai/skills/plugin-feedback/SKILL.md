@@ -1,6 +1,6 @@
 ---
 name: plugin-feedback
-description: Collect what to fix, add, remove or patch in this plugin, from evidence rather than from impressions — the errors that keep recurring, the guard rejections, the documents that never fill, the skills nobody ever invokes, and what the operator worked around by hand. Use monthly at a client, at the end of a session where something did not work, when an operator says a step is confusing or slow, before shipping a plugin change, and when deciding what to build next. Produces a dated report carrying no client data. For improving the CLIENT's company rather than the plugin, use opportunities.
+description: Collect what to fix, add, remove or patch in this plugin, from evidence rather than from impressions — the errors that keep recurring, the guard rejections, the documents that never fill, the skills nobody ever invokes, and what the operator worked around by hand. Use monthly at a client, at the end of a session where something did not work, when an operator says a step is confusing or slow, before shipping a plugin change, and when deciding what to build next. Produces a dated report carrying no client data. For improving the CLIENT's company rather than the plugin, use engagement-opportunities.
 ---
 
 # Feedback — improving the instrument, not the company

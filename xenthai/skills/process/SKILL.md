@@ -1,6 +1,6 @@
 ---
 name: process
-description: Entry point for the operación track — capturing how a company actually works and what of it can be automated. Routes to the profile, the evidence sweep, the Diagnóstico, the Mapeo integral or the specification, whichever the company's documents say is live. Use when asked to map or document processes, to write down how something is done today, to find what to automate first, to price or scope an automation, or when the client asks who must approve an automation or what an AI must never be allowed to do. For communication work — editorial plans, posts, brand or voice documents — use the social router instead. For measuring a before, use process-baseline; for what is still missing, use coverage.
+description: Entry point for the operación track — capturing how a company actually works and what of it can be automated. Routes to the profile, the evidence sweep, the Diagnóstico, the Mapeo integral or the specification, whichever the company's documents say is live. Use when asked to map or document processes, to write down how something is done today, to find what to automate first, to price or scope an automation, or when the client asks who must approve an automation or what an AI must never be allowed to do. For communication work — editorial plans, posts, brand or voice documents — use the social router instead. For measuring a before, use process-baseline; for what is still missing, use engagement-coverage.
 ---
 
 # Process — the router for the operación track
