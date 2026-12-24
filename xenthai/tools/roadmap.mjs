@@ -27,11 +27,14 @@ knows today. The page is a derived artefact for review: the markdown documents s
 truth, and the page is rebuilt from them after every session and republished at the same address.
 
   node tools/roadmap.mjs [--company <dir>] [--out <file>] [--json] [--date <YYYY-MM-DD>]
-                         [--platform windows|macos] [--help]
+                         [--platform windows|macos] [--board] [--help]
 
   --company <dir>   The engagement directory. Default: the bound company found from the cwd.
   --out <file>      Where to write the page. Default: <company>/roadmap/index.html.
   --json            Print the model the page is built from instead of writing the page.
+  --board           Print the progress as the arguments of the Playbook connector's registrar_avance:
+                    step ids by state, the last session's date and minutes, and how many questions
+                    are open. No answer, name of a person or document. With --out, write it there.
   --date <date>     The date printed on the page. Default: today.
   --platform <p>    Marks the install step for the other operating system as not applicable.
 
@@ -311,6 +314,31 @@ export const buildModel = ({ root, companyName, date, platform = null }) => {
   };
 };
 
+/** The list of `registrar_avance` each step state goes in. A pending step is simply left out. */
+const BOARD_STATE = { done: "hecho", progress: "en_curso", skipped: "omitido", na: "no_aplica" };
+
+/**
+ * The model as the arguments of the Playbook connector's `registrar_avance`. Only ids, dates and
+ * counts, because it leaves the company's store for the practice's. `completo` makes the board drop
+ * what these documents no longer say, so it is absent while no step has a state: the board refuses
+ * to erase everything.
+ */
+export const boardUpdate = (m) => {
+  const steps = {};
+  for (const { id, state } of m.stages.flatMap((s) => s.steps)) {
+    if (BOARD_STATE[state]) (steps[BOARD_STATE[state]] ??= []).push(id);
+  }
+  const held = m.history.filter((h) => /^\d{4}-\d{2}-\d{2}$/.test(h.date ?? "") && h.date <= m.date).map((h) => ({ fecha: h.date, minutos: Number.parseInt(h.minutes, 10) }));
+  const last = held.sort((a, b) => a.fecha.localeCompare(b.fecha)).at(-1);
+  return {
+    cliente: m.company,
+    ...(Object.keys(steps).length && { completo: true }),
+    ...steps,
+    ...(last && { sesion: last.minutos > 0 ? last : { fecha: last.fecha } }),
+    preguntas_abiertas: (m.nextSession?.questions.length ?? 0) + m.laterSessions.reduce((n, s) => n + s.count, 0),
+  };
+};
+
 /**
  * The few field-guide titles that name a slash command or a package, reworded for the direction,
  * who never sees the plugin's vocabulary. Matched by the command named, not by step id, so a
@@ -430,7 +458,7 @@ const parseArgs = (argv) => {
   for (let i = 0; i < argv.length; i++) {
     if (!argv[i].startsWith("--")) continue;
     const key = argv[i].slice(2);
-    args[key] = ["json", "help"].includes(key) ? true : (argv[++i] ?? "");
+    args[key] = ["json", "board", "help"].includes(key) ? true : (argv[++i] ?? "");
   }
   return args;
 };
@@ -451,6 +479,17 @@ const main = () => {
   const date = args.date || new Date().toISOString().slice(0, 10);
   const platform = ["windows", "macos"].includes(args.platform) ? args.platform : null;
   const model = buildModel({ root: ctx.root, companyName: ctx.company?.name ?? null, date, platform });
+  if (args.board) {
+    const body = `${JSON.stringify(boardUpdate(model), null, 2)}\n`;
+    if (!args.out) {
+      process.stdout.write(body);
+      process.exit(0);
+    }
+    mkdirSync(dirname(args.out), { recursive: true });
+    writeFileSync(args.out, body);
+    process.stdout.write(`${args.out}\n`);
+    process.exit(0);
+  }
   if (args.json) {
     process.stdout.write(JSON.stringify(model, null, 2) + "\n");
     process.exit(0);

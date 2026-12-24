@@ -70,8 +70,8 @@ The mapping runs as a sequence of sessions, each one small enough that nobody an
    the same field guide.
 4. **The session ends by closing the loop, in this order:** answers written into their documents;
    `engagement-coverage` rewrites `99-preguntas-abiertas.md`; `00-ESTADO.md` gets its step states and
-   a new row in "Sesiones" — written last; the page is rebuilt and republished; every changed document
-   is uploaded to the store. A session that skips the last two leaves the direction reading a page
+   a new row in "Sesiones" — written last; the page is rebuilt and republished; the practice's board is
+   brought up to date (§7); every changed document is uploaded to the store. A session that skips the last two leaves the direction reading a page
    that is a session behind, and the next container reading documents that never reached Drive.
 
 ## 5. Where it runs: a claude.ai project, or a machine with a synced folder
@@ -107,6 +107,17 @@ documents and tells the consultant what is next, with the questions and the invi
   until a meeting.
 - **Record each publish** with `tools/journal.mjs --event delivery --capability company`, so the
   journal can say when the direction last saw a current page.
+
+## 7. The practice's board
+
+A consultant with several companies needs one place that says where each one stands. The Playbook connector gives Claude
+that board, and Claude keeps it: nobody marks a step by hand. `tools/roadmap.mjs --board` turns the documents into the
+arguments of its `registrar_avance`, so the board says what the documents say.
+
+- **Only ids, dates and counts leave the company's store.** Never an answer, a figure, a document or a person's name.
+- **The documents win.** The board is derived, like the page. When the two disagree, record again from the documents.
+- **It is optional.** Without the connector nothing here stops: `digest/avance.json` holds the same thing for the
+  practice to read.
 
 ## Before you finish
 

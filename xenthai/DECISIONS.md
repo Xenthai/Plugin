@@ -561,6 +561,21 @@ refresh rate" rule does not support. **Reverses if** the monthly scan produces n
 consecutive quarters — that is the annual-review test in `ROUTINES.md` applied to this routine, and
 it should be applied.
 
+### 44 · The practice's board is kept by Claude from the documents, and holds no client content
+
+**Decision.** `tools/roadmap.mjs --board` derives a board update from a company's documents, and `engagement-roadmap`
+passes it to the Playbook connector after every publish. The update carries step ids, dates and counts. Without the
+connector the same update is left in `digest/avance.json`.
+
+**Evidence.** The only list of steps a consultant could mark lived in one browser, and nothing showed several engagements
+together. The maintainer asked on 2026-12-24 that Claude move everything and nothing be done by hand.
+
+**Rejected:** Claude composing the list of finished steps from the conversation, because the documents are the state
+(decision 38) and a list retyped from memory drifts. Sending the open questions or the answers, because they are the
+company's and belong in its store. A new skill for it, because nobody would remember to ask for it.
+
+**Reverses if** the board is ever read as the state of an engagement instead of its documents.
+
 ---
 
 ## Defects this plugin committed against its own rules

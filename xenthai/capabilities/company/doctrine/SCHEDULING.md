@@ -116,7 +116,7 @@ Two routines are justified on day one, because neither puts anything in front of
 | Routine | Mechanism | Cadence | Why day one |
 | --- | --- | --- | --- |
 | **Status digest** | Desktop scheduled task running `tools/watch.mjs`, cheapest model | Daily | It is monitoring, not a deliverable. It needs no agreement with the client because it produces nothing they read, and its absence is what makes an abandoned engagement visible |
-| **Session preparation** | A scheduled task in the company's Claude project, or a Desktop scheduled task when there is none | Weekly, until the mapping closes | The mapping is a chain of short sessions and it stops when nobody opens the next one. It speaks only to the consultant, writes nothing and sends nothing |
+| **Session preparation** | A scheduled task in the company's Claude project, or a Desktop scheduled task when there is none | Weekly, until the mapping closes | The mapping is a chain of short sessions and it stops when nobody opens the next one. It speaks only to the consultant, writes no document and sends nothing |
 
 **Every other routine waits for its cadence to be agreed with the client.** `09-rutinas.md` says a
 cadence that does not answer a distinct question is not activated, and that the annual review asks of
@@ -145,7 +145,8 @@ construction, with the lateness guard already in them.
 > cuánto dura y sus preguntas, tal como están escritas, doce como máximo; 3) el mensaje para convocar a
 > esa persona, listo para copiar, sin fecha inventada; 4) lo que está detenido y de quién depende. Si nada
 > cambió desde la semana pasada, empieza por decirlo. Si el mapeo ya cerró, di que esta rutina ya se
-> puede apagar y termina ahí.
+> puede apagar y termina ahí. Si tienes el conector del Playbook, registra en él el avance como lo indica la skill
+> `engagement-roadmap`; es lo único que esta rutina escribe.
 
 Named `⏱️ <Empresa>: Rutina: Mapeo: Preparar la sesión`. It runs in the company's Claude project with the
 Drive connector when there is one, so it needs no machine awake and its notice reaches the consultant

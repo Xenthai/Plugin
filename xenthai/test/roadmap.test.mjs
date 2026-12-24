@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { countMarkers, fieldLabels, GAP, OWED, UNKNOWN } from "../lib/markers.mjs";
-import { buildModel, nextStep, openQuestions, planSessions, renderHtml, roadmapTitle, SESSION_MINUTES, SESSION_QUESTIONS } from "../tools/roadmap.mjs";
+import { boardUpdate, buildModel, nextStep, openQuestions, planSessions, renderHtml, roadmapTitle, SESSION_MINUTES, SESSION_QUESTIONS } from "../tools/roadmap.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -225,6 +225,36 @@ check("the 00-ESTADO.md scaffold carries the tables the roadmap reads", () => {
   const t = readFileSync(join(ROOT, "scaffold", "company", "mapeo-empresa", "00-ESTADO.md"), "utf8");
   const ok = /^## Ruta de la guía de campo$/m.test(t) && /^## Sesiones$/m.test(t) && /^\*\*Roadmap del mapeo:\*\*/m.test(t);
   return [ok, ok ? "all three present" : "missing a section the tool reads"];
+});
+
+check("--board carries step ids, dates and counts, and nothing a person said", () => {
+  const dir = company("board", ["00-ESTADO.md", "99-preguntas-abiertas.md"]);
+  const [first, second] = METHOD.fieldGuide.steps;
+  rewrite(docPath(dir, "board", "00-ESTADO.md"), (t) =>
+    t
+      .replace(/(## Ruta de la guía de campo[\s\S]*?\n\| ---[^\n]*\n)/, `$1| \`${first.id}\` | hecho | 1 |\n| \`${second.id}\` | omitido | 1 |\n`)
+      .replace(/(## Sesiones[\s\S]*?\n\| ---[^\n]*\n)/, "$1| 2 | 2026-12-15 | Perfil | Dirección | 40 | SECRETO |\n| 1 | 2026-12-08 | Inicio | Dirección | 30 | SECRETO |\n| 3 | 2027-01-05 | Procesos | Ventas | 45 | SECRETO |\n")
+  );
+  const out = join(dir, "digest", "avance.json");
+  const args = [TOOL, "--company", dir, "--date", "2026-12-20", "--board"];
+  const printed = node(args);
+  const wrote = node([...args, "--out", out]);
+  const u = JSON.parse(printed.stdout);
+  const allowed = ["cliente", "completo", "hecho", "en_curso", "omitido", "no_aplica", "sesion", "preguntas_abiertas"];
+  const ids = new Set(METHOD.fieldGuide.steps.map((s) => s.id));
+  const lists = ["hecho", "en_curso", "omitido", "no_aplica"].flatMap((k) => u[k] ?? []);
+  const ok =
+    wrote.status === 0 && readFileSync(out, "utf8") === printed.stdout && !/SECRETO|Dirección/.test(printed.stdout) &&
+    Object.keys(u).every((k) => allowed.includes(k)) && lists.every((id) => ids.has(id)) && new Set(lists).size === lists.length &&
+    u.completo === true && u.hecho.includes(first.id) && u.omitido.includes(second.id) &&
+    u.sesion.fecha === "2026-12-15" && u.sesion.minutos === 40 && Number.isInteger(u.preguntas_abiertas);
+  return [ok, printed.stdout.replace(/\s+/g, " ").slice(0, 300)];
+});
+
+check("--board never asks the board to erase everything", () => {
+  const steps = [{ id: "a", state: "pending" }];
+  const u = boardUpdate({ company: "X", date: "2026-12-20", stages: [{ steps }], history: [], nextSession: null, laterSessions: [] });
+  return [!("completo" in u) && u.preguntas_abiertas === 0, JSON.stringify(u)];
 });
 
 let failed = 0;

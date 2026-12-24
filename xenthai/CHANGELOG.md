@@ -28,6 +28,14 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 
 ## 2026-12-24
 
+### Added — Claude keeps the practice's board of clients
+
+- **`tools/roadmap.mjs --board`** prints an engagement's progress as the arguments of the Playbook connector's
+  `registrar_avance`: step ids by state, the last session and how many questions are open. `--out` writes it to a file.
+- **`engagement-roadmap`** records it after every publish when the session has the connector, and leaves
+  `digest/avance.json` when it does not. `engagement-resume` reads the board to say which client needs attention.
+  Decision 44.
+
 ### Added — every new conversation opens with the next step of the mapping
 
 - **`hooks/bootstrap.mjs`** tells a session bound to a client which step the engagement owes next, and to open with it
