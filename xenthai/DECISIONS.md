@@ -1180,3 +1180,19 @@ interrupt work under way.
 
 **Reverses if** operators ask for silence at the start of a session, or if hooks start running in projects on the web, in
 which case the template's opening half is redundant.
+
+### 43 · Editing a Google document with no company open warns once and is never blocked
+
+**Decision.** With no company bound, a write through the Google Docs, Sheets or Slides connectors goes through with one
+warning per session, to the person and to Claude. The two vetoes stay as they were. What the guard announces now travels
+as `systemMessage` and `additionalContext`.
+
+**Evidence.** Run with no binding, the guard refused `create_file` in Drive and let `update_doc` and `update_values`
+through in silence. The hooks reference says Claude never sees the stderr of a hook that exits 0 and a person sees it
+only in debug logging, so the notice of a share, written there, had reached nobody.
+
+**Rejected:** vetoing those writes as Drive's are, the owner's call on 2026-12-24: the plugin is installed for a person's
+every session, and it would stop them from editing any document outside a client's folder. Also rejected: warning on every
+call, which teaches people to stop reading it.
+
+**Reverses if** a client's document is edited from an unbound session after the warning.

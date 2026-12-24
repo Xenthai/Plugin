@@ -207,7 +207,8 @@ warning — a veto, before the write happens.
 
 Everything else that is sensitive but reversible — sharing a file, trashing one, writing to a
 store folder — is journaled and announced rather than blocked. A guard that interrupts often is
-one the operator learns to click through, and there is deliberately no "switch company and
+one the operator learns to click through. An edit to a Google Doc, Sheet or Slides file with no company
+bound is let through with one warning per session. There is deliberately no "switch company and
 continue" path for the two cases it does veto.
 
 Shell commands are not covered: a `Bash` redirect writes anywhere. Skills forbid writing company

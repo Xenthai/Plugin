@@ -490,7 +490,8 @@ name in every reply is caught by someone half-watching the screen.
 
 Two things are vetoed outright, and nothing else: a store write when no company is bound, and a
 local write outside the bound company's folder. Everything else that is sensitive but reversible —
-sharing a file, trashing one — is announced and written to the journal instead of blocked.
+sharing a file, trashing one — is announced and written to the journal instead of blocked. Editing a
+Google Doc, Sheet or Slides file with no company bound is allowed, with one warning per session.
 
 ## When something is wrong
 

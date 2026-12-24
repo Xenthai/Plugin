@@ -40,6 +40,18 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 - **`capabilities/company/templates/PROJECT-INSTRUCTIONS.md`**: the instructions of the company's Claude project, where
   hooks do not run. `plugin-setup` prints them filled in at the first visit.
 
+### Changed — the guard is heard, and it warns about Google documents
+
+- **`hooks/guard-company.mjs`**: editing a Google Doc, Sheet or Slides file with no company open warns once per session
+  and goes through ([decision 43](DECISIONS.md)). The notice of a share now reaches the person and Claude; it was written
+  where neither reads.
+
+### Fixed — the routing evaluation runs again
+
+- **`test/skill-triggers.json`** still expected skills by their old names and had no query for the hubs, the roadmap or
+  the `brand` router, so `test/skill-eval.mjs` refused to start. It covers all 49 skills with 118 queries, and
+  `test/skilleval.test.mjs` fails when a skill has none. `--skills <dir>` measures another version of the descriptions.
+
 ### Changed — the plugin's account of Claude matches Claude today
 
 - **Skills**: eight descriptions pointed at names their siblings no longer have (`use doctor`, `use setup`); they name the

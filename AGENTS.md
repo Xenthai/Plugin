@@ -77,7 +77,9 @@ is refused rather than defaulted (same reasoning as `future-schema`).
 
 Everything else sensitive-but-reversible (sharing a file, trashing one) is journaled and announced,
 never blocked — deliberately no allowlist of folders/emails to maintain, and no "switch company and
-continue" escape hatch for the two vetoed cases. Shell redirects are **not** covered by the guard;
+continue" escape hatch for the two vetoed cases. An edit through the Google Docs, Sheets or Slides connectors with no
+company bound passes with one warning per session (decision 43). An announcement goes out as `systemMessage` and
+`additionalContext`, since nobody sees the stderr of a hook that exits 0. Shell redirects are **not** covered by the guard;
 skills forbid writing company material through the shell instead, and the journal extracts touched
 paths from shell commands so a violation is at least visible.
 
