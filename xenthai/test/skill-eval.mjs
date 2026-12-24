@@ -23,7 +23,7 @@
  */
 import { spawn } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -61,7 +61,7 @@ const SYSTEM_PROMPT = "You are a strict text classifier. Reply with exactly one 
 
 const HELP = `Skill-trigger evaluation: do the skill descriptions route what they should?
 
-  node test/skill-eval.mjs [--runs 3] [--concurrency 3] [--model <alias>] [--budget-usd 0.10]
+  node test/skill-eval.mjs [--runs 3] [--concurrency 3] [--model <alias>] [--budget-usd 0.10] [--skills <dir>]
   node test/skill-eval.mjs --dry-run     print the prompt and the exact CLI invocation for the first item; no call
   node test/skill-eval.mjs --self-test   prove the dataset checks and the accuracy gate catch failures; no CLI needed
 
@@ -70,6 +70,8 @@ Reads the descriptions in skills/<name>/SKILL.md and the queries in test/skill-t
 skill and per kind, plus the confusion pairs. Exit 0 when test-split accuracy is at least 80%, 1
 when it is below, 2 when the dataset or a skill is malformed or the CLI cannot answer. Needs the
 claude CLI and API access, so it is not part of npm test. --budget-usd caps each call.
+--skills reads the descriptions from another checkout's skills folder, so two versions are measured
+against the same queries.
 `;
 
 const parseArgs = (argv) => {
@@ -78,6 +80,7 @@ const parseArgs = (argv) => {
     concurrency: DEFAULT_CONCURRENCY,
     budgetUsd: DEFAULT_BUDGET_USD,
     model: null,
+    skillsDir: SKILLS_DIR,
     dryRun: false,
     selfTest: false,
     help: false,
@@ -90,6 +93,7 @@ const parseArgs = (argv) => {
     else if (a === "--runs") args.runs = Number(argv[++i]);
     else if (a === "--concurrency") args.concurrency = Number(argv[++i]);
     else if (a === "--model") args.model = argv[++i] ?? "";
+    else if (a === "--skills") args.skillsDir = resolve(argv[++i] ?? "");
     else if (a === "--budget-usd") args.budgetUsd = argv[++i] ?? "";
     else throw new Error(`unknown option ${a}`);
   }
@@ -593,7 +597,7 @@ const main = async () => {
   }
   if (args.selfTest) return selfTest();
 
-  const skills = readSkills();
+  const skills = readSkills(args.skillsDir);
   const data = JSON.parse(readFileSync(DATASET, "utf8"));
   const problems = [...skillProblems(skills), ...datasetProblems(data, skills.map((s) => s.name))];
   if (problems.length) {

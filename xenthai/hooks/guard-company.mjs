@@ -1,3 +1,7 @@
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { readCompany, isInside, isPersonal, storeLabel } from "../lib/company.mjs";
 import { record } from "../lib/journal.mjs";
 
@@ -11,6 +15,14 @@ import { record } from "../lib/journal.mjs";
  */
 const STORE_WRITE =
   /__(create_file|copy_file|update_file|share_file|trash_file|upload_file|sharepoint_(?:upload_file|update_file|create_folder|rename_item|move_item|copy_item|delete_item))$/;
+
+/**
+ * The write tools of the Google Docs, Sheets and Slides connectors. They change a file the person
+ * already has, and people use them for work that belongs to no company, so with nothing bound they
+ * are warned about and never vetoed (decision 43).
+ */
+const DOCUMENT_WRITE =
+  /__(update_doc|update_presentation|update_spreadsheet|update_values|update_formulas|append_values|batch_clear_values|insert_dimension|copy_sheet_to_another_spreadsheet)$/;
 
 /**
  * Local file-writing tools whose target must stay inside the engagement directory. Bash is absent
@@ -41,7 +53,31 @@ const block = (title, lines) => {
   process.exit(2);
 };
 
-const notice = (text) => process.stderr.write(`XENTH AI — ${text}\n`);
+/**
+ * Announces without deciding anything. It travels as JSON because nobody sees the stderr of a hook
+ * that exits 0: `systemMessage` is what the person reads, and `additionalContext` what Claude reads.
+ */
+const notice = (forPerson, forClaude) =>
+  process.stdout.write(
+    JSON.stringify({
+      systemMessage: `XENTH AI — ${forPerson}`,
+      hookSpecificOutput: { hookEventName: "PreToolUse", additionalContext: `XENTH AI — ${forClaude}` },
+    })
+  );
+
+/**
+ * Whether this is the first time the session is warned. A warning on every cell written is one the
+ * person stops reading. A marker that cannot be written, for any reason but already existing, warns.
+ */
+const firstWarning = (sessionId) => {
+  const key = createHash("sha256").update(String(sessionId ?? "")).digest("hex").slice(0, 16);
+  try {
+    writeFileSync(join(tmpdir(), `xenthai-unbound-${key}`), "", { flag: "wx" });
+    return true;
+  } catch (err) {
+    return err?.code !== "EEXIST";
+  }
+};
 
 const main = async () => {
   const event = await readEvent();
@@ -50,7 +86,8 @@ const main = async () => {
 
   const isStoreWrite = STORE_WRITE.test(tool);
   const isLocalWrite = LOCAL_WRITE.has(tool);
-  if (!isStoreWrite && !isLocalWrite) process.exit(0);
+  const isDocumentWrite = DOCUMENT_WRITE.test(tool);
+  if (!isStoreWrite && !isLocalWrite && !isDocumentWrite) return;
 
   const ctx = readCompany(event.cwd ?? process.cwd());
 
@@ -66,7 +103,15 @@ const main = async () => {
     ]);
   }
 
-  if (!ctx.ok) process.exit(0);
+  if (!ctx.ok) {
+    if (isDocumentWrite && firstWarning(event.session_id)) {
+      notice(
+        "no hay ninguna empresa abierta en esta sesión, así que este cambio no queda en la bitácora de ninguna. Si es trabajo de un cliente, abra primero su carpeta.",
+        `no company is bound (${ctx.reason}) and this call edits a Google document. The call was allowed. If the document belongs to a client, say so and ask the operator to open that company's folder; otherwise carry on. This is said once per session.`
+      );
+    }
+    return;
+  }
   const { company, root } = ctx;
 
   if (isStoreWrite && /__share_file$/.test(tool)) {
@@ -74,7 +119,12 @@ const main = async () => {
     const isPublic = input.permissionId === "anyoneWithLink";
     const recipient = isPublic ? "ANYONE WITH THE LINK" : email || (input.chatSpaceId ? "a Google Chat space" : "an unnamed recipient");
     const whose = isPersonal(company) ? `your own material in ${company.name}` : `${company.name}'s material`;
-    notice(`sharing ${whose} with ${recipient} as ${input.role ?? "?"}. Recorded in the journal.`);
+    const whoseEs = isPersonal(company) ? `su propio material de ${company.name}` : `material de ${company.name}`;
+    const recipientEs = isPublic ? "CUALQUIER PERSONA CON EL ENLACE" : email || (input.chatSpaceId ? "un espacio de Google Chat" : "un destinatario sin nombre");
+    notice(
+      `se comparte ${whoseEs} con ${recipientEs} (${input.role ?? "?"}). Queda en la bitácora.`,
+      `sharing ${whose} with ${recipient} as ${input.role ?? "?"}. Recorded in the journal.`
+    );
     record(
       {
         event: "ai_action",
@@ -99,8 +149,6 @@ const main = async () => {
       ]);
     }
   }
-
-  process.exit(0);
 };
 
 /**
