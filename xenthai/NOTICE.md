@@ -3,7 +3,7 @@
 Every file in this plugin is authored for it and licensed under FSL-1.1-ALv2, see `LICENSE`. No third-party skill is
 copied here or installed from elsewhere.
 
-The design and brand-copy skills were written in this plugin's own words from ideas found in the sources below. Ideas
+The design and brand-copy skills and the quote check were written in this plugin's own words from ideas found in the sources below. Ideas
 are not anyone's property, and no text, table or list was copied; this list is the credit those authors are owed, and
 the place to look when a rule's reasoning needs its origin. Read on 2026-10-15.
 
@@ -16,6 +16,7 @@ the place to look when a rule's reasoning needs its origin. Read on 2026-10-15.
 - Corey Haines — copywriting — https://github.com/coreyhaines31/marketingskills
 - Vercel Labs — web-design-guidelines and the Web Interface Guidelines — https://github.com/vercel-labs/web-interface-guidelines
 - Anthropic — frontend-design — https://github.com/anthropics/skills
+- RinDig — icm-architect, for checking quotes against their source and refusing a cut that drops a negation (read 2026-12-23) — https://github.com/RinDig/icm-architect
 
 ## Standards and primary sources
 

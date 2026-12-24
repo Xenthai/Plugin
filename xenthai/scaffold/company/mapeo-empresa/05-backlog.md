@@ -51,7 +51,7 @@ La combinación de los dos órdenes de arriba, para decisión de portafolio. Cad
 
 | # | Proceso | Orden por dolor | Puntaje de viabilidad | Decisión | Especificación |
 | --- | --- | --- | --- | --- | --- |
-| — pendiente — | | | | — pendiente — *(aprobado / descartado / en espera)* | [06-specs/](../06-specs/) |
+| — pendiente — | | | | — pendiente — *(aprobado / descartado / en espera)* | [06-specs/](06-specs/) |
 
 ## Pendientes
 

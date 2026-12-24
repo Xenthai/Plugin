@@ -32,10 +32,26 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 
 - **`hooks/bootstrap.mjs`** tells a session bound to a client which step the engagement owes next, and to open with it
   without being asked. A resumed or compacted conversation, and a personal store, are left alone. When `00-ESTADO.md` is
-  not on the machine it says to read it from the store rather than reporting zero progress. Decision 40.
+  not on the machine it says to read it from the store rather than reporting zero progress. Decision 41.
 - **`tools/roadmap.mjs --json`** gains `nextStep`: the next written session, or the first open field-guide step.
 - **`capabilities/company/templates/PROJECT-INSTRUCTIONS.md`**: the instructions of the company's Claude project, where
   hooks do not run. `plugin-setup` prints them filled in at the first visit.
+
+## 2026-12-23
+
+### Added — a client's quotes are checked against the transcript
+
+- **`tools/quotes.mjs`** looks for every quote under *en sus palabras* in the session's transcript (`.txt`, `.md`,
+  `.vtt`, `.srt`), word for word. It fails a quote that is not there and a cut that drops a negation, and exits 2 when
+  there was nothing to check. `capabilities/company/doctrine/SESSION.md` §7 says when to run it
+  ([decision 40](DECISIONS.md)).
+
+### Fixed — the backlog scaffold linked to a folder that does not exist
+
+- **`scaffold/company/mapeo-empresa/05-backlog.md`** pointed at `../06-specs/`; the folder is its sibling, `06-specs/`.
+  A company document already created from the scaffold keeps the old link until it is corrected there.
+- **`test/scaffold.test.mjs`** now resolves every relative link, folders included. It read only links to `.md` files,
+  which is why this one passed.
 
 ## 2026-12-19
 
