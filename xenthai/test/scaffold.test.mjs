@@ -142,7 +142,11 @@ check("every cross-reference points at a scaffold that exists", () => {
   const broken = [];
   const known = new Set(docs);
   for (const f of docs) {
-    for (const m of read(f).matchAll(/\]\(([^)]+\.md)\)/g)) {
+    const folders = f.split("/").slice(0, -1);
+    folders.forEach((_, i) => known.add(folders.slice(0, i + 1).join("/")));
+  }
+  for (const f of docs) {
+    for (const m of read(f).matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
       const resolved = resolveLink(f, m[1]);
       if (resolved && !known.has(resolved)) broken.push(`${f} → ${m[1]} (resolved ${resolved})`);
     }
