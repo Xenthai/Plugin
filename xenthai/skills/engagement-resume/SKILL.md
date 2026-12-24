@@ -22,6 +22,9 @@ conversation happens to be in. Reporting in English never turns a deliverable in
 
 ## Read state before saying anything
 
+If this session has the Playbook connector and no company is named or bound, call its `clientes` first: it says which
+engagement needs attention. It is a position and not the state, so the documents below win when the two disagree.
+
 Three reads, in this order, because each one can make the next unnecessary:
 
 ```bash
@@ -77,8 +80,8 @@ session.
 
 **Close every session in the order `capabilities/company/doctrine/ROADMAP.md` §4 sets**: answers in
 their documents, `engagement-coverage` to rewrite the open questions, then `00-ESTADO.md` — its step
-states and a row in "Sesiones" — written last, then `engagement-roadmap` to republish the page, then
-every changed document uploaded to the store.
+states and a row in "Sesiones" — written last, then `engagement-roadmap` to republish the page and
+bring the practice's board up to date, then every changed document uploaded to the store.
 
 ## Which phase owes what
 
