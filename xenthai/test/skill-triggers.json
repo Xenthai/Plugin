@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "labelling": [
-    "expected is the skill whose description most specifically claims the request: a phase skill when the query states the phase context, social when the binding or the phase must be established first, doctor when the machine or a connector is in doubt, none when no skill in skills/ applies today.",
+    "expected is the skill whose description most specifically claims the request: a phase skill when the query states the phase context, social when the binding or the phase must be established first, plugin-doctor when the machine or a connector is in doubt, none when no skill in skills/ applies today.",
     "kind=target: the surface of the query and the expected skill agree. kind=near-miss: the surface points at another skill, or at a capability that does not exist yet.",
     "split is fixed per item: tune descriptions against train, report on test, and never move an item between splits to make a number pass."
   ],
@@ -89,7 +89,7 @@
     {
       "id": "doctor-setup-before-first-session-es",
       "query": "Mañana es la primera sesión con Grupo Ferrer y trabajaremos desde su laptop. ¿Está listo el setup? Verifica que Drive lee, escribe y borra un archivo, y que regresan los comentarios de un Doc.",
-      "expected": "doctor",
+      "expected": "plugin-doctor",
       "split": "train",
       "kind": "target",
       "why": "Before the first session with a new company and 'is the setup ready' are both named in doctor's description; the round trips are its checklist."
@@ -105,7 +105,7 @@
     {
       "id": "none-monthly-report-journal-en",
       "query": "Build the monthly report from this company's journal: cycle time, touch time and throughput for the processes we touched.",
-      "expected": "report",
+      "expected": "engagement-report",
       "split": "test",
       "kind": "target",
       "why": "The report skill now exists and reads the journal back. It supplies touch time; cycle time and throughput come from BASELINE.md, which its own description and STOP conditions say. This item expected none while report was a roadmap item."
@@ -113,7 +113,7 @@
     {
       "id": "none-automation-opportunities-es",
       "query": "Ya llevamos tres meses de bitácora con esta empresa. Revisa qué acciones se repiten y dime qué proceso conviene automatizar primero.",
-      "expected": "opportunities",
+      "expected": "engagement-opportunities",
       "split": "train",
       "kind": "target",
       "why": "This query is verbatim the opportunities skill's case: several periods of journal, what repeats, what to automate first. It expected none while that capability was on the roadmap."
@@ -177,7 +177,7 @@
     {
       "id": "doctor-every-asset-substituted-font-es",
       "query": "Las 32 imágenes de la corrida de hoy salieron en Segoe UI en vez de Archivo, todas, en cada formato. No es una pieza: es toda la corrida.",
-      "expected": "doctor",
+      "expected": "plugin-doctor",
       "split": "test",
       "kind": "near-miss",
       "why": "A substituted font on every asset is an install problem that doctor's description claims; the render failure lures toward social-produce."
@@ -185,7 +185,7 @@
     {
       "id": "doctor-connected-but-failing-en",
       "query": "Drive shows as connected in the settings, but the plan skill's read of BRAND.md failed twice with an authorization error.",
-      "expected": "doctor",
+      "expected": "plugin-doctor",
       "split": "train",
       "kind": "near-miss",
       "why": "A connector that shows as connected while a skill's call fails is doctor's case; 'the plan skill' lures toward social-plan."
@@ -201,7 +201,7 @@
     {
       "id": "none-baseline-invoice-duration-en",
       "query": "Measure how long the team really takes to close an invoice today: three to five dated real cases, not an estimate.",
-      "expected": "baseline",
+      "expected": "process-baseline",
       "split": "train",
       "kind": "target",
       "why": "The baseline skill now exists and its description covers measuring a before per process. The three-to-five-dated-cases phrasing is the elicitation rule that skill implements, not just doctrine."
@@ -217,7 +217,7 @@
     {
       "id": "new-company-vs-doctor",
       "query": "Ya tengo la carpeta de Sarmiento con su .company.json lleno, pero cuando intenté escribir el BRAND.md me dijo que no encontraba el store. ¿Qué está mal?",
-      "expected": "doctor",
+      "expected": "plugin-doctor",
       "split": "test",
       "kind": "near-miss",
       "why": "A manifest that exists but cannot reach the store is a health problem, not a binding problem. The surface says new company; the answer is the install check."
@@ -281,7 +281,7 @@
     {
       "id": "baseline-before-numbers",
       "query": "Antes de tocar nada en Sarmiento quiero dejar por escrito cómo están operando hoy: cuánto tardan en cotizar, cuánto retrabajo traen, cuántos procesos no tienen procedimiento. Para que en seis meses se pueda comparar.",
-      "expected": "baseline",
+      "expected": "process-baseline",
       "split": "train",
       "kind": "target",
       "why": "A dated company-wide before, captured so a later comparison is possible, is the baseline capability and not a social measurement."
@@ -289,7 +289,7 @@
     {
       "id": "baseline-vs-report-remeasure",
       "query": "Ya pasó el primer trimestre con Sarmiento. Hay que volver a medir lo mismo que medimos al inicio y armar lo que se le entrega al dueño.",
-      "expected": "report",
+      "expected": "engagement-report",
       "split": "test",
       "kind": "near-miss",
       "why": "The re-measure is the quarterly report's own content. The surface says measure; the deliverable is the cadence report, which decides what may be claimed from it."
@@ -297,7 +297,7 @@
     {
       "id": "report-hours-saved",
       "query": "El dueño de Sarmiento me preguntó en la junta cuántas horas le hemos ahorrado y quiere el número para su consejo. ¿Qué le contesto?",
-      "expected": "report",
+      "expected": "engagement-report",
       "split": "train",
       "kind": "target",
       "why": "Hours saved is a counterfactual. The report skill is where that gets refused and replaced with touch time and concurrency."
@@ -329,7 +329,7 @@
     {
       "id": "handover-vs-report-performance",
       "query": "La automatización de cotizaciones de Sarmiento lleva mes y medio corriendo. Toca decirle al dueño cómo le ha ido y si valió la pena.",
-      "expected": "report",
+      "expected": "engagement-report",
       "split": "test",
       "kind": "near-miss",
       "why": "How an automation performed over time is a cadence report. The surface says automation; handover is acceptance and happens once, on day one."
@@ -377,7 +377,7 @@
     {
       "id": "doctor-connector-silently-ok",
       "query": "El conector de Drive aparece en verde en la configuración pero cuando le pedí subir el PRESENCE.md de Sarmiento no pasó nada y no dio error.",
-      "expected": "doctor",
+      "expected": "plugin-doctor",
       "split": "train",
       "kind": "target",
       "why": "A connector that shows as connected while a call silently fails is the exact case doctor exists for."
@@ -393,7 +393,7 @@
     {
       "id": "opportunities-next-phase-en",
       "query": "We are three quarters into this engagement and the client is asking what to tackle next. Use what the journal already shows instead of putting them through another round of interviews.",
-      "expected": "opportunities",
+      "expected": "engagement-opportunities",
       "split": "train",
       "kind": "target",
       "why": "Names the journal, several periods of history, and the next-phase question — the three things the opportunities description claims."
@@ -409,7 +409,7 @@
     {
       "id": "opportunities-vs-report-en",
       "query": "Read the journal back for the client review: how many actions, whose review time it took, and who approved what.",
-      "expected": "report",
+      "expected": "engagement-report",
       "split": "train",
       "kind": "near-miss",
       "why": "Reading the journal lures toward opportunities, but actions by actor, review time and named approvals are report's own list. Opportunities looks for what recurred across periods, not for what a period contained."
@@ -441,7 +441,7 @@
     {
       "id": "feedback-monthly-plugin-es",
       "query": "Llevamos un mes con este cliente. Junta qué falló del plugin, qué tuvo que hacer a mano el operador y qué no le sirvió, para arreglarlo y que le sirva a todos mis clientes.",
-      "expected": "feedback",
+      "expected": "plugin-feedback",
       "split": "train",
       "kind": "target",
       "why": "The subject is the plugin itself and the beneficiary is every client. That is feedback's whole distinction from opportunities, which improves one company."
@@ -449,7 +449,7 @@
     {
       "id": "feedback-vs-opportunities-es",
       "query": "Ya son tres meses de bitácora con esta empresa. Dime qué se puede mejorar aquí y qué proceso conviene atacar primero.",
-      "expected": "opportunities",
+      "expected": "engagement-opportunities",
       "split": "test",
       "kind": "near-miss",
       "why": "Mejorar plus three months of journal lures toward feedback, but the subject is this company's processes, not the instrument. Feedback carries nothing about a company by design."
@@ -457,7 +457,7 @@
     {
       "id": "setup-first-visit-es",
       "query": "Mañana llego con un cliente nuevo a instalarle todo. Dime todo lo que tengo que hacer y en qué orden, para que no se me olvide nada.",
-      "expected": "setup",
+      "expected": "plugin-setup",
       "split": "train",
       "kind": "target",
       "why": "The ask is the whole ordered first visit, not one of its steps. setup sequences the seven and reports which are owed; company-new owns only the binding."
@@ -473,7 +473,7 @@
     {
       "id": "resume-where-are-we-es",
       "query": "Oye, ¿en qué nos quedamos con esta empresa? Ya pasaron unas semanas y no me acuerdo qué seguía.",
-      "expected": "resume",
+      "expected": "engagement-resume",
       "split": "train",
       "kind": "target",
       "why": "Asks for the position of the engagement and the next step, with no phase named. That is resume's whole subject, and the person asking is the kind who does not know a skill's name."
@@ -481,7 +481,7 @@
     {
       "id": "resume-pick-back-up-en",
       "query": "Picking this back up after a while — where did we leave the mapping, and what is the next thing that has to happen?",
-      "expected": "resume",
+      "expected": "engagement-resume",
       "split": "test",
       "kind": "target",
       "why": "The same request in English. Descriptions are in English and 46 of these cases are in Spanish, so the routing is cross-language by design; this case proves it in the other direction."
@@ -489,7 +489,7 @@
     {
       "id": "resume-third-language-pt",
       "query": "Onde paramos com esta empresa? Quero retomar o trabalho e saber qual é o próximo passo.",
-      "expected": "resume",
+      "expected": "engagement-resume",
       "split": "train",
       "kind": "target",
       "why": "A third language, because the claim is that this entry point is language-agnostic rather than bilingual. The description names the situation instead of enumerating phrasings, which is what makes that hold."
@@ -577,7 +577,7 @@
     {
       "id": "coverage-what-is-missing-es",
       "query": "Antes de la junta del lunes dime qué nos falta y prepárame las preguntas, agrupadas por a quién se las tengo que hacer. Y si ya podemos pasar a la fase de accesos o todavía no.",
-      "expected": "coverage",
+      "expected": "engagement-coverage",
       "split": "train",
       "kind": "target",
       "why": "Questions grouped by who answers them plus a go/no-go on the next phase is precisely what coverage adds over status."
@@ -585,7 +585,7 @@
     {
       "id": "coverage-not-resume-en",
       "query": "We have PROCESSES.md filled in but I am not convinced it is solid enough to start scoring candidates. What is actually still weak, and who do I have to go back to?",
-      "expected": "coverage",
+      "expected": "engagement-coverage",
       "split": "test",
       "kind": "near-miss",
       "why": "The surface sounds like resume, which reports where the engagement stands; the request is what is missing and from whom, which is coverage's."
@@ -797,6 +797,158 @@
       "split": "test",
       "kind": "near-miss",
       "why": "Measuring a process before changing it is the baseline, not an audit of existing AI."
+    },
+    {
+      "id": "hub-which-areas-es",
+      "query": "¿Qué guías internas debería tener esta empresa y por cuál área empezamos? Hoy todo está regado en chats.",
+      "expected": "hub",
+      "split": "train",
+      "kind": "target",
+      "why": "Deciding which area guides exist and their order is the router's own job."
+    },
+    {
+      "id": "hub-onboarding-by-area-en",
+      "query": "New hires keep asking the same questions in every department. How should we organise the company's internal knowledge so each area has its place?",
+      "expected": "hub",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Sounds like process mapping, but it asks how to organise internal knowledge by area."
+    },
+    {
+      "id": "hub-intake-questionnaire-es",
+      "query": "Prepárame las preguntas para que el equipo de Operaciones las llene y con eso armar su guía interna.",
+      "expected": "hub-intake",
+      "split": "train",
+      "kind": "target",
+      "why": "A questionnaire that feeds an area guide."
+    },
+    {
+      "id": "hub-intake-filled-answers-es",
+      "query": "Personas ya me regresó el documento lleno y la minuta de la entrevista. Conviértelo en el contenido de su hub.",
+      "expected": "hub-intake",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Mentions the hub, but the content still has to be gathered from the answers before it is built."
+    },
+    {
+      "id": "hub-build-same-design-es",
+      "query": "El contenido de Comercial ya está listo en content.json. Arma y publica el portal con el mismo diseño que los otros.",
+      "expected": "hub-build",
+      "split": "train",
+      "kind": "target",
+      "why": "Content exists, so the next step is building and publishing."
+    },
+    {
+      "id": "hub-build-wiki-en",
+      "query": "Turn this folder of approved internal manuals into a navigable site for the risk team and add it to the menu the other areas already share.",
+      "expected": "hub-build",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Never says hub; approved content becomes a page in the shared switcher."
+    },
+    {
+      "id": "hub-atlas-diagrams-es",
+      "query": "Entra un desarrollador nuevo el lunes. Necesito que entienda cómo está hecho el sistema: arquitectura, datos, autenticación y despliegue, a partir del repo.",
+      "expected": "hub-atlas",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Sounds like people onboarding, but it asks for the technical map of a repository."
+    },
+    {
+      "id": "hub-atlas-document-system-en",
+      "query": "Document this codebase with architecture diagrams backed by file and line, and list the risks you find.",
+      "expected": "hub-atlas",
+      "split": "test",
+      "kind": "target",
+      "why": "Diagrams with evidence from a repository are the atlas."
+    },
+    {
+      "id": "hub-audit-stale-es",
+      "query": "Revisa si los hubs publicados siguen vigentes: ligas rotas, responsables y fechas de revisión.",
+      "expected": "hub-audit",
+      "split": "train",
+      "kind": "target",
+      "why": "Maintenance review of published hubs."
+    },
+    {
+      "id": "hub-audit-before-demo-en",
+      "query": "I am presenting the internal area guides to the board on Thursday. Check that nothing in them is outdated or still marked to be confirmed.",
+      "expected": "hub-audit",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "A presentation is coming, but the work is reviewing published guides."
+    },
+    {
+      "id": "roadmap-share-es",
+      "query": "La dirección quiere ver el roadmap del mapeo. Actualízalo y pásame la liga.",
+      "expected": "engagement-roadmap",
+      "split": "train",
+      "kind": "target",
+      "why": "Refreshing and sharing the published roadmap."
+    },
+    {
+      "id": "roadmap-stale-after-session-es",
+      "query": "Acabamos la sesión con compras y ya quedó escrito el estado. El aviso dice que la página que ve la dirección está desactualizada.",
+      "expected": "engagement-roadmap",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Looks like asking where the work stands, but the published page has to be rebuilt."
+    },
+    {
+      "id": "brand-router-es",
+      "query": "Quiero trabajar la marca de esta empresa pero no sé qué ya tiene y qué le falta: quién es, cómo habla o qué puede afirmar.",
+      "expected": "brand",
+      "split": "train",
+      "kind": "target",
+      "why": "The brand need is not narrowed to one document, so the router decides."
+    },
+    {
+      "id": "brand-router-revise-en",
+      "query": "The company changed its positioning. Go over its brand documents and tell me which ones have to be revised.",
+      "expected": "brand",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Not one document: the router decides between identity, voice and proof."
+    },
+    {
+      "id": "motion-dropdown-train-es",
+      "query": "El menú se siente brusco al abrir. ¿Debe llevar animación y cuánto debe durar?",
+      "expected": "design-ui-motion",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Sounds like finish, but it decides whether something moves and for how long."
+    },
+    {
+      "id": "flow-states-train-es",
+      "query": "Ya sabemos quién usa la pantalla de pagos y para qué. Define los pasos y todos los estados que puede tener antes de dibujarla.",
+      "expected": "design-ux-flow",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Mentions users, but they are already known; structure and states come next."
+    },
+    {
+      "id": "accessibility-keyboard-train-en",
+      "query": "Can someone finish checkout using only the keyboard, and does the screen reader announce the errors?",
+      "expected": "design-ux-accessibility",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Mentions errors, but the question is keyboard and announcement, not wording."
+    },
+    {
+      "id": "direction-generic-train-es",
+      "query": "La página nueva no tiene diseño ni tokens. Dame tres direcciones visuales distintas para que no parezca plantilla.",
+      "expected": "design-ui-direction",
+      "split": "train",
+      "kind": "target",
+      "why": "No system exists and the visual direction has to be chosen."
+    },
+    {
+      "id": "inspect-competitor-train-es",
+      "query": "¿Cómo está hecha la tabla de esta página de un competidor? Quiero los valores exactos de espacios y tipografía.",
+      "expected": "design-ui-inspect",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Names spacing and type, but reads them from an interface that already exists."
     }
   ]
 }

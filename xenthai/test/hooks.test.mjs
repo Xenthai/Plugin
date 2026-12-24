@@ -88,6 +88,11 @@ const rows = (dir) => {
 };
 
 const pre = (tool, input, cwd) => run("hooks/guard-company.mjs", { hook_event_name: "PreToolUse", tool_name: tool, tool_input: input }, cwd);
+/** What the guard announces on a call it lets through: the person's line and Claude's. */
+const said = (r) => {
+  const j = r.out.trim() ? JSON.parse(r.out) : {};
+  return { person: j.systemMessage ?? "", claude: j.hookSpecificOutput?.additionalContext ?? "" };
+};
 const post = (tool, input, cwd, hook = "PostToolUse") => run("hooks/journal.mjs", { hook_event_name: hook, tool_name: tool, tool_input: input, tool_result: "ok" }, cwd);
 
 const cases = [];
@@ -131,7 +136,7 @@ check("guard treats a manifest with an unrecognised kind as UNBOUND rather than 
 
 check("guard says whose material it is when a personal store shares outward", () => {
   const r = pre("mcp__abc__share_file", { fileId: "1FILE", emailAddress: "someone@outside.com", role: "reader" }, PERSONAL);
-  return [r.code === 0 && /sharing your own material in Mi vida/.test(r.err), `exit ${r.code}; notice: ${r.err.trim()}`];
+  return [r.code === 0 && /sharing your own material in Mi vida/.test(said(r).claude) && /su propio material de Mi vida/.test(said(r).person), `exit ${r.code}; notice: ${said(r).person}`];
 });
 
 check("journal stamps the store kind, so a client's trail cannot be read as personal work", () => {
@@ -150,8 +155,25 @@ check("guard names a public link as one, in the notice and in the journal", () =
   const r = pre("mcp__abc__share_file", { fileId: "1FILE", permissionId: "anyoneWithLink", role: "reader" }, CO_A);
   const last = rows(CO_A).at(-1);
   return [
-    r.code === 0 && /with ANYONE WITH THE LINK as reader/.test(r.err) && last?.detail === "recipient: anyone with the link",
-    `exit ${r.code}; notice: ${r.err.trim()}; detail: ${last?.detail}`,
+    r.code === 0 && /with ANYONE WITH THE LINK as reader/.test(said(r).claude) && /CUALQUIER PERSONA CON EL ENLACE/.test(said(r).person) && last?.detail === "recipient: anyone with the link",
+    `exit ${r.code}; notice: ${said(r).person}; detail: ${last?.detail}`,
+  ];
+});
+
+/** Warned, never vetoed, and once: these tools also serve work that belongs to no company. */
+check("guard WARNS once, and lets through, an edit to a Google document with no company bound", () => {
+  const session_id = `s-${process.pid}-${Date.now()}`;
+  const edit = (tool, cwd, id = session_id) =>
+    run("hooks/guard-company.mjs", { hook_event_name: "PreToolUse", tool_name: tool, tool_input: {}, session_id: id }, cwd);
+  const first = edit("mcp__abc__update_doc", SANDBOX);
+  const second = edit("mcp__abc__update_values", SANDBOX);
+  const slides = edit("mcp__abc__update_presentation", SANDBOX, `${session_id}-b`);
+  const bound = edit("mcp__abc__update_doc", CO_A, `${session_id}-c`);
+  const read = edit("mcp__abc__read_doc", SANDBOX, `${session_id}-d`);
+  const warned = [first, second, slides, bound, read].map((r) => /ninguna empresa abierta/.test(said(r).person));
+  return [
+    [first, second, slides, bound, read].every((r) => r.code === 0) && warned.join() === "true,false,true,false,false" && /no company is bound/.test(said(first).claude),
+    `warned: first ${warned[0]}, again ${warned[1]}, slides ${warned[2]}, bound ${warned[3]}, read ${warned[4]}`,
   ];
 });
 
@@ -171,8 +193,8 @@ check("guard ANNOUNCES a share without blocking it, and journals it", () => {
   const r = pre("mcp__abc__share_file", { fileId: "1FILE", emailAddress: "someone@outside.com", role: "reader" }, CO_A);
   const last = rows(CO_A).at(-1);
   return [
-    r.code === 0 && /sharing Company A/.test(r.err) && rows(CO_A).length === before + 1 && /outside\.com/.test(last?.detail ?? ""),
-    `exit ${r.code}; stderr notice: ${/sharing/.test(r.err)}; journaled domain: ${last?.detail}`,
+    r.code === 0 && /sharing Company A/.test(said(r).claude) && /material de Company A con someone@outside\.com/.test(said(r).person) && rows(CO_A).length === before + 1 && /outside\.com/.test(last?.detail ?? ""),
+    `exit ${r.code}; notice: ${said(r).person}; journaled domain: ${last?.detail}`,
   ];
 });
 
