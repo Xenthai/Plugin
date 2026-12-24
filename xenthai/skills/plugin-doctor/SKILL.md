@@ -1,6 +1,6 @@
 ---
 name: plugin-doctor
-description: Verify that this machine and the bound company's connectors can actually do the work. Use after installing or updating the plugin, before the first session with a new company, when a store read or write fails, when a connector shows as connected but a call failed anyway, when a render fails for a reason that is not composition (no browser, a substituted font, a blank canvas), or whenever an install looks healthy and something still does not work. For producing pieces use social-produce.
+description: 'Verify that this machine and the company''s connectors can do the work. Use after installing or updating, before a first session, when a store read or write fails or does nothing though the connector looks connected, or when a render fails for lack of a browser or a font.'
 ---
 
 # Doctor — can this install do the work it is about to promise?

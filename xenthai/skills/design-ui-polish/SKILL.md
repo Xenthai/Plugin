@@ -1,6 +1,6 @@
 ---
 name: design-ui-polish
-description: Use when an interface works but does not yet look finished — nested radii that look off, icons that sit wrong or clash in weight, borders standing in for depth, translucent or layered surfaces, missing hover, pressed, disabled or loading states, a theme switch that smears, or a pass over the small details before a screen ships. For anything that moves use design-ui-motion; for tokens, colour and contrast use design-ui-system; for spacing and alignment edges use design-ui-layout; for hit and touch target sizes use design-ux-accessibility.
+description: 'Finish an interface that works but does not look finished: nested radii, icon weight, borders and depth, translucent surfaces, missing hover, pressed or disabled states. Use when small visual details are off before shipping. For motion use design-ui-motion; for contrast use design-ui-system.'
 ---
 
 # Interface polish — the finish nobody names and everybody feels

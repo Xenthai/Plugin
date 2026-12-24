@@ -1,6 +1,6 @@
 ---
 name: brand-manual
-description: Build or revise a company's brand manual from its store and its code — a Design canvas, a Slides deck and a versioned PDF — with brand applications on request. Use for a brand manual, brand book or "manual de marca", when a printer or agency needs specifications, or after a brand decision. Requires BRAND.md; if it is missing use brand-identity first, and for voice alone use brand-voice.
+description: 'Build or revise a company''s brand manual (canvas, deck and PDF) and its brand applications. Use when asked for a brand manual, brand book or "manual de marca", or when a printer or agency needs specifications. Requires BRAND.md; if missing use brand-identity.'
 ---
 
 # Brand manual

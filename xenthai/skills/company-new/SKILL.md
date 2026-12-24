@@ -1,6 +1,6 @@
 ---
 name: company-new
-description: Start a new company engagement — write the .company.json that binds a session to exactly one company, create its folder in the company's own store, and verify the install can reach it. Use at the first session with a company that has no manifest yet — including one whose store already holds documents from earlier work — when a new client is starting, or when an engagement moves to a different store. Creates the binding and fills no document — to verify a manifest that already exists use plugin-doctor, to start gathering documents use company-intake.
+description: 'Bind a session to one company: write its .company.json, create its folder in its own store and check the install reaches it. Use when a client has no manifest yet, even if its store already holds documents, or when it moves store. For the whole first visit use plugin-setup; to verify an existing manifest use plugin-doctor.'
 ---
 
 # New company — the binding, before anything else

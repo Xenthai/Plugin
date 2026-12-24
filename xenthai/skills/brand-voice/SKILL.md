@@ -1,6 +1,6 @@
 ---
 name: brand-voice
-description: Run onboarding phase 2 for a company that has BRAND.md but no VOICE.md — deriving its voice from material it has already published, turning that into word-level rules a writer who is not the brand owner can actually follow, and filling PROOF.md with what may be claimed publicly. Use when VOICE.md is missing, when copy keeps coming out generic, when asked to calibrate or fix a company's tone, or when a claim needs a verification row before it can be published. Requires BRAND.md — if it does not exist, use brand-identity first.
+description: 'Onboarding phase 2: derive a company''s voice from what it has published, as rules any writer can follow (VOICE.md), and register what it may claim in public (PROOF.md). Use when VOICE.md is missing, copy sounds generic, the tone needs fixing, or a claim needs a source before it is published.'
 ---
 
 # Phase 2 — voice and proof

@@ -1,6 +1,6 @@
 ---
 name: process-access
-description: Run the operación phase 4 session — the Mapeo integral — that ranks a company's process pain, records who owns each system and account and what access they can grant, establishes who authorises an automation and what it must never do, and produces a scored automation shortlist. Use when 03-procesos/ exists but its pain, access and authorisation sections are pending, or when the client asks what to automate first or what it would cost. One session. Requires the phase 3 inventory — if 03-procesos/ does not exist yet, use process-map instead.
+description: 'Run the Mapeo integral (operación phase 4): rank process pain, record who owns each system and can grant access, who authorises an automation and what it must never do, and score the shortlist. Use when processes are listed and the client asks what to automate first or its cost. With no inventory use process-map.'
 ---
 
 # Operación phase 4 — Mapeo integral: pain, access, authority, shortlist

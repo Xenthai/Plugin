@@ -1,6 +1,6 @@
 ---
 name: engagement-roadmap
-description: Build and publish, or rebuild and republish, the mapping roadmap a company's direction reads — every stage of the field guide, the next short session's questions, what was skipped and what nobody knows. Use right after a company is bound during setup, at the close of every mapping session after 00-ESTADO.md is written, when a hook says the roadmap is stale, and whenever anyone asks to see, share or refresh the roadmap or how far the mapping has come.
+description: 'Build, publish or refresh the mapping roadmap page a company''s direction reads. Use when anyone asks to see, share or update it, after a mapping session closes, or when a hook says it is stale.'
 ---
 
 # Roadmap — the page the direction reads, rebuilt from the documents

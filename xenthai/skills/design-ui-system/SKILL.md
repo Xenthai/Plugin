@@ -1,6 +1,6 @@
 ---
 name: design-ui-system
-description: Use when defining, extending or auditing a product's design tokens — colour ramps and semantic roles, dark mode, contrast checks, the type scale, line-height, measure, numerals and font loading, radius, elevation and token naming — or when any colour or text contrast must be measured. To choose a look for a surface with no system yet use design-ui-direction; for spacing, grids and breakpoints use design-ui-layout; for motion tokens use design-ui-motion; to read tokens off an existing interface use design-ui-inspect.
+description: 'Define, extend or audit design tokens: colour ramps and roles, dark mode, contrast, type scale, radius, elevation, naming. Use when tokens change or any contrast must be measured. With no visual direction yet use design-ui-direction; for spacing and grids use design-ui-layout.'
 ---
 
 # UI system — tokens by role, contrast by measurement, type by roles

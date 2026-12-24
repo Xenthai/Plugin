@@ -1,6 +1,6 @@
 ---
 name: hub-atlas
-description: Turns a code repository into the technical atlas of a system — 8 to 12 diagrams with file-and-line evidence (overview, frontend, backend, code organisation, data model, entity states, critical business flows, authentication, payments or core processes, CI/CD) plus a list of findings (risks, debt, questions to confirm) — ready to publish as an engineering hub. Use when someone asks for architecture diagrams, to document the system, to understand a repo, for technical onboarding, a map of the code or an engineering hub, or when a newcomer needs to understand how a product is built, even without asking for diagrams. Before hub-build for an engineering hub. For how the practice itself writes code use engineering.
+description: 'Turn a code repository into its technical atlas: architecture, data, flow and deployment diagrams with file-and-line evidence, plus findings. Use when someone asks to document or understand a system, or for technical onboarding. It feeds hub-build. To write code use engineering.'
 ---
 
 # Hub atlas

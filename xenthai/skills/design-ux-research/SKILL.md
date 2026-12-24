@@ -1,6 +1,6 @@
 ---
 name: design-ux-research
-description: Use before designing a product surface when who its users are, what job they hire it for, or whether the problem is real is still undecided — planning or running user interviews or contextual inquiry, synthesising notes into findings or job stories, listing and ranking the assumptions a design rests on, or deciding whether there is enough evidence to start designing. For journeys, structure, flows and states once the users and the job are known use design-ux-flow; for judging an interface that already exists use design-ux-evaluate; for a company's internal processes use process.
+description: 'Find out who a product''s users are and what they need: interviews, synthesis, job stories, ranked assumptions. Use before designing, when the users or the problem are still unproven. For flows once they are known use design-ux-flow; for a company''s internal processes use process.'
 ---
 
 # Design UX research — evidence before the first frame
