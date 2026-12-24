@@ -92,7 +92,9 @@ Nobody should have to ask what comes next, so the opening is a control and not a
 - **In a claude.ai project**, no hook runs. The project's own instructions carry the same order, from
   `capabilities/company/templates/PROJECT-INSTRUCTIONS.md`, pasted once at setup.
 
-Both need somebody to open a conversation. Between sessions, nothing in this plugin moves by itself.
+Both need somebody to open a conversation. **Between sessions**, the weekly session preparation reads the
+documents and tells the consultant what is next, with the questions and the invitation already written
+(`SCHEDULING.md` §4). It writes and sends nothing: holding the session is still a person's work.
 
 ## 6. Publishing and republishing
 
