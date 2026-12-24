@@ -40,6 +40,22 @@ machines could both write `0.1.0` and hold different code. A row written from a 
   and the opportunities routine reads the plugin's path from the start-up announcement, as §2 requires.
 - **`${CLAUDE_PLUGIN_ROOT}`**: the documents say where it resolves, a skill's text included.
 
+## 2026-12-23
+
+### Added — a client's quotes are checked against the transcript
+
+- **`tools/quotes.mjs`** looks for every quote under *en sus palabras* in the session's transcript (`.txt`, `.md`,
+  `.vtt`, `.srt`), word for word. It fails a quote that is not there and a cut that drops a negation, and exits 2 when
+  there was nothing to check. `capabilities/company/doctrine/SESSION.md` §7 says when to run it
+  ([decision 40](DECISIONS.md)).
+
+### Fixed — the backlog scaffold linked to a folder that does not exist
+
+- **`scaffold/company/mapeo-empresa/05-backlog.md`** pointed at `../06-specs/`; the folder is its sibling, `06-specs/`.
+  A company document already created from the scaffold keeps the old link until it is corrected there.
+- **`test/scaffold.test.mjs`** now resolves every relative link, folders included. It read only links to `.md` files,
+  which is why this one passed.
+
 ## 2026-12-19
 
 ### Changed — `main` stays green

@@ -1122,6 +1122,23 @@ shape the tests assert. Also rejected: switching to pnpm for uniformity, because
 for example when the catalogue and the plugin move to separate repositories because the desktop app can resolve a
 plugin in another repository.
 
+### 40 · A client's quotes are checked by code against the transcript, when there is one
+
+**Decision.** `tools/quotes.mjs` compares the quotes of an interview entry with the session's transcript and fails on
+one that is not there word for word, or on a cut that drops a negation. It runs as a step of the session doctrine, not
+as a hook. The transcript is read where it is and never copied into the store.
+
+**Evidence.** `04-evidencia/ENTREVISTAS.md` asks for what a person said in their own words and other documents cite it,
+but nothing compared the two. Whether a string is in a file has an exact answer, which is where this plugin allows
+code. The idea comes from RinDig's icm-architect, reviewed on 2026-12-23 and credited in `NOTICE.md`; the code is ours.
+
+**Rejected:** adopting icm-architect whole, because its entry file, stages and maps duplicate `AGENTS.md`, the tracks
+and the store layout; copying its Python script, which would add a second runtime to every client machine; requiring a
+transcript, because many sessions are not recorded; judging whether a quote is fair, which stays with a person.
+
+**Reverses if** the check fails faithful quotes often enough that people stop reading it, for example because the
+transcripts clients export are too inaccurate to compare word for word.
+
 ### 41 · What the plugin says about Claude is re-read against its documentation, and a public link needs a yes, not a pair of hands
 
 **Decision.** The passages that describe Claude Code, the desktop app and the Drive connector were re-read against their

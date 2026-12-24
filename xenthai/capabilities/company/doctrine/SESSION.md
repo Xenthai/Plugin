@@ -114,6 +114,23 @@ out loud, in the words that are now in the document, and ask whether that is rig
 This is the whole confirmation step and it takes ten seconds. It catches the misunderstanding while
 the person who can correct it is still in the room, which is the only time correcting it is cheap.
 
+### When the session was recorded, check the quotes against the transcript
+
+A quote tidied while it was written still reads like the client's own words. When a transcript exists, compare the
+quotes of that session's entry in `04-evidencia/ENTREVISTAS.md` before anything cites them:
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/tools/quotes.mjs" <path to ENTREVISTAS.md> --source <transcript> --session "<date of the session>"
+```
+
+- **FAIL**: correct the quote from the transcript, never the transcript from the quote.
+- **LOOK**: read that part of the transcript and decide whether the quote still means the same.
+- **Exit 2**: nothing was checked. It is not a pass.
+
+The transcript is read where the client keeps it and is not copied into the store. Close the session's entry with one
+line: `Citas cotejadas con la transcripción, <fecha>`, or `Sin transcripción: citas tomadas de las notas`. The command
+does not see who said a line or whether the quote is fair; a person still reads for that.
+
 ## 8. How to ask, inside the tool
 
 Two different kinds of question run through a session, and they need different shapes:
