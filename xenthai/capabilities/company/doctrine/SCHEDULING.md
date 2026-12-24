@@ -20,7 +20,8 @@ silently never runs.
 | Costs subscription usage | Yes, plus a daily run cap | Yes | Yes |
 | Expires | No | No | **Yes, after days** (30; 7 before Claude Code 2.1.330) |
 
-**Every routine in this plugin runs as a Desktop scheduled task.** It is the only mechanism that
+**Every routine that reads the journal runs as a Desktop scheduled task.** One does not read it, and runs
+where the consultant works: the weekly session preparation (§4). For all the others, it is the only mechanism that
 both persists and reads the company's local files, and the journal on the client's machine is the
 entire input to all of them.
 
@@ -110,11 +111,12 @@ routine that stopped right after a release as that first, before anything about 
 
 ## 3. What gets scheduled at setup, and what deliberately does not
 
-Only one routine is justified on day one:
+Two routines are justified on day one, because neither puts anything in front of the client:
 
 | Routine | Mechanism | Cadence | Why day one |
 | --- | --- | --- | --- |
 | **Status digest** | Desktop scheduled task running `tools/watch.mjs`, cheapest model | Daily | It is monitoring, not a deliverable. It needs no agreement with the client because it produces nothing they read, and its absence is what makes an abandoned engagement visible |
+| **Session preparation** | A scheduled task in the company's Claude project, or a Desktop scheduled task when there is none | Weekly, until the mapping closes | The mapping is a chain of short sessions and it stops when nobody opens the next one. It speaks only to the consultant, writes nothing and sends nothing |
 
 **Every other routine waits for its cadence to be agreed with the client.** `09-rutinas.md` says a
 cadence that does not answer a distinct question is not activated, and that the annual review asks of
@@ -132,6 +134,27 @@ Each one is a Desktop scheduled task: **Scheduled → New task → Advanced sett
 Only on this computer** (`INSTALL.md` §6b carries the earlier names), with the working
 folder set to the engagement folder. The instructions below are the whole prompt — self-contained by
 construction, with the lateness guard already in them.
+
+### Session preparation — weekly, from day one until the mapping closes
+
+> Es la revisión semanal del mapeo de <empresa>. No escribas ningún documento, no envíes nada y no
+> agendes nada: sólo lee y prepara. Lee `00-ESTADO.md` y `99-preguntas-abiertas.md` en la carpeta de la
+> empresa. Si no puedes leerlos, dilo y detente; no supongas el avance. Usa la skill
+> `engagement-resume` para ubicar el siguiente paso, y responde con cuatro cosas: 1) el siguiente
+> paso, uno solo, y cuántos días pasaron desde la última sesión; 2) con quién es la siguiente sesión,
+> cuánto dura y sus preguntas, tal como están escritas, doce como máximo; 3) el mensaje para convocar a
+> esa persona, listo para copiar, sin fecha inventada; 4) lo que está detenido y de quién depende. Si nada
+> cambió desde la semana pasada, empieza por decirlo. Si el mapeo ya cerró, di que esta rutina ya se
+> puede apagar y termina ahí.
+
+Named `⏱️ <Empresa>: Rutina: Mapeo: Preparar la sesión`. It runs in the company's Claude project with the
+Drive connector when there is one, so it needs no machine awake and its notice reaches the consultant
+wherever they are. Without a project it is a Desktop scheduled task on the engagement folder, and it
+speaks only on that machine.
+
+Why it writes nothing: an unattended run that filled a field would be inventing it, and a run that only
+reads has fewer permissions to stall on. Why weekly: sessions are days apart, and a daily notice about a
+mapping that moves once a week teaches the consultant to ignore it.
 
 ### Claims sweep — monthly
 

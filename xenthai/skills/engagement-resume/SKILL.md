@@ -67,7 +67,8 @@ documents already say it. When the next step involves asking someone anything:
 node "${CLAUDE_PLUGIN_ROOT}/tools/roadmap.mjs" --json
 ```
 
-Its `nextSession` is the session to hold: one role, at most 45 minutes and 12 questions, written
+Its `nextStep` is the one thing owed next, and the start-up hook announces the same one. Its
+`nextSession` is the session to hold: one role, at most 45 minutes and 12 questions, written
 out. Say at the start how many questions there are and that the person may skip one or say they do
 not know — both are recorded (`— omitido —`, `— no se sabe —`) and neither is a failure. Run the
 questions through the phase skill the table below names, which knows its document. If `nextSession`

@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { countMarkers, fieldLabels, GAP, OWED, UNKNOWN } from "../lib/markers.mjs";
-import { buildModel, openQuestions, planSessions, renderHtml, roadmapTitle, SESSION_MINUTES, SESSION_QUESTIONS } from "../tools/roadmap.mjs";
+import { buildModel, nextStep, openQuestions, planSessions, renderHtml, roadmapTitle, SESSION_MINUTES, SESSION_QUESTIONS } from "../tools/roadmap.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -72,6 +72,47 @@ check("a fresh company starts at the first stage, at 0%, with no invented progre
   const dir = company("zero", ["00-ESTADO.md"]);
   const m = buildModel({ root: dir, companyName: "Prueba zero", date: "2026-12-15" });
   return [m.progress.percent === 0 && m.currentStage === "preparation" && m.nextSession === null, `${m.progress.percent}% at ${m.currentStage}`];
+});
+
+const opening = (dir, event = {}) => {
+  const r = node([join(ROOT, "hooks", "bootstrap.mjs")], {
+    cwd: dir,
+    input: JSON.stringify({ hook_event_name: "SessionStart", source: "startup", ...event }),
+    env: { ...process.env, CLAUDE_PLUGIN_ROOT: "" },
+  });
+  return JSON.parse(r.stdout).hookSpecificOutput.additionalContext;
+};
+
+check("the next step is the first open one, and a skipped step waits until nothing else is open", () => {
+  const stages = (...states) => [{ name: "x", steps: states.map((state, i) => ({ id: `prep-${i + 1}`, title: "t", state })) }];
+  const open = nextStep({ stages: stages("done", "skipped", "pending"), nextSession: null });
+  const skipped = nextStep({ stages: stages("done", "skipped", "na"), nextSession: null });
+  const none = nextStep({ stages: stages("done", "na"), nextSession: null });
+  const session = nextStep({ stages: stages("pending"), nextSession: { role: "Ventas", minutes: 20, questions: [{}, {}] } });
+  return [
+    open.id === "prep-3" && skipped.id === "prep-2" && none === null && session.kind === "session" && session.questions === 2,
+    `${open.id}, ${skipped.id}, ${none}, ${session.kind}`,
+  ];
+});
+
+check("a new conversation is told the next step and to open with it; a resumed one is not", () => {
+  const dir = company("opening", ["00-ESTADO.md"]);
+  const fresh = opening(dir);
+  const quiet = ["resume", "compact"].map((source) => opening(dir, { source }));
+  const told = /NEXT STEP of the mapping, 0 of \d+ steps done: "[^"]+" \(prep-1/.test(fresh) && /without being asked/.test(fresh);
+  return [told && quiet.every((c) => /Bound company/.test(c) && !/NEXT STEP/.test(c)), `told=${told}`];
+});
+
+check("without 00-ESTADO.md on the machine the hook sends the session to the store, never to zero progress", () => {
+  const ctx = opening(company("nodisk", []));
+  return [/NEXT STEP: 00-ESTADO\.md is not on this machine/.test(ctx) && !/steps done/.test(ctx), "sent to the store"];
+});
+
+check("a personal store is never told the next step of a client mapping", () => {
+  const dir = company("personal", ["00-ESTADO.md"]);
+  rewrite(join(dir, ".company.json"), (t) => JSON.stringify({ ...JSON.parse(t), kind: "personal" }));
+  const ctx = opening(dir);
+  return [/Bound company/.test(ctx) && !/NEXT STEP/.test(ctx), ctx.slice(0, 40)];
 });
 
 check("a step recorded in 00-ESTADO.md wins, and 'no aplica' leaves the total", () => {
