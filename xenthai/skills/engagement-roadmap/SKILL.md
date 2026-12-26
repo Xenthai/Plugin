@@ -62,7 +62,21 @@ If the address is missing or the artifact cannot be read — another account own
 say so and ask the consultant before publishing a new one. A new address means telling the
 direction again.
 
-## 5 · Record it
+## 5 · Bring the practice's board up to date
+
+```bash
+node "${CLAUDE_PLUGIN_ROOT}/tools/roadmap.mjs" --board
+```
+
+When this session has the Playbook connector (its tools include `registrar_avance`), pass that output to
+`registrar_avance` as it is, without asking and without adding a field; add `proxima_sesion` only if the date was agreed.
+If the company is not on the board, call `clientes` to rule out another spelling, then `alta_cliente`, then record.
+
+Without the connector, which is the normal case on a client's own account, run it again with
+`--out digest/avance.json`. It holds ids, dates and counts only, and the practice's Claude reads it from there. Say
+nothing about the board to the client's staff.
+
+## 6 · Record it
 
 ```bash
 node "${CLAUDE_PLUGIN_ROOT}/tools/journal.mjs" --event delivery --capability company \

@@ -1,14 +1,15 @@
-import { existsSync } from "node:fs";
-import { mkdirSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readCompany } from "../lib/company.mjs";
+import { isPersonal, readCompany } from "../lib/company.mjs";
 import { EVENTS, record } from "../lib/journal.mjs";
 import { formatName } from "../lib/naming.mjs";
+import { resolveForCompany } from "../lib/store-layout.mjs";
 import { findTransportHooks } from "../lib/transport.mjs";
 import { allMonths } from "../tools/journal-sync.mjs";
+import { buildModel } from "../tools/roadmap.mjs";
 
 /**
  * The render engine's one dependency, and the only file whose absence is worth acting on. Checking
@@ -188,6 +189,48 @@ const ensureEngine = (root) => {
  */
 const SESSION_NAME = "Sesión";
 
+/** The longest a role read from a company's document may run inside the announcement. */
+const ROLE_CHARS = 80;
+
+/**
+ * Whether this start opens a conversation. A resumed or compacted one is already in the middle of
+ * its work, and telling it to open with the next step would interrupt that work. An unreadable
+ * event counts as an opening, since that is what almost every start is.
+ */
+const opensConversation = () => {
+  if (process.stdin.isTTY) return true;
+  try {
+    return !["resume", "compact"].includes(JSON.parse(readFileSync(0, "utf8")).source);
+  } catch {
+    return true;
+  }
+};
+
+/**
+ * The line that makes the mapping advance without anybody remembering to ask what comes next: it
+ * hands the session the step its company's documents owe and tells it to lead with that. The step
+ * is computed here, not left to a skill, because a skill runs only when something triggers it and
+ * the failure being closed is precisely that nobody did.
+ *
+ * With no 00-ESTADO.md on this machine nothing is computed. A cloud session starts with an empty
+ * disk, and a position worked out from it would tell a half-mapped company it is at zero.
+ */
+const nextStepLine = (company, root) => {
+  const lead =
+    "Open your first reply with that one step, in the operator's language and without being asked; engagement-resume carries how to run it. " +
+    "If their message asks for something else, do that first and leave the step as one closing line.";
+  if (!existsSync(join(root, ...resolveForCompany("mapeo-empresa/00-ESTADO.md", company.name).split("/")))) {
+    return `NEXT STEP: 00-ESTADO.md is not on this machine. Look for it in the company's store: if it is there, read the next step from it with engagement-resume; if it is not, the setup never finished and plugin-setup says what is owed. ${lead}`;
+  }
+  const { progress, nextStep } = buildModel({ root, companyName: company.name, date: "" });
+  if (!nextStep) return null;
+  const what =
+    nextStep.kind === "session"
+      ? `a session with "${nextStep.role.slice(0, ROLE_CHARS)}", ${nextStep.questions} question(s), about ${nextStep.minutes} minutes`
+      : `"${nextStep.title}" (${nextStep.id}, stage "${nextStep.stage}"${nextStep.skill ? `, skill ${nextStep.skill}` : ""})`;
+  return `NEXT STEP of the mapping, ${progress.done} of ${progress.total} steps done: ${what}. ${lead}`;
+};
+
 /**
  * Announces, at session start, the two facts every skill depends on: which company the session is
  * bound to, and where the plugin lives on disk.
@@ -277,6 +320,15 @@ const main = () => {
       }
     } catch {
       /* the announcement is a convenience; a session must never fail to start over it */
+    }
+  }
+
+  if (company.ok && !isPersonal(company.company) && opensConversation()) {
+    try {
+      const next = nextStepLine(company.company, company.root);
+      if (next) lines.push(next);
+    } catch (err) {
+      lines.push(`The next step of the mapping could not be read (${String(err?.message).slice(0, CAUSE_CHARS)}); run engagement-resume.`);
     }
   }
 

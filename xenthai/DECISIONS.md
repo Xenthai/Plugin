@@ -561,6 +561,21 @@ refresh rate" rule does not support. **Reverses if** the monthly scan produces n
 consecutive quarters — that is the annual-review test in `ROUTINES.md` applied to this routine, and
 it should be applied.
 
+### 44 · The practice's board is kept by Claude from the documents, and holds no client content
+
+**Decision.** `tools/roadmap.mjs --board` derives a board update from a company's documents, and `engagement-roadmap`
+passes it to the Playbook connector after every publish. The update carries step ids, dates and counts. Without the
+connector the same update is left in `digest/avance.json`.
+
+**Evidence.** The only list of steps a consultant could mark lived in one browser, and nothing showed several engagements
+together. The maintainer asked on 2026-12-24 that Claude move everything and nothing be done by hand.
+
+**Rejected:** Claude composing the list of finished steps from the conversation, because the documents are the state
+(decision 38) and a list retyped from memory drifts. Sending the open questions or the answers, because they are the
+company's and belong in its store. A new skill for it, because nobody would remember to ask for it.
+
+**Reverses if** the board is ever read as the state of an engagement instead of its documents.
+
 ---
 
 ## Defects this plugin committed against its own rules
@@ -1159,6 +1174,27 @@ session, but they are the only trigger surface, and no routing measure could be 
 
 **Reverses if** the connector drops the public link, or Drive refuses it on clients' folders often enough that the manual
 step is the honest default.
+
+### 42 · Every new conversation opens with the next step of the mapping
+
+**Decision.** The SessionStart hook computes the one thing a client's engagement owes next (`nextStep` in
+`tools/roadmap.mjs`) and tells the session to open its first reply with it. A claude.ai project, where hooks do not run,
+gets the same order from a project-instructions template that `plugin-setup` fills in and a person pastes once. Between
+sessions, a weekly routine active from day one prepares the next session for the consultant; it writes and sends nothing.
+
+**Evidence.** With a company bound, the hook announced the binding and the plugin root and nothing about where the
+mapping stood, so the session advanced only if somebody asked. The field guide asks for the company's project "con sus
+instrucciones" (step `setup-11`), and no text for those instructions existed. The maintainer chose the weekly routine on
+2026-12-24. It is the one exception to decision 4: its input is the documents in the store and not the journal, so it can
+run in the company's Claude project.
+
+**Rejected:** leaving it to `engagement-resume`'s description, because a skill runs only when something triggers it.
+Computing a position when `00-ESTADO.md` is not on the machine, because a cloud session starts with an empty disk and
+would report a half-mapped company at zero. Repeating the order on a resumed or compacted conversation, which would
+interrupt work under way.
+
+**Reverses if** operators ask for silence at the start of a session, or if hooks start running in projects on the web, in
+which case the template's opening half is redundant.
 
 ### 43 · Editing a Google document with no company open warns once and is never blocked
 

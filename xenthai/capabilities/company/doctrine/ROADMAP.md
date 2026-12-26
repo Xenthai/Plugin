@@ -70,8 +70,8 @@ The mapping runs as a sequence of sessions, each one small enough that nobody an
    the same field guide.
 4. **The session ends by closing the loop, in this order:** answers written into their documents;
    `engagement-coverage` rewrites `99-preguntas-abiertas.md`; `00-ESTADO.md` gets its step states and
-   a new row in "Sesiones" — written last; the page is rebuilt and republished; every changed document
-   is uploaded to the store. A session that skips the last two leaves the direction reading a page
+   a new row in "Sesiones" — written last; the page is rebuilt and republished; the practice's board is
+   brought up to date (§7); every changed document is uploaded to the store. A session that skips the last two leaves the direction reading a page
    that is a session behind, and the next container reading documents that never reached Drive.
 
 ## 5. Where it runs: a claude.ai project, or a machine with a synced folder
@@ -82,6 +82,19 @@ The mapping runs as a sequence of sessions, each one small enough that nobody an
 | Getting changes into Drive | The sync client | The session uploads each changed document through the connector, as `company-new` does |
 | The hook that says the page is stale | Runs | Does not run in chat on the web. The closing order in §4 is the only control, so it is followed every time |
 | Install steps of the field guide | Recorded as they happen | The Desktop-only install steps are recorded once as `no aplica` at setup |
+
+### What makes the next session start by itself
+
+Nobody should have to ask what comes next, so the opening is a control and not a habit:
+
+- **On a machine**, the start-up hook reads the documents and hands every new conversation the next
+  step, with the order to open with it. A resumed conversation is left alone.
+- **In a claude.ai project**, no hook runs. The project's own instructions carry the same order, from
+  `capabilities/company/templates/PROJECT-INSTRUCTIONS.md`, pasted once at setup.
+
+Both need somebody to open a conversation. **Between sessions**, the weekly session preparation reads the
+documents and tells the consultant what is next, with the questions and the invitation already written
+(`SCHEDULING.md` §4). It writes and sends nothing: holding the session is still a person's work.
 
 ## 6. Publishing and republishing
 
@@ -94,6 +107,17 @@ The mapping runs as a sequence of sessions, each one small enough that nobody an
   until a meeting.
 - **Record each publish** with `tools/journal.mjs --event delivery --capability company`, so the
   journal can say when the direction last saw a current page.
+
+## 7. The practice's board
+
+A consultant with several companies needs one place that says where each one stands. The Playbook connector gives Claude
+that board, and Claude keeps it: nobody marks a step by hand. `tools/roadmap.mjs --board` turns the documents into the
+arguments of its `registrar_avance`, so the board says what the documents say.
+
+- **Only ids, dates and counts leave the company's store.** Never an answer, a figure, a document or a person's name.
+- **The documents win.** The board is derived, like the page. When the two disagree, record again from the documents.
+- **It is optional.** Without the connector nothing here stops: `digest/avance.json` holds the same thing for the
+  practice to read.
 
 ## Before you finish
 

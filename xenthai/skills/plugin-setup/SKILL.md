@@ -103,7 +103,7 @@ access is unnecessary — it carries counts, dates and verdicts and no company d
 
 ## The digest routine — the mechanism that is not obvious
 
-The digest is the only routine that needs nobody in the room after it is created. It is a **Desktop
+The digest needs nobody in the room after it is created. It is a **Desktop
 scheduled task** — choose **Local**, never Cloud: a cloud routine runs on Anthropic's infrastructure
 and cannot read local files, and the journal on this machine is the entire input.
 
@@ -112,7 +112,7 @@ and cannot read local files, and the journal on this machine is the entire input
 - **Run it once and approve every prompt with "permitir siempre".** A task whose permission mode
   does not already allow what it needs **stalls waiting for a person** — it does not fail and does
   not retry, so the routine stops with no error anywhere. Then open the file and confirm the date.
-- **Only the digest gets scheduled today.** Every other routine waits for its cadence to be agreed
+- **Only the digest and the weekly session preparation get scheduled today.** Every other routine waits for its cadence to be agreed
   with the client at mapping close — `SCHEDULING.md` §4 holds each one's configuration, ready to
   create in minutes when that happens. Provisioning six routines now trains the client to ignore all
   of them, which is the exact outcome `09-rutinas.md` refuses.
@@ -130,7 +130,16 @@ for any of it. So, without waiting to be asked:
    install steps. Upload it to the store.
 2. **Run `engagement-roadmap`** for the first publish. Its address goes into `00-ESTADO.md`, and the
    consultant hears that the page is private until they share it with the direction.
-3. **Hand off to `engagement-resume`**, which opens the first session — the four questions of the
+3. **Print the project's instructions, filled in**, from
+   `capabilities/company/templates/PROJECT-INSTRUCTIONS.md`, ready to paste into the company's Claude
+   project. This is field-guide step `setup-11`, and a person pastes them: nothing here can write a
+   project's settings. On a machine the start-up hook makes every session open with the next step; in
+   a project on the web no hook runs, so without these instructions the mapping waits to be asked.
+4. **Schedule the weekly session preparation**, so the mapping also moves in the weeks nobody opens
+   it. `SCHEDULING.md` §4 has the name and the whole prompt. Create it with this session's own scheduling
+   tool when it has one; otherwise print it for the consultant to create. Run it once either way: a
+   routine nobody ran is a routine nobody has proved. Then mark its row active in `09-rutinas.md`.
+5. **Hand off to `engagement-resume`**, which opens the first session — the four questions of the
    profile, with whoever actually decides. Do not close on "listo": a setup that ends without the
    next session named is where an engagement stalls.
 
@@ -177,6 +186,7 @@ Company files change through `Write` and `Edit` only. `capabilities/company/doct
 | `INSTALL.md` | Always — it is the machine-level runbook that carries the mechanics the table doesn't |
 | `capabilities/company/doctrine/SCHEDULING.md` | The digest routine, and every later routine |
 | `capabilities/company/doctrine/ROADMAP.md` | The roadmap is first published, and the first session is opened |
+| `capabilities/company/templates/PROJECT-INSTRUCTIONS.md` | The company's Claude project is created |
 | `capabilities/naming/doctrine/naming.md` | A routine or a Doc is about to be named |
 | `capabilities/company/doctrine/INTAKE.md` | The store already holds documents |
 | `capabilities/company/doctrine/SESSION.md` | Anything in this visit will be asked of a person |

@@ -28,6 +28,26 @@ machines could both write `0.1.0` and hold different code. A row written from a 
 
 ## 2026-12-24
 
+### Added — Claude keeps the practice's board of clients
+
+- **`tools/roadmap.mjs --board`** prints an engagement's progress as the arguments of the Playbook connector's
+  `registrar_avance`: step ids by state, the last session and how many questions are open. `--out` writes it to a file.
+- **`engagement-roadmap`** records it after every publish when the session has the connector, and leaves
+  `digest/avance.json` when it does not. `engagement-resume` reads the board to say which client needs attention.
+  Decision 44.
+
+### Added — every new conversation opens with the next step of the mapping
+
+- **`hooks/bootstrap.mjs`** tells a session bound to a client which step the engagement owes next, and to open with it
+  without being asked. A resumed or compacted conversation, and a personal store, are left alone. When `00-ESTADO.md` is
+  not on the machine it says to read it from the store rather than reporting zero progress. Decision 42.
+- **`tools/roadmap.mjs --json`** gains `nextStep`: the next written session, or the first open field-guide step.
+- **A weekly session preparation** is scheduled at setup: it reads the documents and gives the consultant the next step,
+  the session's questions and the invitation ready to copy. It writes nothing and sends nothing. `SCHEDULING.md` §4 has
+  the prompt and the `09-rutinas.md` scaffold its row.
+- **`capabilities/company/templates/PROJECT-INSTRUCTIONS.md`**: the instructions of the company's Claude project, where
+  hooks do not run. `plugin-setup` prints them filled in at the first visit.
+
 ### Changed — the guard is heard, and it warns about Google documents
 
 - **`hooks/guard-company.mjs`**: editing a Google Doc, Sheet or Slides file with no company open warns once per session

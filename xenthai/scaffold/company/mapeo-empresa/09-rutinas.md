@@ -69,6 +69,7 @@ Por eso cada rutina declara dónde vive y cómo se nota su ausencia.
 | Rutina | Dónde corre | ¿Qué pasa si esa máquina está apagada? | Cómo se nota que no corrió |
 | --- | --- | --- | --- |
 | Digest de estado | Tarea programada de Claude Desktop, en esta máquina | No se escribe. El archivo queda con la fecha del último día que sí corrió | La fecha de `digest/estado.md` deja de avanzar. Es lo primero que revisa Xenth AI. Si se detuvo, la causa puede ser la máquina apagada, la app cerrada o la tarea atorada, y eso sólo se ve en la página de Rutinas de esta máquina |
+| Preparar la siguiente sesión | El proyecto de Claude de la empresa o, si no hay, esta máquina | En el proyecto, corre igual. En esta máquina, no corre ese día | El consultor deja de recibir el aviso semanal |
 | — pendiente — | escritorio del operador / nube | | |
 
 **La detección de ausencia es lo que hay que diseñar, no la ejecución.** La ejecución falla poco; la
@@ -87,6 +88,7 @@ declarado aquí y el cliente lo acepte con esa condición dicha en voz alta.
 | Rutina | Qué hace | Cadencia | ¿Activa? | Notas |
 | --- | --- | --- | --- | --- |
 | Digest de estado | Escribe `digest/estado.md` con conteos, fechas y veredictos del compromiso | Diaria | **Sí, desde el día uno** | Lo que calcula es aritmética sobre la bitácora local, así que el resultado no puede estar mal y nadie tiene que revisarlo. Corre dentro de una sesión programada, así que necesita esta máquina prendida y la app abierta. **No lleva ningún dato de la empresa** — ni nombres de archivo, ni personas, ni contenido. La carpeta `digest` se comparte con Xenth AI como Lector y el cliente la puede revocar cuando quiera |
+| Preparar la siguiente sesión | Revisa en qué va el mapeo y le entrega al consultor el siguiente paso, las preguntas y el mensaje para convocar | Semanal, hasta cerrar el mapeo | **Sí, desde el día uno** | Sólo lee. No escribe documentos, no envía mensajes y no agenda nada. Se apaga cuando el mapeo cierra |
 | Barrido de afirmaciones | Revisa [PROOF.md](../comunicacion/PROOF.md) por afirmaciones cuya fecha de reverificación se vence en 60 días | Mensual | — pendiente — | Una afirmación cierta en marzo se republica en diciembre si nada la revisa |
 | Producción contra el plan | Genera las piezas del plan aprobado | Según [SOCIAL.md](../comunicacion/SOCIAL.md) | — pendiente — | |
 | Re-medición del baseline | Vuelve a medir [08-linea-base.md](08-linea-base.md) con las definiciones congeladas | Trimestral | — pendiente — | Mismo instrumento, mismos procesos, o la serie se rompe |

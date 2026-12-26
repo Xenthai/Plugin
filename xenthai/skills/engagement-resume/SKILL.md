@@ -22,6 +22,9 @@ conversation happens to be in. Reporting in English never turns a deliverable in
 
 ## Read state before saying anything
 
+If this session has the Playbook connector and no company is named or bound, call its `clientes` first: it says which
+engagement needs attention. It is a position and not the state, so the documents below win when the two disagree.
+
 Three reads, in this order, because each one can make the next unnecessary:
 
 ```bash
@@ -67,7 +70,8 @@ documents already say it. When the next step involves asking someone anything:
 node "${CLAUDE_PLUGIN_ROOT}/tools/roadmap.mjs" --json
 ```
 
-Its `nextSession` is the session to hold: one role, at most 45 minutes and 12 questions, written
+Its `nextStep` is the one thing owed next, and the start-up hook announces the same one. Its
+`nextSession` is the session to hold: one role, at most 45 minutes and 12 questions, written
 out. Say at the start how many questions there are and that the person may skip one or say they do
 not know — both are recorded (`— omitido —`, `— no se sabe —`) and neither is a failure. Run the
 questions through the phase skill the table below names, which knows its document. If `nextSession`
@@ -76,8 +80,8 @@ session.
 
 **Close every session in the order `capabilities/company/doctrine/ROADMAP.md` §4 sets**: answers in
 their documents, `engagement-coverage` to rewrite the open questions, then `00-ESTADO.md` — its step
-states and a row in "Sesiones" — written last, then `engagement-roadmap` to republish the page, then
-every changed document uploaded to the store.
+states and a row in "Sesiones" — written last, then `engagement-roadmap` to republish the page and
+bring the practice's board up to date, then every changed document uploaded to the store.
 
 ## Which phase owes what
 
