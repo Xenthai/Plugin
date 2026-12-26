@@ -1,6 +1,6 @@
 ---
 name: social-presence
-description: 'Audit how a company looks in public today: every account, contradictions between channels, paid ads, regulatory exposure and competitors, dated in PRESENCE.md. Use when asked how it is doing on social, and before writing anything for it. For positioning use brand-identity.'
+description: 'Audit how a company looks in public today: every account, contradictions between channels, paid ads, regulatory exposure and competitors, dated in PRESENCE.md. Use when asked how it is doing on social, when an agency''s benchmark report needs answering, and before writing anything for it. For positioning use brand-identity.'
 ---
 
 # Presence audit — phase 0, and it only happens once

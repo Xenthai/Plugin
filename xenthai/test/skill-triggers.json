@@ -949,6 +949,166 @@
       "split": "train",
       "kind": "near-miss",
       "why": "Names spacing and type, but reads them from an interface that already exists."
+    },
+    {
+      "id": "presence-ads-running-es",
+      "query": "Alguien en la empresa dice que siguen pagando anuncios pero nadie sabe en cuál cuenta. Averigua qué se ve desde fuera antes de que propongamos algo.",
+      "expected": "social-presence",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Mentions ads, but asks what is visible in public today."
+    },
+    {
+      "id": "intake-software-bill-en",
+      "query": "Nobody in the room knew which systems they pay for. What document should I ask them to send me instead of asking again?",
+      "expected": "company-intake",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "A session stalled on facts that a document holds."
+    },
+    {
+      "id": "offer-warranty-terms-es",
+      "query": "El cliente ofrece garantía y acepta cancelaciones, pero las condiciones sólo las sabe la de ventas. Hay que dejarlas asentadas antes de automatizar la cotización.",
+      "expected": "company-offer",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Automation is mentioned, but what is missing are the terms of sale."
+    },
+    {
+      "id": "report-approval-trail-en",
+      "query": "A partner is disputing that the September pieces were ever signed off. Show me the evidence of who did it and when.",
+      "expected": "engagement-report",
+      "split": "test",
+      "kind": "target",
+      "why": "An approval that needs an audit trail read back from the journal."
+    },
+    {
+      "id": "opportunities-recurring-escalation-es",
+      "query": "Cada mes nos vuelven a escalar lo mismo y nadie lo ha reportado como problema. Búscalo en los registros y dime qué conviene arreglar.",
+      "expected": "engagement-opportunities",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Sounds like plugin feedback, but it is a repeated pattern in the company's own work."
+    },
+    {
+      "id": "resume-client-staff-es",
+      "query": "Soy la asistente de dirección, me pidieron seguir con esto y no sé qué me toca hacer.",
+      "expected": "engagement-resume",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "The client's own staff asks for the next step without knowing any skill."
+    },
+    {
+      "id": "setup-interrupted-en",
+      "query": "We started installing this at the client last month and got cut off halfway. Which steps did we finish and which do we still owe?",
+      "expected": "plugin-setup",
+      "split": "test",
+      "kind": "near-miss",
+      "why": "Sounds like resuming the engagement, but it is the first-visit setup that was interrupted."
+    },
+    {
+      "id": "identity-restart-es",
+      "query": "La ficha de la empresa quedó mal desde el inicio: el nombre legal no es ése y tampoco quien autoriza. No hay BRAND.md. Volvamos a empezar esa parte.",
+      "expected": "brand-identity",
+      "split": "test",
+      "kind": "target",
+      "why": "Restarting phase 1 with its own facts named."
+    },
+    {
+      "id": "evidence-claims-vs-files-en",
+      "query": "The owner swears they answer every quote in a day. Their inbox is connected. Check whether that is true.",
+      "expected": "company-evidence",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Sounds like timing a process, but it tests a claim against records already reachable."
+    },
+    {
+      "id": "profile-sector-label-es",
+      "query": "En su ficha dice \"servicios\" y eso no me dice nada de cómo es un día normal ahí. Acláralo antes de la sesión de procesos.",
+      "expected": "company-profile",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "The sector label is useless and the trade must be understood before mapping."
+    },
+    {
+      "id": "access-who-authorises-en",
+      "query": "Before we connect anything to their ERP, I need to know who can give us the account and what the bot must never be allowed to do.",
+      "expected": "process-access",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Sounds like an audit of running AI, but nothing runs yet: ownership, access and limits."
+    },
+    {
+      "id": "map-extend-inventory-es",
+      "query": "Ya teníamos la lista de procesos, pero salieron tres de almacén que nadie había mencionado. Agrégalos con su responsable.",
+      "expected": "process-map",
+      "split": "train",
+      "kind": "target",
+      "why": "Extending the inventory with processes nobody wrote down."
+    },
+    {
+      "id": "spec-platform-choice-en",
+      "query": "The approval came through for the invoice reminder. Should it be built in n8n, Make or Zapier, and what happens when a payment is already registered?",
+      "expected": "automate-spec",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Names Zapier, but it is the specification of an approved automation."
+    },
+    {
+      "id": "handoff-import-file-es",
+      "query": "El cliente programa todo en su herramienta y me pide un archivo que pueda cargar con las piezas ya aprobadas.",
+      "expected": "social-handoff",
+      "split": "train",
+      "kind": "target",
+      "why": "An import file for finished pieces."
+    },
+    {
+      "id": "produce-failed-check-en",
+      "query": "Slide 4 came out with the headline cut off by the app's buttons. Fix it and render it again.",
+      "expected": "social-produce",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Sounds like interface polish, but it is a social asset that failed."
+    },
+    {
+      "id": "polish-theme-switch-es",
+      "query": "Al cambiar a modo oscuro los fondos translúcidos se ven sucios y faltan los estados deshabilitados.",
+      "expected": "design-ui-polish",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Names dark mode, but the tokens exist and what is missing is finish."
+    },
+    {
+      "id": "system-dark-mode-en",
+      "query": "We need a dark theme: which roles do the colours take and does every text pass contrast?",
+      "expected": "design-ui-system",
+      "split": "test",
+      "kind": "target",
+      "why": "Roles, dark mode and contrast belong to the token system."
+    },
+    {
+      "id": "copy-ui-onboarding-es",
+      "query": "Redacta los textos de bienvenida que ve el usuario la primera vez que entra a la aplicación.",
+      "expected": "design-ux-copy",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Sounds like persuasive copy, but the words live inside the product."
+    },
+    {
+      "id": "research-problem-real-en",
+      "query": "Before we spend a month on the scheduling feature, how sure are we that customers even have this problem?",
+      "expected": "design-ux-research",
+      "split": "train",
+      "kind": "near-miss",
+      "why": "Whether the problem is real is still undecided."
+    },
+    {
+      "id": "audit-staff-own-ai-es",
+      "query": "Me enteré de que varios empleados suben contratos a su propio ChatGPT. Quiero saber qué tanto pasa y qué hay que cerrar.",
+      "expected": "engagement-audit",
+      "split": "train",
+      "kind": "target",
+      "why": "Staff using AI on their own and the access to close."
     }
   ]
 }
