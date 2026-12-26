@@ -1,6 +1,6 @@
 ---
 name: process-baseline
-description: Measure a company's before while it still exists — cycle time, touch time, throughput, error rate and coverage per process. Use BEFORE anything is automated or changed, because a before cannot be reconstructed from memory afterwards, and again at every check-in with the same measures. Any savings figure or improvement claim depends on what was frozen here. The inventory it measures against comes from process-map; reading an engagement back is engagement-report.
+description: 'Measure a process before it changes: cycle time, touch time, throughput, errors, coverage. Use before anything is automated, and again at each check-in with the same measures. To read an engagement''s journal back use engagement-report.'
 ---
 
 # Baseline — the company's "before"

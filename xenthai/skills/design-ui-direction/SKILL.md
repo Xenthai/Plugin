@@ -1,6 +1,6 @@
 ---
 name: design-ui-direction
-description: Use when a new product, page or standalone surface has no design system, tokens or brand manual yet and needs its visual direction chosen — typography, colour character, overall look, "make it not look generic" — or when the owner asks for contrasting visual variants. If the product already has tokens or a component library use design-ui-system to work inside them; for spacing and grids use design-ui-layout; to copy how an existing interface looks use design-ui-inspect; for brand identity or a brand manual use brand-manual.
+description: 'Choose the visual direction of a new product or page with no design system yet: typography, colour character, overall look, contrasting variants. Use when it must not look generic. If tokens exist use design-ui-system; for a brand manual use brand-manual.'
 ---
 
 # UI direction — one committed idea where nothing has decided the look

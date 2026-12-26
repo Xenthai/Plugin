@@ -1,6 +1,6 @@
 ---
 name: company-profile
-description: Run operación phase 1 — decide what kind of business this actually is before mapping it, by placing it in an operating archetype, capturing the trade's vocabulary and naming which processes phase 3 should hunt for. Use when a company is bound and 00-PERFIL.md does not exist, when nobody on the team has worked this trade before, when the client's sector label says nothing useful about how their day runs, or when a mapping session is about to start with no idea what to look for. Not the sector field on BRAND.md, which brand-identity captures for the regulator. For requesting the company's own documents use company-intake; for deriving quantities from them use company-evidence.
+description: 'Operación phase 1: decide what kind of business this is before mapping it, with its operating archetype, its trade vocabulary and the processes to look for. Use when 00-PERFIL.md does not exist or nobody on the team has worked this trade. For quantities from its files use company-evidence.'
 ---
 
 # Operación phase 1 — profile and archetype

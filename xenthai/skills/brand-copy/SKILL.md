@@ -1,6 +1,6 @@
 ---
 name: brand-copy
-description: Use when writing, rewriting or reviewing persuasive copy for a company's web page — home, landing, pricing, feature or about — or its headlines, value proposition or page calls to action, once the company has VOICE.md and PROOF.md; if either is missing use brand first, for words inside a product interface use design-ux-copy, for posts and campaigns use social.
+description: 'Persuasive copy for a company''s web pages: home, landing, pricing, feature or about, with its headlines and calls to action. Use when writing or reviewing it and VOICE.md and PROOF.md exist. For words inside a product interface use design-ux-copy; for posts use social.'
 ---
 
 # Brand copy — a page that argues with the company's voice and only its proven claims

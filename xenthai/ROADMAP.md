@@ -116,7 +116,7 @@ The MVP passes its own tests. These are the gaps a real engagement would hit on 
 
 | Item | Why | Waits on |
 | --- | --- | --- |
-| **Skill-trigger evaluation inside the gate** — the cases in `test/skill-triggers.json` run before a description changes, not on request | Forty-nine skills, and their descriptions are both the only trigger surface and about 7,200 tokens added to every session. Shortening them is worth doing and unsafe without a routing measure before and after. `claude plugin eval` is now the native harness, with a run without the plugin as its baseline; `test/skill-eval.mjs` came first and still runs by hand | A signed-in Claude CLI |
+| **Skill-trigger evaluation inside the gate** — the cases in `test/skill-triggers.json` run before a description changes, not on request | Forty-nine skills, and their descriptions are both the only trigger surface and text added to every session. They were halved on 2026-12-26 after a routing measure made by hand (decision 45); the next change needs the same measure without anyone remembering it. `claude plugin eval` is now the native harness, with a run without the plugin as its baseline; `test/skill-eval.mjs` came first and still runs by hand | A signed-in Claude CLI |
 | **A first-session dry run against a real company** — every phase, in order, with the journal read back afterwards | The suites prove each part in isolation. Nothing has yet proven the parts compose, and the journal has never been read by `engagement-report` on rows a full engagement produced | `company-new` |
 
 ---

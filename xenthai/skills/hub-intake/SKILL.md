@@ -1,6 +1,6 @@
 ---
 name: hub-intake
-description: Gathers the content of one or several internal hubs of a company. Use when a questionnaire has to be prepared for an area ("las preguntas para el hub de X", "un documento para que el equipo llene", "levantar información de un área", interviews to document a team), or when someone hands over filled answers, interview minutes or manuals to turn into a hub. Run after hub has decided which hubs to make; when the content is ready, hub-build builds it. For the engineering hub's diagrams use hub-atlas; for the process inventory use process-map.
+description: 'Gather the content of a company''s internal hub: prepare the questionnaire an area fills in, or turn its answers, minutes and manuals into content. Use when an area''s information must be collected for its guide. When it is ready use hub-build; for a process inventory use process-map.'
 ---
 
 # Hub intake

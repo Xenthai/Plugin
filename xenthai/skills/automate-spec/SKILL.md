@@ -1,6 +1,6 @@
 ---
 name: automate-spec
-description: Run operación phase 5 — write the buildable specification for one approved automation, platform-independent, with acceptance criteria, data mapping, error branches, the human approval in the path, a test plan and rollout. Use when a candidate from the scored shortlist has been approved and somebody has to build it, when asked how a specific automation would actually work, when a build needs scoping or quoting, or when deciding which automation platform to use. Requires the shortlist and the access map from phase 4. For acceptance and liability once it runs, use automate-handover.
+description: 'Write the buildable specification of one approved automation (operación phase 5): data mapping, error branches, human approval, acceptance criteria, tests, platform choice. Use when a candidate has been approved and somebody has to build, scope or quote it. For acceptance once it runs use automate-handover.'
 ---
 
 # Operación phase 5 — the specification

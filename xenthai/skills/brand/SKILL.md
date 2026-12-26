@@ -1,6 +1,6 @@
 ---
 name: brand
-description: Entry point for a company's brand — who it is, how it sounds, what it may claim, the copy of the pages that sell it and its brand manual. Use when BRAND.md, VOICE.md or PROOF.md is missing or needs revising, when a home, landing, pricing or about page needs copy, or when a brand manual is asked for. Invoke before brand-identity, brand-voice, brand-copy or brand-manual. For posts, plans and publishing use social; for the words inside a product's interface use design.
+description: 'Entry point for a company''s brand: who it is, how it sounds, what it may claim, its page copy and its brand manual. Use when it is unclear which brand document is missing or needs revising, and before brand-identity, brand-voice, brand-copy or brand-manual. For posts use social.'
 ---
 
 # Brand — router

@@ -26,6 +26,14 @@ installed from. It identifies exactly one tree, which is what this claim always 
 machines could both write `0.1.0` and hold different code. A row written from a working copy says
 `dev`, which is honest about being unreleasable rather than borrowing a number.
 
+## 2026-12-26
+
+### Changed — the skill descriptions cost every session half as much
+
+- **The 49 skill descriptions** go from 27,792 to 13,959 characters. The skills themselves are unchanged. Over 138 labelled
+  requests they route no worse than the long ones. Decision 45.
+- **`test/skill-triggers.json`** gains 20 requests aimed at triggers a shorter description could lose.
+
 ## 2026-12-24
 
 ### Added — Claude keeps the practice's board of clients

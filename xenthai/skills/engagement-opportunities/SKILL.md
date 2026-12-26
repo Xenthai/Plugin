@@ -1,6 +1,6 @@
 ---
 name: engagement-opportunities
-description: Find what to improve next from a company's own execution journal instead of from another interview — which documents get reworked every period, which escalation keeps coming back, which step has been failing for months without anyone reporting it. Use at the monthly scan the company's 09-rutinas.md schedules, at a quarterly or renewal review, when the client asks what to do next or where else AI would help, or when a process was mapped months ago and the estimates in it were never re-measured. Requires several periods of journal history. For the first mapping of a company that has none, use process-map; for scoring and pricing a shortlist in a session with the client, use process-access.
+description: 'Find what to improve or automate next from what a company''s execution journal repeats, instead of another interview. Use when a client with months of journal asks what comes next, or at a periodic scan or renewal. With no processes mapped use process-map; to score a shortlist with the client use process-access.'
 ---
 
 # Opportunities — what the journal already knows

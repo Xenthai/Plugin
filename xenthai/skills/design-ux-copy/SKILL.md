@@ -1,6 +1,6 @@
 ---
 name: design-ux-copy
-description: Use when writing or reviewing the words inside a product interface — button and menu labels, form labels, hints and placeholders, error messages, empty states, confirmation dialogs, toasts, tooltips, onboarding text — or when a new user-visible string needs a dictionary key; for persuasive page copy on a landing, pricing or about page use brand-copy, for how an error is announced to a screen reader use design-ux-accessibility.
+description: 'The words inside a product interface: buttons, labels, hints, error messages, empty states, dialogs, tooltips, onboarding. Use when writing or reviewing any string a user of the product sees. For landing or pricing page copy use brand-copy.'
 ---
 
 # Design UX copy — interface words that tell people what happens

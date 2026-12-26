@@ -1,6 +1,6 @@
 ---
 name: design-ui-layout
-description: Use when arranging a screen or component — spacing and the spacing scale, grouping, alignment, visual hierarchy, grids, content width, responsive behaviour and breakpoints, content growth from translation or long values, or density — and before laying out a mockup frame. For the order of steps and sections or progressive disclosure use design-ux-flow; for target sizes, reflow and zoom requirements use design-ux-accessibility; for colour, type and token values use design-ui-system; for corner, depth and optical alignment polish use design-ui-polish.
+description: 'Arrange a screen or component: spacing, grouping, alignment, hierarchy, grids, density, responsive behaviour. Use when a view feels cluttered or before laying out a mockup. For the order of steps use design-ux-flow; for nested radii and icon finish use design-ui-polish.'
 ---
 
 # UI layout — space that groups, edges that align, structure that holds

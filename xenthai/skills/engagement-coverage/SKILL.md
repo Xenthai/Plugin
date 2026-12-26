@@ -1,6 +1,6 @@
 ---
 name: engagement-coverage
-description: Audit how complete an engagement's documents are, turn every gap into a question already written out and addressed to a named role, and say whether the next phase can start. Use when asked what is missing, whether there is enough to continue, what information is still needed, to prepare the questions for an upcoming session, or at the close of any session that filled a document. Reports a verdict rather than a count. For where the engagement stands overall use engagement-resume; for whether this machine and its connectors work use plugin-doctor.
+description: 'Say what is missing from an engagement''s documents, write the question for each gap grouped by who must answer it, and rule whether the next phase can start. Use when asked what is missing or to prepare a session''s questions. For where the work was left use engagement-resume.'
 ---
 
 # Coverage — what is missing, who has it, and whether to proceed

@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Xenth AI's engineering doctrine for building or changing software in any repository, language or framework — how to ask and decide, plan, lay out a project, architect by blast radius, write and test code, delegate to agents, verify once, report, commit and build screens. Use at the start of any non-trivial engineering task (a feature, a fix, a refactor, a review, a new repository, an operations pending, a screen's code) and before sending a question, launching agents, committing or replying. Resolves the repository's engineering profile once and records it. For a company's processes and automations use process; for publishable material use social; for a brand manual use brand-manual; for designing a screen, a mockup or an interface use design.
+description: 'Xenth AI''s way of building or changing software in any repository: planning, structure, code, tests, git authority, delegation, verification. Use at the start of any non-trivial feature, fix, refactor, review or migration. For designing a screen use design; for a company''s processes use process; for posts use social; for a brand manual use brand-manual.'
 ---
 
 # Engineering — the doctrine, and the profile that decides the rest

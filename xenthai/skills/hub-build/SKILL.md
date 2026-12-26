@@ -1,6 +1,6 @@
 ---
 name: hub-build
-description: Builds, checks and publishes a company's internal hub (Hub de Producto, de Operaciones, de Ingeniería, de IA, de Personas, Comercial, de Riesgo…) as a multi-page artifact with the company's shared hub design. Use whenever someone asks to build, redo, migrate or update a hub, portal, wiki, manual or internal area guide, "otro hub con el mismo diseño", or to turn a filled questionnaire, documentation or diagrams into a navigable guide for the team, even without the word "hub" — and when a new hub must be added to the existing hubs' switcher. Run after hub-intake has produced content.json; if no content exists yet, hub-intake comes first, and for an engineering hub's diagrams hub-atlas does.
+description: 'Build, check and publish a company''s internal hub, portal, wiki or area guide with its shared design, and add it to the hubs'' menu. Use when content is ready to become a navigable guide, or a hub must be updated. If content is missing use hub-intake first.'
 ---
 
 # Hub build

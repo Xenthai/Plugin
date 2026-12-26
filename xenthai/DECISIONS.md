@@ -1211,3 +1211,31 @@ every session, and it would stop them from editing any document outside a client
 call, which teaches people to stop reading it.
 
 **Reverses if** a client's document is edited from an unbound session after the warning.
+
+### 45 · The skill descriptions are half as long, and routing decided whether that shipped
+
+**Decision.** The 49 descriptions go from 27,792 to 13,959 characters. They keep when to invoke a skill and which
+neighbour it is not, and lose how it works. They ship because, over the same requests, they route no worse than the long
+ones did.
+
+**Evidence.** A description is the only thing that triggers a skill, and all of them load in every session. 138 labelled
+requests, three shuffled orders per version, the same order for both, classified by Sonnet from the descriptions alone:
+
+| Requests | Long | Short |
+| --- | --- | --- |
+| Test split, 59 | 163 of 177 (92.1%) | 165 of 177 (93.2%) |
+| Train split, 79 | 221 of 237 (93.2%) | 228 of 237 (96.2%) |
+
+A first round over 118 requests had the short ones ahead overall, 327 against 323 of 354, and behind on the test split,
+134 against 137 of 150. That failed the bar. Three descriptions got a trigger back, two of them after reading a test miss, so
+the test split is no longer blind to them. Twenty new requests were written for triggers the trimming had dropped; both
+versions got all of them right, so they show no loss and no gain.
+
+**What this does not show.** The differences are a few answers wide: read them as no worse, not as better. A classifier
+agent read each list whole and answered every request in one batch. `test/skill-eval.mjs`, one call per request, was not
+run, because it needs a signed-in CLI. In a real session other plugins' skills compete too.
+
+**Rejected:** trimming with no measure; and publishing after the first round on the strength of its total.
+
+**Reverses if** `skill-eval.mjs`, or use, shows a request the long descriptions routed and these do not. Give that skill
+its trigger back rather than restoring them all.

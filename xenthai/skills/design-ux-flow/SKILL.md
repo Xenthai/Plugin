@@ -1,6 +1,6 @@
 ---
 name: design-ux-flow
-description: Use when the users and their job are known and the next decision is structure — mapping a journey, organising content and naming navigation, writing a task flow with its branches, deciding what to show now and what to disclose later, setting the reading order of a view, sketching a wireframe, or listing every state a view can be in (empty, loading, error, partial, success, offline) — and before a mockup of a new surface. For who the users are and what they need use design-ux-research; for spacing, alignment and breakpoints use design-ui-layout; for the words on screen use design-ux-copy; for judging an existing flow with users use design-ux-evaluate.
+description: 'Structure a surface once its users and their job are known: journeys, navigation, task flows, what to show first, wireframes, and every state (empty, loading, error, success). Use before a mockup of a new surface. For spacing use design-ui-layout; for unknown users use design-ux-research.'
 ---
 
 # Design UX flow — structure and states before pixels

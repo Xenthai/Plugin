@@ -1,6 +1,6 @@
 ---
 name: design-ux-evaluate
-description: Use when an interface, mockup or prototype already exists and the question is whether people can actually use it — a heuristic review, a cognitive walkthrough of a first-use flow, planning or running a task-based usability test, rating how severe the problems found are, or turning evaluation results into changes for the owner. For the combined critique of a mockup round, diff or pull request use design-ui-inspect; for whether the problem and users are understood at all use design-ux-research; for restructuring the flow that evaluation showed is broken use design-ux-flow.
+description: 'Find out whether people can use an interface, mockup or prototype that exists: heuristic review, cognitive walkthrough, usability test, severity rating. Use when one needs judging. For who the users are use design-ux-research; to restructure what failed use design-ux-flow.'
 ---
 
 # Design UX evaluate — does it work for the people who use it

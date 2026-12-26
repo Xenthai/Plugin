@@ -1,6 +1,6 @@
 ---
 name: social
-description: Entry point for any social or content work on behalf of a company — posts, images, carousels, video or text for Instagram, LinkedIn, Facebook, TikTok, X or WhatsApp; an editorial plan; or packaging finished assets for someone to publish. Also use when asked which onboarding phase a company is in, or when social work should resume. Invoke before any social-presence, social-plan, social-produce or social-handoff — those assume a bound company and a known phase, and this establishes both. For a company's brand, voice or proof documents use brand; for process mapping and automation scoping, this is the wrong skill.
+description: 'Entry point for a company''s social content: posts, carousels, video or text for any network, plans and publishing. Use when social work starts or resumes, when asked which onboarding phase a company is in, or when its plan or brand documents may be missing. With an approved plan use social-produce; for brand documents use brand.'
 ---
 
 # Social — router

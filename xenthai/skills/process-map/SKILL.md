@@ -1,6 +1,6 @@
 ---
 name: process-map
-description: Run the operación phase 3 inventory session — the Diagnóstico — that lists every process a company actually runs, who owns each one and which systems it touches, into the company's 03-procesos/. Use when a company has no 03-procesos/ yet, when the client asks what their processes even are, or when an inventory needs extending with processes nobody wrote down. One session, breadth before depth. Pain, account ownership, authorisation and the scored shortlist are operación phase 4 — use process-access, and only after this inventory exists.
+description: 'Run the Diagnóstico (operación phase 3): list every process a company runs, its owner and its systems, breadth before depth, into 03-procesos/. Use when there is no inventory yet or it is missing processes. For pain, access and authorisation use process-access.'
 ---
 
 # Operación phase 3 — Diagnóstico: the process inventory

@@ -1,6 +1,6 @@
 ---
 name: design-ui-inspect
-description: Use when someone asks how an existing interface was built — a live page, a screenshot, a competitor's product or the product itself — or before a mockup or design line must copy values from a surface that already exists. To judge an interface against a standard use the design router's review instead; to choose a new visual direction use design-ui-direction; to define tokens use design-ui-system.
+description: 'Read how an existing interface was built, from a live page, a screenshot or a competitor''s product. Use when its values must be known or copied. To choose a new look use design-ui-direction; to judge its usability use design-ux-evaluate.'
 ---
 
 # Inspect an interface — read how it was built, label what is known
