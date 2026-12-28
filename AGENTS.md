@@ -223,6 +223,9 @@ These hold for every agent, from any provider, in every Xenth AI repository (own
 - Keep `main` green: run the check before every merge, and when `main` is red, fix it or revert the cause before
   anything else merges there. Never skip, disable or loosen a test to get green.
 - Show a visible change to an interface to the owner, before and after, and wait for a yes before it merges.
+- Ship a finished feature turned on, for every existing and new customer, once its tests and evals pass (owner,
+  2026-12-28). Leave one off only for a stated reason, such as a missing test, key or outside permission: write what is
+  missing in the roadmap and tell the owner. An off switch is never the default of finished work.
 - Document the work here in the same pull request: the document that describes it and, when a rule changes, this file.
   Nothing an agent needs may live only in a provider's memory, project settings or chat.
 - Leave unfinished work in its repository, never only in a chat: accounts and providers share no chat, memory or
