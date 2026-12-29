@@ -226,8 +226,12 @@ These hold for every agent, from any provider, in every Xenth AI repository (own
 - Ship a finished feature turned on, for every existing and new customer, once its tests and evals pass (owner,
   2026-12-28). Leave one off only for a stated reason, such as a missing test, key or outside permission: write what is
   missing in the roadmap and tell the owner. An off switch is never the default of finished work.
-- Document the work here in the same pull request: the document that describes it and, when a rule changes, this file.
-  Nothing an agent needs may live only in a provider's memory, project settings or chat.
+- Keep the documents true without being reminded (owner, 2026-12-29). Work is not done while a document, a board or an
+  artifact still tells the old state. In the same pull request, update the document that describes what you changed and,
+  when a rule changes, this file. Where `docs/living.json` exists, `node scripts/living-docs.mjs` names what is missing
+  and a push fails until it is fixed; never go around it with `--no-verify`. After the merge, publish again every
+  artifact built from a file you changed, at its same link, before you report. Nothing an agent needs may live only in
+  a provider's memory, project settings or chat.
 - Leave unfinished work in its repository, never only in a chat: accounts and providers share no chat, memory or
   project, only the repositories. Before stopping, write the state (goal, branch or pull request, next step, open
   decisions) in a pull request to the repository that owns it, in its roadmap or a handoff document it links; a
