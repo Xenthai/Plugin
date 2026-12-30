@@ -1239,3 +1239,16 @@ run, because it needs a signed-in CLI. In a real session other plugins' skills c
 
 **Reverses if** `skill-eval.mjs`, or use, shows a request the long descriptions routed and these do not. Give that skill
 its trigger back rather than restoring them all.
+
+### 46 · GitHub refuses a red change to `main`
+
+**Decision.** A ruleset on `main` requires the job `test`, on a branch up to date with `main`, with no bypass (owner,
+2026-12-30).
+
+**Evidence.** A push to `main` is a release to every client, and until now nothing but the author's care stood before
+it. This repository is public, so the workflow runs and rulesets are available at no cost.
+
+**Rejected:** a receipt of the author's own run in the commit message. Something has to read it before the change ships,
+and here nothing runs between a merge and a client.
+
+**Reverses if** the workflow stops running, which would block every merge.

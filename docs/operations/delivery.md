@@ -1,6 +1,6 @@
 # Delivery
 
-Verified against 12c0c53 on 2026-12-17.
+Verified against 12c0c53 on 2026-12-17; «Checks before a merge» on 2026-12-30.
 
 How a change reaches a client's machine from this repository. The platform's pipeline is described in the
 [delivery architecture](https://github.com/Xenthai/SaaS/blob/main/docs/platform/delivery-architecture.md); this
@@ -31,6 +31,7 @@ fails if a `xenthai` manifest declares a version or the changelog has an `[Unrel
 flowchart LR
     change["Branch and pull request"]
     check["npm test in xenthai<br/>run by the author, result in the pull request"]
+    required["The job test on GitHub<br/>required by the ruleset"]
     merge["Merge to main"]
     sync["The client's Claude Code<br/>syncs Xenthai/Plugin"]
     update["Update at the next session"]
@@ -38,7 +39,9 @@ flowchart LR
     live["The client runs the new commit"]
 
     change --> check
-    check --> merge
+    check --> required
+    required -->|"green"| merge
+    required -->|"red"| change
     merge --> sync
     sync --> update
     update --> live
@@ -68,11 +71,11 @@ why the plugin depends on `playwright-core` and never on `playwright`.
 `.github/workflows/test.yml` runs the same tests and validates both manifests on every push and pull request. This
 repository is public, so the workflow runs.
 
-Nothing requires a green run before a merge: `main` has no branch protection and no ruleset (read on 2026-12-17). The
-author runs the check on the commit, reads the workflow's result and pastes both in the pull request. The platform's
-deploy gate is designed and not built
-([decision](https://github.com/Xenthai/SaaS/blob/main/docs/platform/decisions/2026-12-17-deploy-gate-deferred.md), in a
-private repository).
+GitHub holds the merge. The ruleset «main needs a green test» (owner, 2026-12-30) refuses a merge or a push to `main`
+unless the job `test` passed on a branch that is up to date with `main`, and it has no bypass, the owner included. It
+exists because there is no deploy step here that could refuse a red commit: `main` is what clients read. When another
+change merges first, bring `main` into the branch and wait for `test` again, about four minutes. Renaming the job `test`
+in the workflow blocks every merge until the ruleset names the new one.
 
 ## Database migrations
 
@@ -96,4 +99,3 @@ working copy added with `claude plugin marketplace add <path to a checkout>`, wh
 - That `conecta` installs as `conecta@xenthai` and how an install of it updates.
 - An install on a machine other than the maintainer's: `xenthai/DECISIONS.md` lists it as open.
 - A Cowork session picking up a fresh install: `xenthai/DECISIONS.md` lists it as not measured.
-- How long `npm test` takes.

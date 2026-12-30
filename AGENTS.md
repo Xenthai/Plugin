@@ -186,8 +186,9 @@ repository, and nothing in it deploys to Cloudflare.
   `version` in `conecta/.claude-plugin/plugin.json`.
 - **Changelog.** A push is a release, so the `xenthai/CHANGELOG.md` entry is written in the commit that ships the work.
   There is no `[Unreleased]` section.
-- **Check.** `npm test` in `xenthai/`. `.github/workflows/test.yml` runs it on every push and pull request, and nothing
-  requires a green run before a merge: run the check yourself and paste the result in the pull request.
+- **Check.** `npm test` in `xenthai/`. `.github/workflows/test.yml` runs it on every push and pull request, and a
+  ruleset on `main` refuses a merge or a push whose `test` is not green on a branch up to date with `main`. Nobody
+  bypasses it. Run the check yourself first and paste the result in the pull request.
 - **Public repository.** Everything here is readable by anyone. No client name, credential, account id or internal
   pipeline detail goes in a file, a commit or a pull request; the platform documents below are private and are linked,
   never copied.
