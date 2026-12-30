@@ -233,11 +233,12 @@ These hold for every agent, from any provider, in every Xenth AI repository (own
   and a push fails until it is fixed; never go around it with `--no-verify`. After the merge, publish again every
   artifact built from a file you changed, at its same link, before you report. Nothing an agent needs may live only in
   a provider's memory, project settings or chat.
-- Leave unfinished work in its repository, never only in a chat: accounts and providers share no chat, memory or
-  project, only the repositories. Before stopping, write the state (goal, branch or pull request, next step, open
+- Leave unfinished work in its repository, never only in a chat: accounts and providers share no chat and no project,
+  only the repositories. Before stopping, write the state (goal, branch or pull request, next step, open
   decisions) in a pull request to the repository that owns it, in its roadmap or a handoff document it links; a
-  session from another account or provider reads that first. Work with no repository ends with a handoff summary the
-  owner carries. Never carry a client's or another employer's data, rates or documents across accounts.
+  session from another account or provider reads that first. Work with no repository, and what no repository
+  owns, goes to the private repository `Xenthai/Memory`. Never carry a client's or another employer's data, rates or
+  documents across accounts.
 - Run independent pieces of work in parallel when the tool allows it.
 - Check your own access before asking the owner to act: the `gh` CLI, the `cf` or Wrangler CLI, the MCP connectors
   and the owner's computer when the session is linked to it. With access, do the work yourself, a GitHub release or a
