@@ -1121,7 +1121,8 @@ tool reads that instead of `00-ESTADO.md`; or if artifacts gain a way to be repu
 `.editorconfig` and `.github/pull_request_template.md` sit at the root; a root `docs/README.md` maps the documents and
 `docs/operations/delivery.md` describes how a change reaches a client. Two exceptions are taken. The documents stay in
 `xenthai/` (`DECISIONS.md`, `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `IDEAS.md`), and the toolchain is npm, not
-pnpm. There is no `docs/ARCHITECTURE.md`: the Architecture section of `AGENTS.md` is the architecture document.
+pnpm. There is no `docs/ARCHITECTURE.md`: the Architecture section of `AGENTS.md` is the architecture document
+(until 2027-01-01, when it moved to `docs/ARCHITECTURE.md` to keep `AGENTS.md` a short map).
 
 **Evidence.** The organization's repositories adopted one standard on 2026-12-17, so each is read the same way. The
 plugin ships as the `xenthai/` folder and `xenthai/test/ops.test.mjs` asserts the shape of the repository (the catalogue
