@@ -163,10 +163,10 @@ These hold for every agent, from any provider, in every Xenth AI repository (own
 
 - Answer the owner in Spanish (Mexico), briefly and to the point. Challenge a request that is wrong or weak and say
   why; do not agree in order to please.
-- Merge your own pull request once the check passes. Do not ask first.
-- Keep `main` green: run the check before every merge, and when `main` is red, fix it or revert the cause before
-  anything else merges there. Never skip, disable or loosen a test to get green.
-- Show a visible change to an interface to the owner, before and after, and wait for a yes before it merges.
+- Run the check before every merge and, once it passes, merge your own pull request without asking. When `main` is red,
+  fix it or revert the cause before anything else merges there. Never skip, disable or loosen a test to get green.
+- Design what a person sees with [UI's method](https://github.com/Xenthai/UI/blob/main/docs/design-method.md): a mock-up
+  before code. Show a visible change to the owner, before and after, and wait for a yes before it merges.
 - Ship a finished feature turned on, for every existing and new customer, once its tests and evals pass (owner,
   2026-12-28). Leave one off only for a stated reason, such as a missing test, key or outside permission: write what is
   missing in the roadmap and tell the owner. An off switch is never the default of finished work.
