@@ -1,6 +1,6 @@
 # Delivery
 
-Verified against 12c0c53 on 2026-12-17; «Checks before a merge» on 2026-12-30.
+Verified against 12c0c53 on 2026-12-17; «Checks before a merge» on 2027-01-01.
 
 How a change reaches a client's machine from this repository. The platform's pipeline is described in the
 [delivery architecture](https://github.com/Xenthai/SaaS/blob/main/docs/platform/delivery-architecture.md); this
@@ -69,7 +69,8 @@ dependency that needs a lifecycle script installs cleanly on a developer machine
 why the plugin depends on `playwright-core` and never on `playwright`.
 
 `.github/workflows/test.yml` runs the same tests and validates both manifests on every push and pull request. This
-repository is public, so the workflow runs.
+repository is public, so the workflow runs. Its first step, `node scripts/secrets.mjs --all`, searches every file for the
+formats of real credentials and fails on one; GitHub also refuses a push that carries a known one (push protection).
 
 GitHub holds the merge. The ruleset «main needs a green test» (owner, 2026-12-30) refuses a merge or a push to `main`
 unless the job `test` passed on a branch that is up to date with `main`, and it has no bypass, the owner included. It

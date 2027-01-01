@@ -2,13 +2,14 @@
 
 This repository is a Claude Code marketplace with the catalogue at the root and the plugin in `xenthai/`
 (`.claude-plugin/marketplace.json` has `"source": "./xenthai"`). The plugin ships as that folder, so its documents live
-there. **The root `docs/` folder does not ship with the plugin**: it holds only the repository's map and its delivery
-guide. Read [`AGENTS.md`](../AGENTS.md) for the rules and [`xenthai/README.md`](../xenthai/README.md) for what the
+there. **The root `docs/` folder does not ship with the plugin**: it holds only the repository's map, the
+architecture and the delivery guide. Read [`AGENTS.md`](../AGENTS.md) for the rules and [`xenthai/README.md`](../xenthai/README.md) for what the
 plugin does.
 
 | Path | What lives there | Naming rule |
 | --- | --- | --- |
 | `docs/README.md` | This map | One file |
+| [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) | How the binding, the journal, the render engine and the skills fit | One file |
 | `docs/operations/delivery.md` | How a change reaches a client's machine, the checks, the rollback | Living guide, no date in the name |
 | [`xenthai/DECISIONS.md`](../xenthai/DECISIONS.md) | What was chosen, the evidence, the rejected alternative, what would reverse it | Numbered entries in one file |
 | [`xenthai/ROADMAP.md`](../xenthai/ROADMAP.md) | What is next, shipped and deliberately refused, by horizon | One file |
@@ -35,7 +36,6 @@ A fact lives in one file. A change updates the document that describes it in the
 
 | Path | Why |
 | --- | --- |
-| `docs/ARCHITECTURE.md` | The Architecture section of `AGENTS.md` is the architecture document |
 | `docs/decisions/` | Decisions live in `xenthai/DECISIONS.md`; the plugin ships as `xenthai/` and its tests assert that shape |
 | `docs/roadmap/README.md` | The roadmap lives in `xenthai/ROADMAP.md`, in its own format |
 | `docs/research/`, `docs/security/`, `docs/spec/`, `docs/programs/`, `docs/runbooks/` | Nothing of that kind exists here |

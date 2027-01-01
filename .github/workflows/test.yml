@@ -19,6 +19,10 @@ jobs:
           cache: npm
           cache-dependency-path: xenthai/package-lock.json
 
+      - name: no credential in any file
+        working-directory: .
+        run: node scripts/secrets.mjs --all
+
       # Mirrors how Claude Code installs a plugin's dependencies. Anything needing a lifecycle
       # script installs cleanly with a normal `npm ci` and fails only on a client's machine, so
       # CI must use the same flag the runtime uses.
